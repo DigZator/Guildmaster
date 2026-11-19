@@ -26,32 +26,44 @@ The bot maintains its own local JSON data store (`/data`) for tickets, RSS feeds
 
 ```
 .
-├── index.js                  Entry point — starts `core/boot.js`, logs in
+├── index.js                  Entry point: environment, saved channel map, client, error handlers, core/boot, login
 ├── client.js                 Discord.js Client instance + intents
-├── deploy-commands.js        Registers all slash commands to a guild
-├── helpData.js                Content shown by /help
-├── art-thread.js              Character-art archive thread logic
+├── deploy-commands.js        Registers all slash commands to a guild (assembled from each feature's definitions)
+├── helpData.js               Content shown by /help (assembled from each feature's help)
 │
-├── interactions/               Central dispatch: commands, buttons, modals, selects
-├── buttons/                    Handlers for individual button customIds
-├── modals/                     Handlers for individual modal submissions
-├── selects/                    Handlers for select-menu interactions
-├── utils/                      Business logic, Notion clients, schedulers, stores
-├── config/                     Static/JSON-backed configuration
-├── data/                       Runtime JSON data (persisted state)
-├── scripts/                    One-off diagnostic/dev scripts
-└── test/                       Ad hoc test/dev scripts (no formal test runner)
+├── core/                     Startup and routing
+│   ├── boot.js                 Builds the registry, installs the router, runs each feature's init
+│   ├── registry.js             Collects the feature manifests and validates them
+│   ├── router.js               The one interactionCreate listener
+│   ├── manifest.js             route() / routes() helpers used by manifests
+│   └── channelMap.js, mappings.js, mappingCheck.js, roleVars.js
+│                               Channel mapping (/config), the startup report, role-variable warnings
+├── features/                 One folder per feature (see §4)
+│   └── index.js                The list of feature manifests; its order is the startup order
+├── shared/                   Pieces more than one feature uses
+│   ├── auth/                   Named access policies (see §4)
+│   ├── data-access/            jsonStore, the games cache and its alert
+│   ├── transcript/             The transcript engine (tickets, direct lines, channel filing)
+│   ├── archive/, ticketConfig/ Archive channel helper and setting; per-guild ticket settings
+│   └── utilities/              errorReporter, interactionLock, dateFormat, downloadAttachment, EPHEMERAL
+├── utils/notion.js           The Notion client for the game-scheduling side
+├── data/                     Runtime JSON state (git-ignored, except a few static files)
+├── tests/                    The offline safety net (see tests/README.md)
+├── scripts/                  Diagnostics. Only art-thread.js (character-art archive thread logic) is tracked
+├── test/                     Local ad hoc dev scripts (git-ignored)
+└── temp/                     Scratch space for attachments and staging (git-ignored)
 ```
 
 ### Entry flow (`index.js`)
 On boot, the bot:
-1. Loads environment variables (`dotenv`).
-2. Registers global error handlers (`unhandledRejection`, `uncaughtException`, `error`).
-3. Calls `core/boot.js`, which installs the interaction router and then runs each feature's `init(client)` (the `init` in its `manifest.js`) to start its flows, schedulers and watchers (see §4 and §6).
-4. Refreshes the games cache once logged in (`clientReady`).
-5. Logs in with `DISCORD_TOKEN`.
+1. Loads environment variables (`dotenv`), then applies the channel mappings saved with `/config` (they override `.env`).
+2. Builds the Discord client and registers global error handlers (`unhandledRejection`, `uncaughtException`, `error`).
+3. Logs the role-variable report (a warning for each role variable that is not set).
+4. Calls `core/boot.js`, which builds the registry from `features/index.js`, installs the interaction router, then runs each feature's `init(client)` (the `init` in its `manifest.js`) to start its flows, schedulers and watchers (see §4 and §6).
+5. Refreshes the games cache once logged in (`clientReady`).
+6. Logs in with `DISCORD_TOKEN`.
 
-Slash commands themselves are **not** auto-registered on boot — they're deployed separately via `node deploy-commands.js` (see §9).
+Slash commands themselves are **not** auto-registered on boot: they're deployed separately via `node deploy-commands.js` (see §9).
 
 ---
 
@@ -82,30 +94,71 @@ Defined in `.env.example`; copy to `.env` and fill in before running.
 
 ---
 
-## 4. Interaction Dispatch
+## 4. Interaction Dispatch and Features
 
-All raw Discord interaction events are centralized in `interactions/`, each file wired up once in `index.js`:
+### 4.1 How an interaction travels
+All Discord interactions (slash commands, autocomplete, buttons, modals, select menus) go through **one** `interactionCreate` listener, `core/router.js`.
 
-- **`commandHandler.js`** — routes `ChatInputCommandInteraction` (and autocomplete) events to the matching file in `commands/`.
-- **`buttonHandler.js`** — routes button clicks by `customId` prefix to `buttons/`.
-- **`modalHandler.js`** — routes modal submissions by `customId` to `modals/`.
-- **`selectHandler.js`** — routes select-menu interactions to `selects/`.
-- **`features/league/character/createSubmit.js`** — handles the character-creation modal specifically.
-- **`features/league/quests/dashboardId.js` / `dashboardRender.js`** — render and route the interactive quest-reward dashboard used by DMs/admins.
-- **`features/tickets/ticketId.js`** — routes ticket-specific button/modal interactions.
-- **`features/general/threadAlertLog.js`** — logs thread-related alerts to a monitoring channel.
+1. At startup `core/registry.js` collects every feature's manifest and validates it. A route with no policy, a duplicate, overlapping prefixes or an unknown policy stops the bot from starting, and all problems are listed together.
+2. For each interaction the router finds the route: a command by name (a subcommand can have its own route), a button, modal or select by exact `customId` and then by prefix, an autocomplete by its command.
+3. The router checks the route's **access policy**. If the caller fails it, they get the route's refusal text (or `❌ You do not have permission to use this command.`) and the handler never runs. For autocomplete a refusal is an empty list.
+4. The handler runs with `(interaction, client)`. Errors, expired interactions and unmatched routes are handled in one place, per kind.
 
-Multi-step, message-driven (not just component-driven) flows live in their feature folders and are also registered directly on `client` by their feature's `init` (see its `manifest.js`):
-- **`features/games/announcementFlow.js`** — manual game-announcement wizard.
-- **`features/theLongRest/submissionFlow.js`** — "The Long Rest" (character memorial) submission wizard.
-- **`features/messaging/rss/flow.js`** — guided RSS feed setup.
-- **`features/tickets/flow.js`** — ticket creation/lifecycle conversational steps.
+### 4.2 Manifests and access policies
+Each feature declares its routes in `features/<name>/manifest.js`: `{ name, commands, buttons, modals, selects, userSelects, init? }`. Every route names a `policy` on purpose (`open` is a visible decision, never a default). A route may also carry `denied` (its refusal text) and `gate` (documentation of a check that still lives inside the handler; never enforced).
+
+`shared/auth/policies.js` holds the named policies. `auth.can(policy, interaction)` reads roles and channels from the environment each time it is called, and an unknown policy name throws instead of silently denying.
+
+| Policy | Who passes |
+|---|---|
+| `open` | everyone |
+| `admin` | the Admins role |
+| `admin_ctrl` | the Admins role **and** standing in the control channel (a thread counts as its parent) |
+| `admin_or_discord_admin` | the Admins role **or** Discord's Administrator permission (`/verification`) |
+| `bot_legacy`, `league_legacy` | role **or** channel; the combine mode can be overridden with `ADMIN_CHECK_MODE_BOT` / `ADMIN_CHECK_MODE_LEAGUE` in `.env` |
+| `hr`, `cmd` | the HR role, the CMD role (the Admins role satisfies neither) |
+| `tlr_mod` | Admins or Clerk of Mortal Affairs (The Long Rest moderators) |
+
+Some checks deliberately stay inside handlers because they are not plain role checks (ticket staff and raiser rules, the memorial author-or-moderator rule, the per-action active-character checks of the league). Those handlers ask `auth.can(...)` themselves.
+
+### 4.3 Features
+Each feature lives in `features/<name>/` and is reached from outside only through its `index.js`, which exports its slash `definitions`, its `/help` text and a lazily loaded `manifest`. Lint enforces this (features import other features only through `index.js`; `shared/` never imports a feature).
+
+| Feature | Folder | What it holds |
+|---|---|---|
+| General | `features/general/` | `/ping`, `/help` (autocomplete), `/keep_alive`, the thread alert log and activity report, the trap channel |
+| Games | `features/games/` | `/list_games`, `/game_info`, `/get_players`, `/announce_game`, `/edit_game`, `/create_campaign`, `/manipulate_table` (`tableAdmin/`), `/schedule_activation` (`activation/`), the games cache watcher |
+| League | `features/league/` | `/league`, `/leaguedm`, `/leagueadmin`: character, inventory, shop and marketplace, downtime, quests, grants and approvals, the Notion data layer (`notion/`), the 5etools catalogue |
+| Messaging | `features/messaging/` | `/rss` (`rss/`), `/anon_msg` (`anon/`) |
+| Tickets | `features/tickets/` | `/ticket`, the dashboard and its watcher |
+| Direct line | `features/directLine/` | `/direct_line` |
+| Archive | `features/archive/` | `/archive`, `/archive-config` |
+| Channel file | `features/channelFile/` | `/channel_file` and the filing engine (`filer/`) |
+| Verification | `features/verification/` | `/verification` |
+| The Long Rest | `features/theLongRest/` | `/the_long_rest` memorials |
+| Config | `features/config/` | `/config` (the channel mappings) |
+
+Typical files in a feature: `definitions.js` (the `SlashCommandBuilder` blocks), `help.js` (its `/help` families), `manifest.js` (its routes and `init`), `command.js` and the handlers, stores and flows it owns.
+
+Multi-step, message-driven flows (not just component-driven) live in their features and are registered on `client` by the feature's `init`:
+- **`features/games/announcementFlow.js`**: manual game-announcement wizard.
+- **`features/theLongRest/submissionFlow.js`**: "The Long Rest" (character memorial) submission wizard.
+- **`features/messaging/rss/flow.js`**: guided RSS feed setup.
+- **`features/tickets/flow.js`**: ticket creation/lifecycle conversational steps.
+- **`features/directLine/flow.js`**: direct line conversation steps.
+
+### 4.4 Adding or changing a command
+1. Put its `SlashCommandBuilder` in the feature's `definitions.js`, and (if it is a new command) list it in the `REGISTRATION_ORDER` table of `deploy-commands.js`. The order is written out because it interleaves features and a test pins it.
+2. Add its `/help` text in the feature's `help.js`.
+3. Add its route to the feature's `manifest.js` with a `policy` (and `denied` text if it should differ from the default).
+4. Run `npm run verify`. If the change to commands, help or routes is intended, run `npm run snapshots:update` and review the diff of `tests/snapshots/` with the code change.
+5. Run `node deploy-commands.js` to register the new payload with Discord.
 
 ---
 
 ## 5. Command Reference
 
-Commands are defined with `SlashCommandBuilder` in `deploy-commands.js` and their logic lives in `commands/*.js`. `<required>` / `[optional]` notation follows the convention documented in the bot's own `/help help` entry.
+Commands are defined with `SlashCommandBuilder` in each feature's `definitions.js` (assembled by `deploy-commands.js`) and their logic lives in the owning feature's folder (`features/<name>/`, see §4.3). `<required>` / `[optional]` notation follows the convention documented in the bot's own `/help help` entry.
 
 ### 5.1 Player Commands
 
@@ -216,7 +269,7 @@ Started by each feature's `init` at boot, these run independently of any single 
 | `features/league/shop/restockScheduler.js` | Hourly scan that auto-restocks shop items per their configured cadence (`features/league/shop/floor.js`, `features/league/fiveEtools/catalogue.js`); also runs once ~30s after startup |
 | `features/general/threadActivityReport.js` | Periodic thread-activity reporting; also triggers the Keep Alive refresh every 3 days |
 | `features/general/keepAlive/job.js` | Keep Alive refresh job, permission checks, safety-net listeners |
-| `features/general/trapChannel.js` | Monitors a designated "trap" channel (likely anti-spam/honeypot) |
+| `features/general/trapChannel.js` | Honeypot channel: someone who posts in the designated trap channel is removed from the server, and an incident report with their recent messages is posted |
 | `features/games/activation/deactivator.js` | Handles scheduled deactivation logic |
 | `features/tickets/dashboardWatcher.js` | Keeps the ticket dashboard message in sync |
 
@@ -281,11 +334,11 @@ A second Notion client area (`DATABASE_ID`, `SEATBASE_ID`, `DATASOURCE_ID`, `SEA
 - The **activation queue** lets admins pre-queue games for a specific activation pass; `scheduler.js` sends a daily IST reminder and performs activation automatically if `toggle-auto` is enabled.
 - `DEV_MODE=true` redirects scheduler/quest-board output to `BOT_DEBUGGING_CHANNEL_ID`.
 
-### 8.3 League Economy (`features/league/command.js` + `features/league/grants/`, `features/league/shop/`, `features/league/downtime/command.js`, `features/league/quests/command.js`, `features/league/void.js`)
+### 8.3 League Economy (`features/league/command.js` + `features/league/grants/`, `features/league/shop/`, `features/league/downtime/command/`, `features/league/quests/command.js`, `features/league/void.js`)
 - **Approval workflow:** DM-initiated rep/gold/milestone/item grants are staged in `data/pendingActions.json` and require League Admin approval (`/leagueadmin approve|reject|pending`) before they post to Notion — direct Admin grants skip this queue.
-- **Shop vs. Marketplace:** the Shop is stocked/administered by League Admins from the catalogue (with auto-restock on a per-item cadence); the Marketplace is player-to-player, with a configurable tax (`MARKETPLACE_TAX_RATE` in `commands/leagueShop.js`) deducted from seller proceeds.
-- **Catalogue:** `/leagueadmin catalogue sync` pulls current D&D 2024 item data from **5etools-src** (`features/league/fiveEtools/catalogue.js`), filtered to the sourcebooks allow-listed in `features/league/fiveEtools/sources.js`; `sync-spells` does the same for spells (`features/league/fiveEtools/spells.js`) and refreshes the list used by the "Scribe a Spell Scroll" downtime activity. Adding a new sourcebook is a one-line change to `config/dndSources.js` — see that file's comment for the current allow-list.
-- **Downtime:** activities, tiers, and approval requirements are defined as blueprints (`config` + `features/league/downtime/engine.js`); starting one produces a running "quote," and progress is invested in days via `/league downtime progress`. Some activities (e.g. crafting, scroll-scribing) require picking a spell/item and quantity.
+- **Shop vs. Marketplace:** the Shop is stocked/administered by League Admins from the catalogue (with auto-restock on a per-item cadence); the Marketplace is player-to-player, with a configurable tax (`MARKETPLACE_TAX_RATE` in `features/league/shop/constants.js`) deducted from seller proceeds.
+- **Catalogue:** `/leagueadmin catalogue sync` pulls current D&D 2024 item data from **5etools-src** (`features/league/fiveEtools/catalogue.js`), filtered to the sourcebooks allow-listed in `features/league/fiveEtools/sources.js`; `sync-spells` does the same for spells (`features/league/fiveEtools/spells.js`) and refreshes the list used by the "Scribe a Spell Scroll" downtime activity. Adding a new sourcebook is a one-line change to the `SOURCES` list in `features/league/fiveEtools/sources.js`.
+- **Downtime:** activities, tiers, and approval requirements are defined as blueprints (`data/downtimeBlueprints.json`, read by `features/league/downtime/engine.js`); starting one produces a running "quote," and progress is invested in days via `/league downtime progress`. Some activities (e.g. crafting, scroll-scribing) require picking a spell/item and quantity.
 - **Void:** `/league void item|gold` lets a player voluntarily remove their own item or gold — useful for correcting mistakes without admin intervention.
 - **Two-page locking** (`withTwoPageLocks`) guards operations that must atomically update two Notion pages (e.g. a gold transfer between two characters) — failures mid-transaction are reported with a specific failure `stage` for manual recovery, and rolled back where possible.
 
@@ -347,10 +400,16 @@ This registers commands to a **single guild** (`GUILD_ID`) via `Routes.applicati
 node index.js
 ```
 
+### Checks
+```bash
+npm run verify     # lint, type check, then all tests
+```
+`npm run lint`, `npm run typecheck` and `npm test` run the three stages separately. The tests are offline: they never reach Discord or Notion and never write to `data/`. `tests/README.md` lists what each test guards and how to update the snapshots after an intended change.
+
 ### Diagnostics
 - `scripts/diagnosePermissions.js` — checks the bot's effective permissions in configured channels/categories.
 - `scripts/testChannelCreate.js` — sanity-checks channel-creation logic (used by `/create_campaign`, `/archive`, ticketing).
-- `test/` contains a variety of standalone dev/debug scripts (category resolution, date-edit roundtrips, permission checks, catalogue scans) rather than a formal automated test suite — there is no configured `npm test` runner (`package.json`'s `test` script is a placeholder).
+- `test/` holds local, git-ignored dev scripts (category resolution, date-edit roundtrips, permission checks, catalogue scans). They are not part of `npm test`.
 
 ### Required Discord bot intents
 Configured in `client.js`: `Guilds`, `GuildMessages`, `MessageContent`, `GuildMembers`. Ensure **Server Members Intent** and **Message Content Intent** are enabled for the bot application in the Discord Developer Portal, or the bot will fail to receive the data these features depend on.
@@ -359,8 +418,9 @@ Configured in `client.js`: `Guilds`, `GuildMessages`, `MessageContent`, `GuildMe
 
 ## 10. Notes for Maintainers
 
-- **Config-over-code:** Ticket types and several other subsystems intentionally avoid hardcoded per-type branches in favor of JSON-configured definitions — prefer adding entries to `data/*.json` (via the relevant slash command) over hand-editing `config/` files where a runtime command exists.
+- **Config-over-code:** Ticket types and several other subsystems intentionally avoid hardcoded per-type branches in favor of JSON-configured definitions — prefer adding entries to `data/*.json` (via the relevant slash command) over hand-editing code where a runtime command exists.
 - **Approval-queue pattern:** Any economy-affecting action initiated by a DM (as opposed to an Admin) is expected to route through `features/league/pendingActions.js` for admin sign-off. When adding new DM-facing grant/item commands, follow the existing pattern in `features/league/grants/` rather than writing directly to Notion.
-- **IST-based scheduling:** Any new time-based feature should follow `scheduler.js`'s pattern of converting to `Asia/Kolkata` explicitly rather than relying on host timezone.
+- **IST-based scheduling:** Any new time-based feature should follow the pattern of `features/games/activation/scheduler.js` of converting to `Asia/Kolkata` explicitly rather than relying on host timezone.
 - **Two-page Notion locking:** any operation that must update two Notion pages together (transfers, trades) should use `withTwoPageLocks` to avoid partial-write races, and should report a `stage` on failure so admins can manually reconcile.
-- **`.gitignore`** excludes `node_modules/`, `.git/`, `*.log`, and `.env` — confirmed by the zip command used to package this bundle.
+- **Every route declares a policy.** A new button, modal, select or command route must name its access policy in the feature's `manifest.js`; the bot refuses to start otherwise. Prefer a named policy in `shared/auth/policies.js` over a check inside the handler.
+- **`.gitignore`** excludes `node_modules/`, `*.log`, `.env`, `token.txt`, `url.txt`, `temp/`, `test/`, `scripts/*` (except `scripts/art-thread.js`) and `data/*` (except `channels.js`, `downtimeBlueprints.json`, `downtimeQuotes.json` and `gameFields.json`). The runtime state in `data/` is therefore not in git: back it up separately.

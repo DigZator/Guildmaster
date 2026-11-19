@@ -10,7 +10,7 @@ is never used in `deploy-commands.js`), so every member sees every command. Auto
 permission check, and none of the autocomplete handlers check anything. A member typing in an admin command
 gets suggestions, even though running the command is refused.
 
-**What is exposed** (read from `interactions/commandHandler.js` and the handlers it calls):
+**What is exposed** (read from the router, `core/router.js`, and the handlers it calls):
 
 | Typing in | Member sees |
 |---|---|
