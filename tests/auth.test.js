@@ -167,3 +167,15 @@ test('policies are frozen so nothing can loosen one at runtime', () => {
     assert.throws(() => { 'use strict'; auth.POLICIES.admin.who.push('HR_ROLE_ID'); }, TypeError);
     assert.throws(() => { 'use strict'; auth.POLICIES.admin_or_discord_admin.permissions.push('ManageMessages'); }, TypeError);
 });
+
+test('policy "adventurer": only the Adventurer role passes (the Admins role does not on its own)', () => {
+    const withRole = (id) => ({ member: { roles: { cache: [{ id }] } } });
+    const env = { ADVENTURER_ROLE_ID: '200000000000000008' };
+    assert.equal(auth.can('adventurer', withRole('200000000000000008'), env), true);
+    assert.equal(auth.can('adventurer', withRole(ROLE.admin), env), false);
+    assert.equal(auth.can('adventurer', withRole(ROLE.other), env), false);
+    assert.equal(auth.can('adventurer', { member: { roles: { cache: [] } } }, env), false);
+    // an unset role variable denies everyone (the startup report warns about it)
+    assert.equal(auth.can('adventurer', withRole('200000000000000008'), {}), false);
+    assert.deepEqual(auth.validate(), []);
+});

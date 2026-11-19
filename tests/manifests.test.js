@@ -21,6 +21,7 @@ const registry = loaded.registry && {
 // What the snapshot records for a check: the old isAdminChannel type, or (for a policy that never had one) its own name.
 const policyForLegacy = Object.fromEntries(Object.values(POLICIES).filter(p => p.legacy).map(p => [p.legacy, p.name]));
 policyForLegacy.admin_or_discord_admin = 'admin_or_discord_admin';
+policyForLegacy.adventurer = 'adventurer';
 
 const keys = (map) => [...map.keys()].sort();
 const prefixes = (table) => table.prefix.map(p => p.id).sort();
@@ -87,6 +88,7 @@ const COMMAND_DENIED = {
 };
 const ENFORCED_SUBCOMMANDS = {
     'the_long_rest setup': 'admin', 'the_long_rest reindex': 'admin',
+    'the_long_rest add': 'adventurer',   // plan item 12: players only
     'ticket setup': 'admin', 'ticket config': 'admin', 'ticket reset_counter': 'admin',
     'ticket type add': 'admin', 'ticket type edit': 'admin', 'ticket type remove': 'admin', 'ticket type list': 'admin',
     'channel_file file': 'cmd',   // the rest of /channel_file (protect add/remove/list) is the command's own 'admin'

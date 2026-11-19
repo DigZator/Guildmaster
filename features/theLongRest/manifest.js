@@ -14,6 +14,7 @@ module.exports = {
         subcommands: {
             setup: { policy: 'admin', denied: '❌ You don\'t have permission to run this.' },
             reindex: { policy: 'admin', denied: '❌ You don\'t have permission to run this.' },
+            add: { policy: 'adventurer', denied: '❌ You don\'t have permission to run this.' },
             remove: { policy: 'open', gate: 'own: author, or tlr_mod for any memorial' },
         },
     }],

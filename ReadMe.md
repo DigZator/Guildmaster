@@ -107,7 +107,7 @@ All Discord interactions (slash commands, autocomplete, buttons, modals, select 
 ### 4.2 Manifests and access policies
 Each feature declares its routes in `features/<name>/manifest.js`: `{ name, commands, buttons, modals, selects, userSelects, init? }`. Every route names a `policy` on purpose (`open` is a visible decision, never a default). A route may also carry `denied` (its refusal text) and `gate` (documentation of a check that still lives inside the handler; never enforced).
 
-`shared/auth/policies.js` holds the named policies. `auth.can(policy, interaction)` reads roles and channels from the environment each time it is called, and an unknown policy name throws instead of silently denying.
+`shared/auth/policies.js` holds the named policies (ten). `auth.can(policy, interaction)` reads roles and channels from the environment each time it is called, and an unknown policy name throws instead of silently denying.
 
 | Policy | Who passes |
 |---|---|
@@ -117,6 +117,7 @@ Each feature declares its routes in `features/<name>/manifest.js`: `{ name, comm
 | `admin_or_discord_admin` | the Admins role **or** Discord's Administrator permission (`/verification`) |
 | `bot_legacy`, `league_legacy` | role **or** channel; the combine mode can be overridden with `ADMIN_CHECK_MODE_BOT` / `ADMIN_CHECK_MODE_LEAGUE` in `.env` |
 | `hr`, `cmd` | the HR role, the CMD role (the Admins role satisfies neither) |
+| `adventurer` | the Adventurer role (the Admins role does not satisfy it on its own); used by `/the_long_rest add` |
 | `tlr_mod` | Admins or Clerk of Mortal Affairs (The Long Rest moderators) |
 
 Some checks deliberately stay inside handlers because they are not plain role checks (ticket staff and raiser rules, the memorial author-or-moderator rule, the per-action active-character checks of the league). Those handlers ask `auth.can(...)` themselves.
@@ -168,7 +169,7 @@ Commands are defined with `SlashCommandBuilder` in each feature's `definitions.j
 | `/list_games [browsing] [n] [format_filter] [type_filter] [public]` | Browse upcoming announced games, with format (Online/In-Person/Play-by-Post) and type (One-Shot/Mini-Adventure/Campaign/Workshop) filters |
 | `/get_players <game>` | List players signed up for a table (autocomplete game search) |
 | `/game_info <uid> [public]` | Detailed info about a specific game |
-| `/the_long_rest add/remove/setup/reindex` | Character memorial board — post, browse, or remove memorials |
+| `/the_long_rest add/remove/setup/reindex` | Character memorial board — post, browse, or remove memorials. `add` needs the Adventurer role; `setup` and `reindex` are admin-only |
 
 ### 5.2 Server Admin Commands
 

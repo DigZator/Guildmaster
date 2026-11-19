@@ -37,6 +37,10 @@ const definitions = {
     // policy field that grants access whatever `combine` says, so it is declared on exactly the policies that mean it.
     admin_or_discord_admin: { who: ['ADMINS_ROLE_ID'], where: [], combine: 'role', permissions: ['Administrator'] },
 
+    // Anyone holding the Adventurer role (the role every current player has). Used by routes that are for players only
+    // (plan item 12: /the_long_rest add). The Admins role does not satisfy it on its own.
+    adventurer: { who: ['ADVENTURER_ROLE_ID'], where: [], combine: 'role' },
+
     // The Long Rest moderators: Admins or Clerk of Mortal Affairs (the old isTlrMod helper, now deleted).
     tlr_mod: { who: ['ADMINS_ROLE_ID', 'CLERK_OF_MORTAL_AFFAIRS_ROLE_ID'], where: [], combine: 'role' },
 };
