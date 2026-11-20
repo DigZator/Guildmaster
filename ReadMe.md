@@ -117,7 +117,7 @@ Each feature declares its routes in `features/<name>/manifest.js`: `{ name, comm
 | `admin_or_discord_admin` | the Admins role **or** Discord's Administrator permission (`/verification`) |
 | `bot_legacy`, `league_legacy` | role **or** channel; the combine mode can be overridden with `ADMIN_CHECK_MODE_BOT` / `ADMIN_CHECK_MODE_LEAGUE` in `.env` |
 | `hr`, `cmd` | the HR role, the CMD role (the Admins role satisfies neither) |
-| `adventurer` | the Adventurer role (the Admins role does not satisfy it on its own); used by `/the_long_rest add` |
+| `adventurer` | the Adventurer role (the Admins role does not satisfy it on its own); used by `/the_long_rest add` and `/keep_alive` |
 | `tlr_mod` | Admins or Clerk of Mortal Affairs (The Long Rest moderators) |
 
 Some checks deliberately stay inside handlers because they are not plain role checks (ticket staff and raiser rules, the memorial author-or-moderator rule, the per-action active-character checks of the league). Those handlers ask `auth.can(...)` themselves.
@@ -127,7 +127,7 @@ Each feature lives in `features/<name>/` and is reached from outside only throug
 
 | Feature | Folder | What it holds |
 |---|---|---|
-| General | `features/general/` | `/ping`, `/help` (autocomplete), `/keep_alive`, the thread alert log and activity report, the trap channel |
+| General | `features/general/` | `/ping`, `/help` (autocomplete), `/keep_alive` (Adventurers only; it also switches Keep Alive off), the thread alert log and activity report, the trap channel |
 | Games | `features/games/` | `/list_games`, `/game_info`, `/get_players`, `/announce_game`, `/edit_game`, `/create_campaign`, `/manipulate_table` (`tableAdmin/`), `/schedule_activation` (`activation/`), the games cache watcher |
 | League | `features/league/` | `/league`, `/leaguedm`, `/leagueadmin`: character, inventory, shop and marketplace, downtime, quests, grants and approvals, the Notion data layer (`notion/`), the 5etools catalogue |
 | Messaging | `features/messaging/` | `/rss` (`rss/`), `/anon_msg` (`anon/`) |

@@ -75,6 +75,7 @@ const ENFORCED_COMMANDS = {
     rss: 'admin_ctrl', anon_msg: 'admin_ctrl', schedule_activation: 'admin_ctrl',
     leagueadmin: 'league_legacy', direct_line: 'hr', channel_file: 'admin',
     config: 'admin', verification: 'admin_or_discord_admin',
+    keep_alive: 'adventurer',   // plan item 9: players only (keeps the router's default refusal)
 };
 // Commands whose refusal is not the router's default: the exact text their handler used to give.
 const COMMAND_DENIED = {

@@ -34,18 +34,20 @@
     {
       "route": "keep_alive",
       "results": {
-        "no-isAdminChannel-call | ❌ `/keep_alive` can only be used inside a thread.": [
+        "adventurer=false | ❌ You do not have permission to use this command.": [
           "nobody",
           "admins-role",
           "hr-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
-          "player-roles",
           "discord-administrator",
           "nobody@ctrl-channel",
           "nobody@league-channel",
           "admins-role@ctrl-channel"
+        ],
+        "adventurer=true | ❌ `/keep_alive` can only be used inside a thread.": [
+          "player-roles"
         ]
       }
     },
