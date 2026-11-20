@@ -1,18 +1,9 @@
-const DRAFT_TTL_MS = 30 * 60 * 1000; // 30 minutes
+const { createTtlStore } = require('../../shared/utilities/ttlStore');
 
-const store = new Map();
-const timeouts = new Map();
+const store = createTtlStore({ ttlMs: 30 * 60 * 1000 }); // 30 minutes
 
 function set(userId, value) {
-    if (timeouts.has(userId)) {
-        clearTimeout(timeouts.get(userId));
-    }
     store.set(userId, value);
-    const timeout = setTimeout(() => {
-        store.delete(userId);
-        timeouts.delete(userId);
-    }, DRAFT_TTL_MS);
-    timeouts.set(userId, timeout);
 }
 
 function get(userId) {
@@ -24,10 +15,6 @@ function has(userId) {
 }
 
 function del(userId) {
-    if (timeouts.has(userId)) {
-        clearTimeout(timeouts.get(userId));
-        timeouts.delete(userId);
-    }
     return store.delete(userId);
 }
 
