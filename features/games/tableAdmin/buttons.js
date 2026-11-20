@@ -1,7 +1,7 @@
 const { decodeId } = require('./dashboardId');
 const { renderDashboard } = require('./dashboardRender');
 const { getTestGame, addSeat, editSeatStatus, autoAssignWaitlist } = require('./data');
-const { updateGameProperties } = require('../../../utils/notion');
+const { updateGameProperties } = require('../../../shared/notion/games');
 const { buildSeatSelectRow } = require('./seatSelect');
 const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder: ModalActionRow } = require('discord.js');
 const { EPHEMERAL } = require('../../../shared/utilities/ephemeral');

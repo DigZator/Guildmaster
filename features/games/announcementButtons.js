@@ -1,7 +1,7 @@
 const { ActionRowBuilder, StringSelectMenuBuilder, EmbedBuilder } = require('discord.js');
 const { getRoleMention, sendChunkedText, clearSessionTimeout, restoreSession, isCurrentPreview, SESSION_GONE_MESSAGE, STALE_PREVIEW_MESSAGE } = require('./announcementHelper');
 const { invalidateCache } = require('../../shared/data-access/cache');
-const { updateGameProperties } = require('../../utils/notion');
+const { updateGameProperties } = require('../../shared/notion/games');
 const { addToQueue, getQueue } = require('./activation/activationQueue');
 const { hasCustomRegistrationLink } = require('./registrationDefaults');
 const { sessions } = require('./sessionStore');

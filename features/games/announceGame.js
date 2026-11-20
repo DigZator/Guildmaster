@@ -1,4 +1,4 @@
-const { fetchGameByUID } = require('../../utils/notion');
+const { fetchGameByUID } = require('../../shared/notion/games');
 const { buildAnnouncementEmbed, buildWhatsApp, sendChunkedText, getPreviewButtons, getPreviewWarnings, setSessionTimeout } = require('./announcementHelper');
 const { sessions } = require('./sessionStore');
 const { EPHEMERAL } = require('../../shared/utilities/ephemeral');

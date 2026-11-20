@@ -15,9 +15,8 @@ const DM_ROLE_ID = process.env.DM_ROLE_ID;
 
 // ─── Notion setup ─────────────────────────────────────────────────────────────
 
-const { Client } = require('@notionhq/client');
+const notion = require('../../../shared/notion/client');
 const { EPHEMERAL } = require('../../../shared/utilities/ephemeral');
-const notion = new Client({ auth: process.env.NOTION_TOKEN });
 const QUEST_LOG_DB_ID = process.env.LEAGUE_QUEST_LOG_DB_ID;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────

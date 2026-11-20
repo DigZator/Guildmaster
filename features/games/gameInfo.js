@@ -1,5 +1,5 @@
 const { buildAnnouncementEmbed } = require('./announcementHelper');
-const { fetchGameByUID } = require('../../utils/notion');
+const { fetchGameByUID } = require('../../shared/notion/games');
 const { EPHEMERAL } = require('../../shared/utilities/ephemeral');
 
 module.exports = async (interaction, client) => {

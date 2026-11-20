@@ -1,8 +1,7 @@
-const { Client } = require('@notionhq/client');
+const notion = require('../../../shared/notion/client');
 const client = require('../../../client');
 const { reportError } = require('../../../shared/utilities/errorReporter');
 
-const notion = new Client({ auth: process.env.NOTION_TOKEN });
 
 const DB = {
   characters:  process.env.LEAGUE_CHARACTERS_DB_ID,

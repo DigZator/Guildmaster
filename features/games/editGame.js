@@ -1,7 +1,7 @@
 const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } = require('discord.js');
 const { getCachedGames } = require('../../shared/data-access/cache');
 const gameFields = require('../../data/gameFields.json');
-const { fetchPage, stringifyPropertyValue } = require('../../utils/notion');
+const { fetchPage, stringifyPropertyValue } = require('../../shared/notion/games');
 const editGameSession = require('./editGameSession');
 const { EPHEMERAL } = require('../../shared/utilities/ephemeral');
 

@@ -112,6 +112,8 @@
     "shared/data-access/cache.js | TS2362 | The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.": 1,
     "shared/data-access/cache.js | TS2363 | The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.": 1,
     "shared/data-access/cacheAlert.js | TS2353 | Object literal may only specify known properties, and 'message' does not exist in type '{ context?: {}; scope?: string; }'.": 1,
+    "shared/notion/games.js | TS2339 | Property 'created_time' does not exist on type 'DataSourceObjectResponse | PageObjectResponse | PartialDataSourceObjectResponse | PartialPageObjectResponse'.": 2,
+    "shared/notion/games.js | TS2339 | Property 'properties' does not exist on type 'DataSourceObjectResponse | PageObjectResponse | PartialDataSourceObjectResponse | PartialPageObjectResponse'.": 5,
     "shared/ticketConfig/guildConfig.js | TS2353 | Object literal may only specify known properties, and 'categoryId' does not exist in type 'any[]'.": 1,
     "shared/transcript/build.js | TS2339 | Property 'closeFeedback' does not exist on type '{ preserveAttachments?: boolean; }'.": 1,
     "shared/transcript/build.js | TS2339 | Property 'closeReason' does not exist on type '{ preserveAttachments?: boolean; }'.": 1,
@@ -131,8 +133,6 @@
     "shared/transcript/staging.js | TS2353 | Object literal may only specify known properties, and 'maxBytes' does not exist in type '{ timeoutMs?: number; }'.": 1,
     "shared/transcript/staging.js | TS2741 | Property 'refreshUrl' is missing in type '{}' but required in type '{ attempts?: number; refreshUrl: any; retryBaseMs?: number; }'.": 2,
     "shared/utilities/errorReporter.js | TS2339 | Property 'error' does not exist on type '{ context?: {}; scope?: string; }'.": 1,
-    "shared/utilities/errorReporter.js | TS2339 | Property 'message' does not exist on type '{ context?: {}; scope?: string; }'.": 1,
-    "utils/notion.js | TS2339 | Property 'created_time' does not exist on type 'DataSourceObjectResponse | PageObjectResponse | PartialDataSourceObjectResponse | PartialPageObjectResponse'.": 2,
-    "utils/notion.js | TS2339 | Property 'properties' does not exist on type 'DataSourceObjectResponse | PageObjectResponse | PartialDataSourceObjectResponse | PartialPageObjectResponse'.": 5
+    "shared/utilities/errorReporter.js | TS2339 | Property 'message' does not exist on type '{ context?: {}; scope?: string; }'.": 1
   }
 }

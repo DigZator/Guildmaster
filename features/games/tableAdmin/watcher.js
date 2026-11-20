@@ -13,7 +13,7 @@
 
 const { onCacheRefresh } = require('../../../shared/data-access/cache');
 const { getTestGame, fetchTestGameCounts } = require('./data');
-const { updateGameProperties } = require('../../../utils/notion');
+const { updateGameProperties } = require('../../../shared/notion/games');
 const { GUILDMASTER_CTRL_CHANNEL_ID, BOT_DEBUGGING_CHANNEL_ID } = require('../../../data/channels');
 const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 

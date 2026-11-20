@@ -46,7 +46,6 @@ The bot maintains its own local JSON data store (`/data`) for tickets, RSS feeds
 │   ├── transcript/             The transcript engine (tickets, direct lines, channel filing)
 │   ├── archive/, ticketConfig/ Archive channel helper and setting; per-guild ticket settings
 │   └── utilities/              errorReporter, interactionLock, dateFormat, downloadAttachment, EPHEMERAL
-├── utils/notion.js           The Notion client for the game-scheduling side
 ├── data/                     Runtime JSON state (git-ignored, except a few static files). The live state files are reached through `shared/data-access/paths.js` (`statePath()`), which uses `GUILDMASTER_STATE_DIR`, else `state/` if that folder exists, else `data/`
 ├── tests/                    The offline safety net (see tests/README.md)
 ├── scripts/                  Diagnostics. Only art-thread.js (character-art archive thread logic) is tracked
@@ -307,7 +306,7 @@ Persistent runtime state lives under `/data` as JSON files, generally read/writt
 | `gameFields.json` | Field metadata for `/edit_game` autocomplete |
 | `channels.js` | Central export of channel-ID env vars for reuse across modules |
 
-### 7.2 Notion integration (`utils/notion.js`, `features/league/notion/`)
+### 7.2 Notion integration (`shared/notion/`, `features/league/notion/`)
 The league character economy is authoritative in Notion, not local JSON:
 
 - **Characters DB** — profile fields, class/species/background, status, art, gold, reputation, milestones (via `LEAGUE_CHARACTERS_DB_ID`)

@@ -16,7 +16,7 @@
 // /get_players command. Swap this derivation out once the real Status field
 // exists on the Seats DB.
 
-const { fetchPage, fetchSeats, createSeat, createPlayerPage, assignPlayerToSeat, setSeatStatus, updateGameProperties } = require('../../../utils/notion');
+const { fetchPage, fetchSeats, createSeat, createPlayerPage, assignPlayerToSeat, setSeatStatus, updateGameProperties } = require('../../../shared/notion/games');
 const { getCachedGames } = require('../../../shared/data-access/cache');
 const { getPlayers } = require('../fillout');
 

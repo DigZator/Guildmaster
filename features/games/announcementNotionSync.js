@@ -1,4 +1,4 @@
-const { updateGameProperties } = require('../../utils/notion');
+const { updateGameProperties } = require('../../shared/notion/games');
 const { formatValue } = require('./editGameFormat');
 
 const FIELD_TO_NOTION = {

@@ -1,4 +1,4 @@
-// const { fetchGames } = require('../../utils/notion');
+// const { fetchGames } = require('../../shared/notion/games');
 const { getCachedGames } = require('../../shared/data-access/cache');
 
 async function gameAutocomplete(interaction) {

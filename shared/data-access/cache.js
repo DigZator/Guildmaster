@@ -1,4 +1,4 @@
-const { fetchGames } = require('../../utils/notion');
+const { fetchGames } = require('../notion/games');
 
 const CACHE_TTL = 2 * 60 * 1000; // 2 minutes
 

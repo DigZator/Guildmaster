@@ -1,10 +1,8 @@
 require('dotenv').config();
 const dns = require('dns').promises;
 const net = require('net');
-const { Client } = require('@notionhq/client');
-const { formatDateForDisplay } = require('../shared/utilities/dateFormat');
-
-const notion = new Client({ auth: process.env.NOTION_TOKEN });
+const notion = require('./client');
+const { formatDateForDisplay } = require('../utilities/dateFormat');
 const DATASOURCE_ID = process.env.DATASOURCE_ID;
 const SEATS_DATASOURCE_ID = process.env.SEATS_DATASOURCE_ID;
 const PLAYERS_DATASOURCE_ID = process.env.PLAYERS_DATASOURCE_ID;
@@ -113,7 +111,7 @@ function countOpenSeats(seats, gamePageId) {
 }
 
 async function fetchGameByUID(uid) {
-	const { getCachedGames } = require('../shared/data-access/cache');
+	const { getCachedGames } = require('../data-access/cache');
 	const games = await getCachedGames();
 	return games.find(g => g.uid === uid) || null;
 }

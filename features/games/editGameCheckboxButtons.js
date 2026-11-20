@@ -1,5 +1,5 @@
 const { EmbedBuilder } = require('discord.js');
-const { updateGameProperties } = require('../../utils/notion');
+const { updateGameProperties } = require('../../shared/notion/games');
 const { invalidateCache } = require('../../shared/data-access/cache');
 const editGameSession = require('./editGameSession');
 const { formatValue } = require('./editGameFormat');

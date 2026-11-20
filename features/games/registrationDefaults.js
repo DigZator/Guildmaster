@@ -1,5 +1,5 @@
 const { onCacheRefresh, invalidateCache } = require('../../shared/data-access/cache');
-const { updateGameProperties } = require('../../utils/notion');
+const { updateGameProperties } = require('../../shared/notion/games');
 const { DEFAULT_REGISTRATION_LINE, DEFAULT_REGISTRATION_LINK, LINKED_REGISTRATION_LINE } = require('./registrationConstants');
 
 function hasCustomRegistrationLink(game) {
