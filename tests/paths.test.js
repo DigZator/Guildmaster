@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { resolveStateDir, statePath, staticDataPath, STATE_DIR } = require('../shared/data-access/paths');
+const { stateDir, stateFile } = require('./helpers/repo');
 
 const root = path.resolve(__dirname, '..');
 
@@ -23,18 +24,17 @@ test('paths: GUILDMASTER_STATE_DIR wins over both, and is made absolute', () => 
     assert.equal(resolveStateDir({ env: { GUILDMASTER_STATE_DIR: '' }, root: '/app', exists: () => false }), path.join('/app', 'data'));
 });
 
-test('paths: in this checkout the state folder is data/ (no state/ here) and static files are always in data/', () => {
-    assert.equal(fs.existsSync(path.join(root, 'state')), false);
-    assert.equal(STATE_DIR, path.join(root, 'data'));
-    assert.equal(statePath('x.json'), path.join(root, 'data', 'x.json'));
-    assert.equal(statePath('channelFileJobs'), path.join(root, 'data', 'channelFileJobs'));
+test('paths: on this machine the state folder is where the test helper works it out, and static files are always in data/', () => {
+    assert.equal(STATE_DIR, stateDir);
+    assert.equal(statePath('x.json'), stateFile('x.json'));
+    assert.equal(statePath('channelFileJobs'), stateFile('channelFileJobs'));
     assert.equal(staticDataPath('downtimeQuotes.json'), path.join(root, 'data', 'downtimeQuotes.json'));
 });
 
 test('paths: the real default (no setting) resolves like the pure function with the real folder check', () => {
     const saved = process.env.GUILDMASTER_STATE_DIR;
     delete process.env.GUILDMASTER_STATE_DIR;
-    try { assert.equal(resolveStateDir(), path.join(root, 'data')); } finally { if (saved !== undefined) process.env.GUILDMASTER_STATE_DIR = saved; }
+    try { assert.equal(resolveStateDir(), stateDir); } finally { if (saved !== undefined) process.env.GUILDMASTER_STATE_DIR = saved; }
 });
 
 function sources(dir) {

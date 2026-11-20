@@ -35,18 +35,22 @@ for (const fn of ['writeFile', 'appendFile', 'rename', 'unlink', 'rm', 'rmdir', 
 }
 fs.createWriteStream = offline;
 
-// Hermetic reads: replies must not depend on the machine this runs on. Runtime stores in data/, the real
+// Hermetic reads: replies must not depend on the machine this runs on. Runtime stores in data/ and state/, the real
 // .env, and anything else under the home directory (for example ~/5etools-src) look like they do not exist.
 // The five tracked data files and everything inside the repo (modules, node_modules) read normally.
 const os = require('os');
 const TRACKED_DATA = new Set(['channels.js', 'gameFields.json', 'downtimeQuotes.json', 'downtimeBlueprints.json']);
 const dataDir = path.join(root, 'data') + path.sep;
+// the state folder (data/ today, state/ after the move, or GUILDMASTER_STATE_DIR): live files there must look absent too
+const stateDirs = [path.join(root, 'state'), process.env.GUILDMASTER_STATE_DIR ? path.resolve(process.env.GUILDMASTER_STATE_DIR) : null]
+    .filter(Boolean).map(d => d + path.sep);
 const home = os.homedir() + path.sep;
 const hidden = (p) => {
     if (typeof p !== 'string') return false;
     const abs = path.resolve(p);
     if (abs === path.join(root, '.env')) return true;
     if (abs.startsWith(dataDir)) return !TRACKED_DATA.has(path.basename(abs));
+    if (stateDirs.some(d => abs.startsWith(d))) return true;
     return abs.startsWith(home) && !abs.startsWith(root + path.sep);
 };
 const enoent = (p) => Object.assign(new Error(`ENOENT: no such file or directory, open '${p}'`), { code: 'ENOENT', errno: -2, syscall: 'open', path: p });

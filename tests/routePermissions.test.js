@@ -12,21 +12,22 @@ const fs = require('fs');
 const path = require('path');
 const { buildRoutePermissions, plain } = require('./helpers/snapshots');
 const { differences } = require('./helpers/diff');
-const { root } = require('./helpers/repo');
+const { root, stateDir } = require('./helpers/repo');
 
 const stored = () => JSON.parse(fs.readFileSync(path.join(__dirname, 'snapshots', 'routePermissions.json'), 'utf8'));
 
 function dataFingerprint() {
-    const dir = path.join(root, 'data');
     const out = {};
-    (function walk(d) {
-        if (!fs.existsSync(d)) return;
-        for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-            const full = path.join(d, e.name);
-            if (e.isDirectory()) walk(full);
-            else { const st = fs.statSync(full); out[path.relative(dir, full)] = `${st.size}:${st.mtimeMs}`; }
-        }
-    })(dir);
+    for (const dir of new Set([path.join(root, 'data'), stateDir])) {
+        (function walk(d) {
+            if (!fs.existsSync(d)) return;
+            for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+                const full = path.join(d, e.name);
+                if (e.isDirectory()) walk(full);
+                else { const st = fs.statSync(full); out[path.relative(root, full)] = `${st.size}:${st.mtimeMs}`; }
+            }
+        })(dir);
+    }
     return out;
 }
 
