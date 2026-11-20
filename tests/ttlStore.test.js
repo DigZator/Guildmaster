@@ -47,3 +47,22 @@ test('ttlStore: a second set restarts the clock, and two stores do not share ent
         assert.equal(s.has('a'), false);
     } finally { clock.restore(); }
 });
+
+test('expiryTimers: runs the callback after ttlMs, restarts on a second schedule, forgets itself first', async () => {
+    const { createExpiryTimers } = require('../shared/utilities/expiryTimers');
+    const clock = installFakeClock();
+    try {
+        const t = createExpiryTimers({ ttlMs: 1000 });
+        const ran = [];
+        t.schedule('a', () => ran.push('first'));
+        assert.equal(t.pending(), 1);
+        clock.advance(900);
+        t.schedule('a', () => ran.push('second'));
+        clock.advance(900);
+        assert.deepEqual(ran, []);
+        clock.advance(100);
+        assert.deepEqual(ran, ['second']);
+        assert.equal(clock.pending(), 0);
+        assert.equal(t.pending(), 0);   // it forgot the key before running the callback
+    } finally { clock.restore(); }
+});

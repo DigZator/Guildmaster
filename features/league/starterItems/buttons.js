@@ -8,19 +8,17 @@ const {
     getPageById,
 } = require('../notion');
 const { LEAGUE_ADMIN_CHANNEL_ID } = require('../../../data/channels');
+const { createExpiryTimers } = require('../../../shared/utilities/expiryTimers');
 
 const TIMEOUT_MS = 10 * 60 * 1000;
 const sessions = new Map();
-const timeouts = new Map();
+const timers = createExpiryTimers({ ttlMs: TIMEOUT_MS });
 
 function scheduleTimeout(message) {
-    if (timeouts.has(message.id)) clearTimeout(timeouts.get(message.id));
-    const handle = setTimeout(async () => {
-        timeouts.delete(message.id);
+    timers.schedule(message.id, async () => {
         sessions.delete(message.id);
         try { await message.edit({ components: [] }); } catch {}
-    }, TIMEOUT_MS);
-    timeouts.set(message.id, handle);
+    });
 }
 
 function buildCancelRow() {

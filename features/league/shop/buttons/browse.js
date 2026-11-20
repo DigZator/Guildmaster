@@ -1,8 +1,9 @@
 const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 const { buildShopEmbed, buildMarketEmbed } = require('../index');
+const { createExpiryTimers } = require('../../../../shared/utilities/expiryTimers');
 
 const TIMEOUT_MS = 10 * 60 * 1000;
-const timeouts = new Map();
+const timers = createExpiryTimers({ ttlMs: TIMEOUT_MS });
 const sessions = new Map();
 
 function buildRow(kind, page, totalPages, messageId) {
@@ -13,12 +14,9 @@ function buildRow(kind, page, totalPages, messageId) {
 }
 
 function scheduleTimeout(message) {
-    if (timeouts.has(message.id)) clearTimeout(timeouts.get(message.id));
-    const handle = setTimeout(async () => {
-        timeouts.delete(message.id);
+    timers.schedule(message.id, async () => {
         try { await message.edit({ components: [] }); } catch {}
-    }, TIMEOUT_MS);
-    timeouts.set(message.id, handle);
+    });
 }
 
 async function sendPaged(interaction, kind, items, filters) {

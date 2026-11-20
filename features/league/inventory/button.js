@@ -1,11 +1,12 @@
 const { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } = require('discord.js');
 const { getActiveCharacter, getCharacterInventory } = require('../notion');
 const { EPHEMERAL } = require('../../../shared/utilities/ephemeral');
+const { createExpiryTimers } = require('../../../shared/utilities/expiryTimers');
 
 const PAGE_SIZE = 12;
 const TIMEOUT_MS = 10 * 60 * 1000; // 10 minutes
 
-const timeouts = new Map();
+const timers = createExpiryTimers({ ttlMs: TIMEOUT_MS });
 const inventorySessions = new Map();   // message id -> { characterName, items, totalPages }
 
 function buildInventoryEmbed(characterName, items, page, totalPages) {
@@ -53,17 +54,12 @@ function buildPaginationRow(page, totalPages, messageId) {
     );
 }
 
-function scheduleTimeout(message, timeoutMs) {
-    if (timeouts.has(message.id)) clearTimeout(timeouts.get(message.id));
-
-    const handle = setTimeout(async () => {
-        timeouts.delete(message.id);
+function scheduleTimeout(message) {
+    timers.schedule(message.id, async () => {
         try {
             await message.edit({ components: [] });
         } catch (err) { }
-    }, timeoutMs);
-
-    timeouts.set(message.id, handle);
+    });
 }
 
 module.exports = {
@@ -103,7 +99,7 @@ module.exports = {
             fetchReply: true,
         });
 
-        if (totalPages > 1) scheduleTimeout(message, TIMEOUT_MS);
+        if (totalPages > 1) scheduleTimeout(message);
         inventorySessions.set(message.id, { characterName, items, totalPages });
     },
 
@@ -124,7 +120,7 @@ module.exports = {
                 components: [buildPaginationRow(page, totalPages, messageId)],
                 fetchReply: true,
             });
-            scheduleTimeout(message, TIMEOUT_MS);
+            scheduleTimeout(message);
         },
 
         inv_next_: async (interaction) => {
@@ -142,7 +138,7 @@ module.exports = {
                 components: [buildPaginationRow(page, totalPages, messageId)],
                 fetchReply: true,
             });
-            scheduleTimeout(message, TIMEOUT_MS);
+            scheduleTimeout(message);
         },
     },
 };
