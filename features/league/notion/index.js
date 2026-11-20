@@ -16,6 +16,13 @@ const {
 const { createInventoryItem, getCharacterInventory, setItemStatus } = require('./inventory');
 const { createQuestLogEntry, getCharacterQuestLog } = require('./questLog');
 const {
+    getQuestById,
+    createQuestEntryWithUniqueId,
+    getQuestItemNames,
+    queryActiveQuests,
+    queryRecentQuests,
+} = require('./quests');
+const {
     createDowntimeProgress,
     getDowntimeProgressById,
     getActiveDowntimeForCharacter,
@@ -56,6 +63,13 @@ module.exports = {
 	// Quest Log
 	createQuestLogEntry,
 	getCharacterQuestLog,
+
+	// Quest register
+	getQuestById,
+	createQuestEntryWithUniqueId,
+	getQuestItemNames,
+	queryActiveQuests,
+	queryRecentQuests,
 
 	// Concurrency
 	withPageLock,

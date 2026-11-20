@@ -1,9 +1,12 @@
 const { EmbedBuilder } = require('discord.js');
-const { randomBytes }  = require('crypto');
 const {
     updatePageProperty,
     getPageById,
-    withPageLock,
+    getQuestById,
+    createQuestEntryWithUniqueId,
+    getQuestItemNames,
+    queryActiveQuests,
+    queryRecentQuests,
 } = require('../notion');
 const { getCachedGames } = require('../../../shared/data-access/cache');
 const { addAction } = require('../pendingActions');
@@ -15,63 +18,12 @@ const DM_ROLE_ID = process.env.DM_ROLE_ID;
 
 // ─── Notion setup ─────────────────────────────────────────────────────────────
 
-const notion = require('../../../shared/notion/client');
 const { EPHEMERAL } = require('../../../shared/utilities/ephemeral');
-const QUEST_LOG_DB_ID = process.env.LEAGUE_QUEST_LOG_DB_ID;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function isDM(interaction) {
     return interaction.member.roles.cache.has(DM_ROLE_ID);
-}
-
-async function generateQuestId() {
-    let id, exists;
-    do {
-        id = randomBytes(2).toString('hex').toUpperCase();
-        const response = await notion.dataSources.query({
-            data_source_id: QUEST_LOG_DB_ID,
-            filter: { property: 'Quest ID', rich_text: { equals: id } },
-            page_size: 1,
-        });
-        exists = response.results.length > 0;
-    } while (exists);
-    return id;
-}
-
-async function getQuestById(questId) {
-    const response = await notion.dataSources.query({
-        data_source_id: QUEST_LOG_DB_ID,
-        filter: { property: 'Quest ID', rich_text: { equals: questId.toUpperCase() } },
-        page_size: 1,
-    });
-    return response.results[0] ?? null;
-}
-
-async function createQuestLogEntry({ questId, adventureName, date, tier, notes, goldAwarded }) {
-    const properties = {
-        'Adventure Name': { title: [{ text: { content: adventureName } }] },
-        'Quest ID':       { rich_text: [{ text: { content: questId } }] },
-        'Date':           { date: { start: date } },
-        'Status':         { select: { name: 'Active' } },
-        'Verified':       { checkbox: false },
-    };
-    if (tier)         properties['Tier']          = { select: { name: tier } };
-    if (notes)        properties['Notes']         = { rich_text: [{ text: { content: notes } }] };
-    if (goldAwarded)  properties['Gold Awarded']  = { number: goldAwarded };
-
-    return notion.pages.create({
-        parent: { data_source_id: QUEST_LOG_DB_ID },
-        properties,
-    });
-}
-
-async function createQuestLogEntryWithUniqueId(opts) {
-    return withPageLock('__lock:quest-log-id', async () => {
-        const questId = await generateQuestId();
-        const page = await createQuestLogEntry({ ...opts, questId });
-        return { questId, page };
-    });
 }
 
 async function getQuestSummary(questId) {
@@ -92,14 +44,7 @@ async function getQuestSummary(questId) {
         }
     }
 
-    const itemsResponse = await notion.dataSources.query({
-        data_source_id: process.env.LEAGUE_INVENTORY_DB_ID,
-        filter: { property: 'Source Quest', relation: { contains: questPageId } },
-        page_size: 50,
-    });
-    const items = itemsResponse.results.map(page =>
-        page.properties['Item Name']?.title?.[0]?.plain_text ?? 'Unknown Item'
-    );
+    const items = await getQuestItemNames(questPageId);
 
     const draft = questDrafts.getDraft(questId);
     const queuedLines = draft?.status === questDrafts.STATUSES.DRAFT ? draft.lines : [];
@@ -128,12 +73,7 @@ async function dashboardQuestAutocomplete(interaction) {
 
     let response;
     try {
-        response = await notion.dataSources.query({
-            data_source_id: QUEST_LOG_DB_ID,
-            filter: { property: 'Status', select: { equals: 'Active' } },
-            sorts: [{ property: 'Date', direction: 'descending' }],
-            page_size: 50,
-        });
+        response = await queryActiveQuests();
     } catch (err) {
         console.error('[leaguedm dashboard autocomplete] Notion error:', err);
         return interaction.respond([]);
@@ -166,11 +106,7 @@ async function listQuests(interaction) {
 
     let response;
     try {
-        response = await notion.dataSources.query({
-            data_source_id: QUEST_LOG_DB_ID,
-            sorts: [{ property: 'Date', direction: 'descending' }],
-            page_size: 15,
-        });
+        response = await queryRecentQuests();
     } catch (err) {
         console.error('[league quest list] Notion error:', err);
         return interaction.editReply({ content: '❌ Could not fetch quest list. Please try again.' });
@@ -334,7 +270,7 @@ async function removeCharactersFromRoster(quest, characterIds) {
 async function approveQuestLink(entry, interaction) {
     const { adventureName, date, tier, notes, goldAwarded } = entry.payload;
 
-    const { questId, page } = await createQuestLogEntryWithUniqueId({ adventureName, date, tier, notes, goldAwarded });
+    const { questId, page } = await createQuestEntryWithUniqueId({ adventureName, date, tier, notes, goldAwarded });
 
     questDrafts.getOrCreateDraft(questId, {
         questPageId: page.id,
