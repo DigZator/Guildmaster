@@ -75,3 +75,10 @@ test('paths: with GUILDMASTER_STATE_DIR set, every live store goes there and eve
     assert.ok(statics.length >= 1, 'no static downtime file was read');
     for (const p of statics) assert.ok(p.startsWith(path.join(out.root, 'data') + path.sep), `${p} is not in data/`);
 });
+
+test('paths: git ignores the state folder and still ignores the live files in data/', () => {
+    const lines = fs.readFileSync(path.join(root, '.gitignore'), 'utf8').split(/\r?\n/).map(l => l.trim());
+    assert.ok(lines.includes('state/') || lines.includes('state/*') || lines.includes('/state/'), '.gitignore must ignore state/ before the live files move there');
+    assert.ok(lines.includes('data/*'), '.gitignore must still ignore the live files in data/');
+    for (const kept of ['!data/channels.js', '!data/downtimeBlueprints.json', '!data/downtimeQuotes.json', '!data/gameFields.json']) assert.ok(lines.includes(kept), `${kept} must stay tracked`);
+});

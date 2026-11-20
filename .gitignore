@@ -11,6 +11,9 @@ data/*
 !data/gameFields.json
 !data/downtimeQuotes.json
 
+# Live state, once it moves out of data/ (see shared/data-access/paths.js)
+state/
+
 temp/
 # tests/
 test/
