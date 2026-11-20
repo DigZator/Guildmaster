@@ -1,8 +1,8 @@
-const path = require('path');
+const { statePath } = require('../../shared/data-access/paths');
 const { randomBytes } = require('crypto');
 const { createJsonStore } = require('../../shared/data-access/jsonStore');
 
-const store = createJsonStore(path.join(__dirname, '../../data/pendingActions.json'), []);
+const store = createJsonStore(statePath('pendingActions.json'), []);
 
 function addAction(data) {
     const actions = store.load();

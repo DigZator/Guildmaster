@@ -1,4 +1,4 @@
-const path = require('path');
+const { statePath } = require('../shared/data-access/paths');
 const crypto = require('crypto');
 const { EmbedBuilder, ChannelType, PermissionFlagsBits } = require('discord.js');
 const { MAPPINGS } = require('./mappings');
@@ -10,7 +10,7 @@ const SKIPPED_STATUSES = new Set(['unchecked', 'skipped']);
 let defaultStoreInstance;
 function defaultStore() {
     if (!defaultStoreInstance) {
-        defaultStoreInstance = createJsonStore(path.join(__dirname, '../data/mappingReport.json'), { signature: '', postedAt: null, channelId: null });
+        defaultStoreInstance = createJsonStore(statePath('mappingReport.json'), { signature: '', postedAt: null, channelId: null });
     }
     return defaultStoreInstance;
 }

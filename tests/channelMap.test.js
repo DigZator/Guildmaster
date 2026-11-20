@@ -131,5 +131,5 @@ test('requiring core/channelMap loads no module that reads channel ids at load t
         console.log(JSON.stringify(loaded.sort()));`;
     const run = spawnSync(process.execPath, ['-e', script], { cwd: root, encoding: 'utf8', env: { PATH: process.env.PATH } });
     assert.equal(run.status, 0, run.stderr);
-    assert.deepEqual(JSON.parse(run.stdout), ['core/channelMap.js', 'core/mappings.js', 'shared/data-access/jsonStore.js']);
+    assert.deepEqual(JSON.parse(run.stdout), ['core/channelMap.js', 'core/mappings.js', 'shared/data-access/jsonStore.js', 'shared/data-access/paths.js']);
 });

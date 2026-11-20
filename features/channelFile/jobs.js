@@ -1,9 +1,10 @@
+const { statePath } = require('../../shared/data-access/paths');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { randomUUID } = require('crypto');
 
-const JOBS_DIR = process.env.CHANNEL_FILE_JOBS_DIR || path.join(__dirname, '../../data/channelFileJobs');
+const JOBS_DIR = process.env.CHANNEL_FILE_JOBS_DIR || statePath('channelFileJobs');
 const SCHEMA_VERSION = 1;
 
 const PHASES = {

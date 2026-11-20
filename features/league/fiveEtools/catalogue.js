@@ -1,8 +1,9 @@
+const { statePath } = require('../../../shared/data-access/paths');
 const fs = require('fs');
 const path = require('path');
 const DATA_DIR = path.join(process.env.HOME, '5etools-src', 'data');
 
-const CATALOGUE_PATH = path.join(__dirname, '..', '..', '..', 'data', 'catalogue.json');
+const CATALOGUE_PATH = statePath('catalogue.json');
 const { SOURCES: SOURCES_LIST } = require('./sources');
 const SOURCES = new Set(SOURCES_LIST);
 

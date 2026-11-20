@@ -1,7 +1,7 @@
 /**
  * Usage:
  *   const { createJsonStore } = require('./jsonStore');
- *   const store = createJsonStore(path.join(__dirname, '../data/foo.json'), []);
+ *   const store = createJsonStore(statePath('foo.json'), []);   // statePath is in ./paths
  *   const items = store.load();
  *   store.save(items);
  */

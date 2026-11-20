@@ -1,7 +1,7 @@
-const path = require('path');
+const { statePath } = require('../../../shared/data-access/paths');
 const { createJsonStore } = require('../../../shared/data-access/jsonStore');
 
-const store = createJsonStore(path.join(__dirname, '../../../data/anonMessages.json'), []);
+const store = createJsonStore(statePath('anonMessages.json'), []);
 
 function getMessages() {
     return store.load();

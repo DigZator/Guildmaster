@@ -1,4 +1,4 @@
-const path = require('path');
+const { statePath } = require('../../shared/data-access/paths');
 const { ChannelType, PermissionFlagsBits } = require('discord.js');
 const { createJsonStore } = require('../../shared/data-access/jsonStore');
 const channelIds = require('../../data/channels');
@@ -19,7 +19,7 @@ const SUPPORTED_TARGET_TYPES = [
 
 const MAX_LEAK_NAMES = 5;
 
-const protectedStore = createJsonStore(process.env.CHANNEL_FILE_PROTECTED_PATH || path.join(__dirname, '../../data/channelFileProtected.json'), []);
+const protectedStore = createJsonStore(process.env.CHANNEL_FILE_PROTECTED_PATH || statePath('channelFileProtected.json'), []);
 
 // ─── Manual protect list (starts empty; admins add channels) ───────────────
 function listProtected() {

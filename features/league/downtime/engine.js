@@ -1,3 +1,4 @@
+const { statePath, staticDataPath } = require('../../../shared/data-access/paths');
 const fs = require('fs');
 const path = require('path');
 const { EmbedBuilder } = require('discord.js');
@@ -5,9 +6,9 @@ const { adjustCharacterNumbersUnlocked, setCharacterLevel, withPageLock, getPage
 const { resolveLevelUps, LEVEL_CONFIG } = require('../leveling');
 const { getCatalogueItemByName, inferSubtype } = require('../fiveEtools/catalogue');
 
-const BLUEPRINTS_PATH = path.join(__dirname, '..', '..', '..', 'data', 'downtimeBlueprints.json');
-const SEQUENCE_PATH    = path.join(__dirname, '..', '..', '..', 'data', 'downtimeSequence.json');
-const QUOTES_PATH      = path.join(__dirname, '..', '..', '..', 'data', 'downtimeQuotes.json');
+const BLUEPRINTS_PATH = staticDataPath('downtimeBlueprints.json');
+const SEQUENCE_PATH    = statePath('downtimeSequence.json');
+const QUOTES_PATH      = staticDataPath('downtimeQuotes.json');
 
 const TIER_COLORS = [0xe74c3c, 0x3498db, 0x9b59b6, 0xf1c40f, 0x2ecc71, 0xe67e22, 0x1abc9c];
 

@@ -1,7 +1,7 @@
-const path = require('path');
+const { statePath } = require('../../shared/data-access/paths');
 const { createJsonStore } = require('../../shared/data-access/jsonStore');
 
-const store = createJsonStore(path.join(__dirname, '../../data/verification.json'), { users: {} });
+const store = createJsonStore(statePath('verification.json'), { users: {} });
 
 function load() {
     const data = store.load();

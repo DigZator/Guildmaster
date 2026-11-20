@@ -1,8 +1,8 @@
-const path = require('path');
+const { statePath } = require('../../shared/data-access/paths');
 const crypto = require('crypto');
 const { createJsonStore } = require('../../shared/data-access/jsonStore');
 
-const dlStore = createJsonStore(path.join(__dirname, '../../data/directLines.json'), []);
+const dlStore = createJsonStore(statePath('directLines.json'), []);
 
 const locks = new Map();
 

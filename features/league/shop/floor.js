@@ -1,9 +1,9 @@
-const path = require('path');
+const { statePath } = require('../../../shared/data-access/paths');
 const { createJsonStore } = require('../../../shared/data-access/jsonStore');
 const { getCatalogueItemByCode, restockQtyFor, restockCadenceMsFor, defaultPriceFor } = require('../fiveEtools/catalogue');
 
-const floorStore     = createJsonStore(path.join(__dirname, '..', '..', '..', 'data', 'shopFloor.json'), {});
-const overridesStore = createJsonStore(path.join(__dirname, '..', '..', '..', 'data', 'priceOverrides.json'), {});
+const floorStore     = createJsonStore(statePath('shopFloor.json'), {});
+const overridesStore = createJsonStore(statePath('priceOverrides.json'), {});
 
 const TIER_MIN_BY_RARITY = { Common: 1, Uncommon: 1, Rare: 2, 'Very Rare': 3, Legendary: 4 };
 function tierMinFor(rarity) { return TIER_MIN_BY_RARITY[rarity] ?? 1; }

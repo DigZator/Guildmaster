@@ -1,4 +1,4 @@
-const path = require('path');
+const { statePath } = require('../../shared/data-access/paths');
 const { createJsonStore } = require('../../shared/data-access/jsonStore');
 
 const DEFAULTS = {
@@ -23,7 +23,7 @@ const BOUNDS = {
     deadlineDays: [1, 90],
 };
 
-const configStore = createJsonStore(path.join(__dirname, '../../data/verificationConfig.json'), DEFAULTS);
+const configStore = createJsonStore(statePath('verificationConfig.json'), DEFAULTS);
 
 function getConfig() {
     const stored = configStore.load();

@@ -1,7 +1,7 @@
-const path = require('path');
+const { statePath } = require('../../../shared/data-access/paths');
 const { createJsonStore } = require('../../../shared/data-access/jsonStore');
 
-const store = createJsonStore(path.join(__dirname, '../../../data/rssFeeds.json'), []);
+const store = createJsonStore(statePath('rssFeeds.json'), []);
 
 function getFeeds() {
     return store.load();

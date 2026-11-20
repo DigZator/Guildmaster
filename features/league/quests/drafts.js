@@ -1,4 +1,4 @@
-const path = require('path');
+const { statePath } = require('../../../shared/data-access/paths');
 const { randomBytes } = require('crypto');
 const { createJsonStore } = require('../../../shared/data-access/jsonStore');
 
@@ -16,7 +16,7 @@ const LINE_APPLY_STATUSES = Object.freeze({
 
 const LINE_TYPES = Object.freeze(['gold', 'rep', 'item', 'milestone']);
 
-const store = createJsonStore(path.join(__dirname, '../../../data/questRewardDrafts.json'), {});
+const store = createJsonStore(statePath('questRewardDrafts.json'), {});
 
 function makeLineId() {
     return randomBytes(2).toString('hex');

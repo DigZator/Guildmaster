@@ -1,4 +1,4 @@
-const path = require('path');
+const { statePath } = require('../../../shared/data-access/paths');
 const { createJsonStore } = require('../../../shared/data-access/jsonStore');
 const { DEFAULT_REGISTRATION_LINK } = require('../registrationConstants');
 
@@ -14,7 +14,7 @@ const DEFAULT_QUEUE = {
     lastReminderDate: null
 };
 
-const store = createJsonStore(path.join(__dirname, '../../../data/activationQueue.json'), DEFAULT_QUEUE);
+const store = createJsonStore(statePath('activationQueue.json'), DEFAULT_QUEUE);
 
 function getQueue() {
     return store.load();

@@ -1,7 +1,7 @@
-const path = require('path');
+const { statePath } = require('../../shared/data-access/paths');
 const { createJsonStore } = require('../../shared/data-access/jsonStore');
 
-const configStore = createJsonStore(path.join(__dirname, '../../data/tlrDashboardConfig.json'), {
+const configStore = createJsonStore(statePath('tlrDashboardConfig.json'), {
     dashboardChannelId: null,
     dashboardMessageId: null,
 });

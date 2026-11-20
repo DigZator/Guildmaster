@@ -1,8 +1,8 @@
-const path = require('path');
+const { statePath } = require('../../shared/data-access/paths');
 const { createJsonStore } = require('../../shared/data-access/jsonStore');
 
-const ticketsStore  = createJsonStore(path.join(__dirname, '../../data/tickets.json'), []);
-const countersStore = createJsonStore(path.join(__dirname, '../../data/ticketCounters.json'), {});
+const ticketsStore  = createJsonStore(statePath('tickets.json'), []);
+const countersStore = createJsonStore(statePath('ticketCounters.json'), {});
 
 const locks = new Map();
 

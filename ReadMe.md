@@ -47,7 +47,7 @@ The bot maintains its own local JSON data store (`/data`) for tickets, RSS feeds
 │   ├── archive/, ticketConfig/ Archive channel helper and setting; per-guild ticket settings
 │   └── utilities/              errorReporter, interactionLock, dateFormat, downloadAttachment, EPHEMERAL
 ├── utils/notion.js           The Notion client for the game-scheduling side
-├── data/                     Runtime JSON state (git-ignored, except a few static files)
+├── data/                     Runtime JSON state (git-ignored, except a few static files). The live state files are reached through `shared/data-access/paths.js` (`statePath()`), which uses `GUILDMASTER_STATE_DIR`, else `state/` if that folder exists, else `data/`
 ├── tests/                    The offline safety net (see tests/README.md)
 ├── scripts/                  Diagnostics. Only art-thread.js (character-art archive thread logic) is tracked
 ├── test/                     Local ad hoc dev scripts (git-ignored)

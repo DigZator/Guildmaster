@@ -6,7 +6,7 @@
 //     what is saved, and what the next start will use.
 //   - Permission gates (the control and league-admin channels) and mappings managed by other commands are
 //     never read from or written to this file, even if someone edits it by hand.
-const path = require('path');
+const { statePath } = require('../shared/data-access/paths');
 const { MAPPINGS } = require('./mappings');
 const { createJsonStore } = require('../shared/data-access/jsonStore');
 
@@ -15,7 +15,7 @@ const QUIET = /** @type {any} */ ({ log() {}, warn() {} });
 
 let defaultStoreInstance;
 function defaultStore() {
-    if (!defaultStoreInstance) defaultStoreInstance = createJsonStore(path.join(__dirname, '../data/channelMap.json'), /** @type {any} */ ({ channels: {} }));
+    if (!defaultStoreInstance) defaultStoreInstance = createJsonStore(statePath('channelMap.json'), /** @type {any} */ ({ channels: {} }));
     return defaultStoreInstance;
 }
 
