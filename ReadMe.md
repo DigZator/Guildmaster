@@ -184,7 +184,7 @@ Commands are defined with `SlashCommandBuilder` in each feature's `definitions.j
 | `/anon_msg add/rmv/edit` | Create, edit, or remove anonymous messages posted to a channel under a tracked key |
 | `/ticket setup/config/reset_counter/type add/edit/remove/list` | Deploy and configure the support-ticket dashboard, including custom ticket types, categories, and log channels (Admins role, in the control channel) |
 | `/ticket raise <type> [reason] [identification] [details]` | *(Everyone)* Open a ticket. Creates it immediately if `reason` and `identification` are given, otherwise opens the creation form pre-filled with what was typed |
-| `/ticket close [reason] [feedback]` | *(Raiser or ticket staff, inside a ticket channel)* Close the current ticket. Opens a pre-filled form if `reason` is blank. Closing posts a bottom-of-channel message with Resurrect / File buttons; the ticket's control message is pinned |
+| `/ticket close [reason] [feedback]` | *(Anyone standing in the ticket's own channel; only the raiser, the ticket staff and the bot can see it)* Close the current ticket. Opens a pre-filled form if `reason` is blank. Closing posts a bottom-of-channel message with Resurrect / File buttons; the ticket's control message is pinned |
 | `/archive <target>` | Lock and move a channel or category into the configured archive category |
 | `/archive-config <category>` | Set the destination category used by `/archive` |
 | `/channel_file file <target> <location> <private>` | *(CMD role)* Copy a channel and its threads into a thread, verify the copy, then delete the original once an admin approves in the control channel |

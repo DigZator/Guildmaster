@@ -10,7 +10,6 @@ const { ticketCreateCustomId } = require('./buttons');
 const ticketStore = require('./store');
 const ticketFlow = require('./flow');
 const { getTicketType } = require('./ticketTypes');
-const { isTicketStaff, isTicketRaiser, denyMessage } = require('./permissions');
 const { buildCreateModal } = require('./modals');
 const { EPHEMERAL } = require('../../shared/utilities/ephemeral');
 
@@ -241,9 +240,8 @@ async function handleClose(interaction) {
         return interaction.reply({ content: '❌ This command only works inside a ticket channel.', flags: EPHEMERAL });
     }
 
-    if (!isTicketStaff(interaction, ticket) && !isTicketRaiser(interaction, ticket)) {
-        return interaction.reply(denyMessage());
-    }
+    // Anyone standing in the ticket's own channel may close it (plan item 13): only the staff roles, the raiser and the bot
+    // can see a ticket channel, and the lookup above already refuses every other channel.
 
     if (ticket.status !== 'open') {
         return interaction.reply({

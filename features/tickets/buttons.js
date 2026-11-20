@@ -166,7 +166,9 @@ async function handleTicketModal(interaction) {
         if (action === 'closeFeedbackModal') {
             const ticket = ticketStore.getTicketById(ticketId);
             if (!ticket) return interaction.reply({ content: '❌ This ticket record no longer exists.', flags: EPHEMERAL });
-            if (!isTicketStaff(interaction, ticket) && !isTicketRaiser(interaction, ticket)) {
+            // The same people as /ticket close (plan item 13), which opens this form: staff, the raiser, or anyone
+            // submitting it from the ticket's own channel.
+            if (!isTicketStaff(interaction, ticket) && !isTicketRaiser(interaction, ticket) && interaction.channelId !== ticket.channelId) {
                 return interaction.reply(denyMessage());
             }
 

@@ -34,6 +34,7 @@ A failing snapshot test is not always a bug: if the change is intended, update t
 | `channelMap`, `mappings`, `roleVars`, `configCommand` | the saved channel map behind `/config`, the channel mapping registry and startup report (and that `.env.example` covers every variable the code reads), the role-variable warning, and `/config` itself |
 | `leagueRouter`, `leagueHelp` | which handler each `/league` group and subcommand reaches; that the league's `/help` data stays plain data |
 | `downtimeCommand` | the replies of `/league downtime` in the cases that need no outside service (golden file in `snapshots/downtimeCommand.json`; re-record on purpose with `GOLDEN_UPDATE=1`) |
+| `ticketClose` | who can close a ticket: `/ticket close` and its feedback form work for anyone in the ticket's own channel, the form is refused from other channels unless the person is staff or the raiser, and the Close button is still for staff and the raiser only (the route snapshot cannot show this: its fake channel has no ticket) |
 | `listGames` | who sees games that are not released yet (a view, which the route snapshot cannot show) |
 | `channelFileReview` | the channel-filing review message, its Proceed modal and button ids, for four sample jobs |
 | `transcript` | the shared transcript engine: what it prints, how it cuts messages, what it reposts, its size limits |
