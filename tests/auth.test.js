@@ -97,6 +97,23 @@ test('"admin_or_discord_admin": the Admins role passes, Administrator alone pass
     assert.equal(auth.can('admin_or_discord_admin', {}), false);
 });
 
+test('policy "admin_ctrl_or_discord_admin" (plan item 11, /verification): Administrator anywhere, or the Admins role in the control channel', () => {
+    // Reference: the old "botChannelAdmin" answer for the role-and-channel part, plus Discord's Administrator permission.
+    for (const { label, interaction } of everyone()) {
+        for (const [permLabel, memberPermissions] of Object.entries(permissionSets)) {
+            const i = { ...interaction, memberPermissions };
+            const expected = isAdminChannel(i, 'botChannelAdmin') || (memberPermissions?.has?.('Administrator') ?? false);
+            assert.equal(auth.can('admin_ctrl_or_discord_admin', i), expected, `${label} / ${permLabel}`);
+        }
+    }
+    const as = (roles, channelId, memberPermissions) => ({ member: { roles: { cache: roles.map(id => ({ id })) } }, channel: { id: channelId }, memberPermissions });
+    assert.equal(auth.can('admin_ctrl_or_discord_admin', as([ROLE.admin], CTRL)), true);
+    assert.equal(auth.can('admin_ctrl_or_discord_admin', as([ROLE.admin], ELSEWHERE)), false);   // the change: role alone is no longer enough
+    assert.equal(auth.can('admin_ctrl_or_discord_admin', as([], ELSEWHERE, { has: () => true })), true);   // Administrator keeps passing anywhere
+    assert.equal(auth.can('admin_ctrl_or_discord_admin', as([], CTRL)), false);   // the channel alone is not enough
+    assert.equal(auth.can('admin_ctrl_or_discord_admin', as([ROLE.hr, ROLE.cmd], CTRL, { has: () => false })), false);
+});
+
 test('the Discord Administrator permission never loosens a policy that does not declare it', () => {
     const admin = { member: { roles: { cache: [] } }, channel: { id: CTRL }, memberPermissions: { has: () => true } };
     for (const policy of Object.values(auth.POLICIES)) {

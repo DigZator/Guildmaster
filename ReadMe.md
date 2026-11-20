@@ -107,14 +107,15 @@ All Discord interactions (slash commands, autocomplete, buttons, modals, select 
 ### 4.2 Manifests and access policies
 Each feature declares its routes in `features/<name>/manifest.js`: `{ name, commands, buttons, modals, selects, userSelects, init? }`. Every route names a `policy` on purpose (`open` is a visible decision, never a default). A route may also carry `denied` (its refusal text) and `gate` (documentation of a check that still lives inside the handler; never enforced).
 
-`shared/auth/policies.js` holds the named policies (ten). `auth.can(policy, interaction)` reads roles and channels from the environment each time it is called, and an unknown policy name throws instead of silently denying.
+`shared/auth/policies.js` holds the named policies (eleven). `auth.can(policy, interaction)` reads roles and channels from the environment each time it is called, and an unknown policy name throws instead of silently denying.
 
 | Policy | Who passes |
 |---|---|
 | `open` | everyone |
 | `admin` | the Admins role |
-| `admin_ctrl` | the Admins role **and** standing in the control channel (a thread counts as its parent) |
-| `admin_or_discord_admin` | the Admins role **or** Discord's Administrator permission (`/verification`) |
+| `admin_ctrl` | the Admins role **and** standing in the control channel (a thread counts as its parent); used by `/config`, `/rss`, `/anon_msg`, `/schedule_activation`, `/the_long_rest setup` and `reindex`, and the `/ticket` admin subcommands |
+| `admin_ctrl_or_discord_admin` | the Admins role in the control channel, **or** Discord's Administrator permission from any channel (`/verification`) |
+| `admin_or_discord_admin` | the Admins role **or** Discord's Administrator permission, from any channel (the `/verification pending` pager buttons) |
 | `bot_legacy`, `league_legacy` | role **or** channel; the combine mode can be overridden with `ADMIN_CHECK_MODE_BOT` / `ADMIN_CHECK_MODE_LEAGUE` in `.env` |
 | `hr`, `cmd` | the HR role, the CMD role (the Admins role satisfies neither) |
 | `adventurer` | the Adventurer role (the Admins role does not satisfy it on its own); used by `/the_long_rest add` and `/keep_alive` |
@@ -135,9 +136,9 @@ Each feature lives in `features/<name>/` and is reached from outside only throug
 | Direct line | `features/directLine/` | `/direct_line` |
 | Archive | `features/archive/` | `/archive`, `/archive-config` |
 | Channel file | `features/channelFile/` | `/channel_file` and the filing engine (`filer/`) |
-| Verification | `features/verification/` | `/verification` |
+| Verification | `features/verification/` | `/verification` (Admins role in the control channel, or Discord Administrator anywhere) |
 | The Long Rest | `features/theLongRest/` | `/the_long_rest` memorials |
-| Config | `features/config/` | `/config` (the channel mappings) |
+| Config | `features/config/` | `/config` (the channel mappings; Admins role, in the control channel) |
 
 Typical files in a feature: `definitions.js` (the `SlashCommandBuilder` blocks), `help.js` (its `/help` families), `manifest.js` (its routes and `init`), `command.js` and the handlers, stores and flows it owns.
 
@@ -169,7 +170,7 @@ Commands are defined with `SlashCommandBuilder` in each feature's `definitions.j
 | `/list_games [browsing] [n] [format_filter] [type_filter] [public]` | Browse upcoming announced games, with format (Online/In-Person/Play-by-Post) and type (One-Shot/Mini-Adventure/Campaign/Workshop) filters |
 | `/get_players <game>` | List players signed up for a table (autocomplete game search) |
 | `/game_info <uid> [public]` | Detailed info about a specific game |
-| `/the_long_rest add/remove/setup/reindex` | Character memorial board — post, browse, or remove memorials. `add` needs the Adventurer role; `setup` and `reindex` are admin-only |
+| `/the_long_rest add/remove/setup/reindex` | Character memorial board — post, browse, or remove memorials. `add` needs the Adventurer role; `setup` and `reindex` need the Admins role in the control channel |
 
 ### 5.2 Server Admin Commands
 
@@ -181,7 +182,7 @@ Commands are defined with `SlashCommandBuilder` in each feature's `definitions.j
 | `/schedule_activation add/remove/view/set-reminder-time/set-activation-time/toggle-reminder/toggle-auto/status/run-now` | Manage the automated daily game-activation queue and its reminder/activation times (IST). `run-now [announce]` forces an immediate activation run; `announce: No` activates without the WhatsApp copy / quest-board post |
 | `/rss add/remove/list` | Manage RSS feeds that auto-post new items to a channel |
 | `/anon_msg add/rmv/edit` | Create, edit, or remove anonymous messages posted to a channel under a tracked key |
-| `/ticket setup/config/reset_counter/type add/edit/remove/list` | Deploy and configure the support-ticket dashboard, including custom ticket types, categories, and log channels |
+| `/ticket setup/config/reset_counter/type add/edit/remove/list` | Deploy and configure the support-ticket dashboard, including custom ticket types, categories, and log channels (Admins role, in the control channel) |
 | `/ticket raise <type> [reason] [identification] [details]` | *(Everyone)* Open a ticket. Creates it immediately if `reason` and `identification` are given, otherwise opens the creation form pre-filled with what was typed |
 | `/ticket close [reason] [feedback]` | *(Raiser or ticket staff, inside a ticket channel)* Close the current ticket. Opens a pre-filled form if `reason` is blank. Closing posts a bottom-of-channel message with Resurrect / File buttons; the ticket's control message is pinned |
 | `/archive <target>` | Lock and move a channel or category into the configured archive category |

@@ -2,6 +2,7 @@
   "personas": [
     "nobody",
     "admin role",
+    "admin role in control channel",
     "control channel only"
   ],
   "entries": [
@@ -11,6 +12,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -21,6 +23,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -31,6 +34,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -41,6 +45,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -51,6 +56,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -61,6 +67,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -71,6 +78,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -81,6 +89,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -91,6 +100,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -101,6 +111,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -111,6 +122,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -121,6 +133,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -131,6 +144,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -141,6 +155,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -151,6 +166,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -161,6 +177,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -171,6 +188,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -181,6 +199,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -191,6 +210,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -201,6 +221,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -211,6 +232,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -221,6 +243,7 @@
         "gameAutocomplete | <gameAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -231,6 +254,7 @@
         "gameAutocomplete | <gameAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -241,6 +265,7 @@
         "(no handler) | 🎫 Label One=k-one": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -251,6 +276,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -261,6 +287,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -271,6 +298,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -281,6 +309,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -291,6 +320,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -301,6 +331,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -311,6 +342,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -321,6 +353,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -331,6 +364,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -341,6 +375,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -351,6 +386,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -361,6 +397,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -371,6 +408,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -381,6 +419,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -391,6 +430,7 @@
         "(no handler) | Label One (s-one)=s-one": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -401,6 +441,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -411,6 +452,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -421,6 +463,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -431,6 +474,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -441,6 +485,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -451,6 +496,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -461,6 +507,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -471,6 +518,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -481,6 +529,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -491,6 +540,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -501,6 +551,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -511,6 +562,7 @@
         "(no handler) | Label One (k-one)=k-one": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -521,6 +573,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -531,6 +584,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -541,6 +595,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -551,6 +606,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -561,6 +617,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -571,6 +628,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -581,6 +639,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -591,6 +650,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -601,6 +661,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -611,6 +672,7 @@
         "(no handler) | Label One (k-one)=k-one": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -621,6 +683,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -631,6 +694,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -641,6 +705,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -651,6 +716,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -661,6 +727,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -671,6 +738,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -681,6 +749,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -691,6 +760,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -701,6 +771,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -711,6 +782,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -721,6 +793,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -731,6 +804,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -741,6 +815,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -751,6 +826,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -761,6 +837,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -771,6 +848,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -781,6 +859,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -791,6 +870,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -801,6 +881,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -811,6 +892,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -821,6 +903,7 @@
         "gameAutocomplete | <gameAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -831,6 +914,7 @@
         "gameAutocomplete | <gameAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -841,6 +925,7 @@
         "gameAutocomplete | <gameAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -851,6 +936,7 @@
         "gameAutocomplete | <gameAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -861,6 +947,7 @@
         "gameAutocomplete | <gameAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -871,6 +958,7 @@
         "gameAutocomplete | <gameAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -881,6 +969,7 @@
         "gameAutocomplete | <gameAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -891,6 +980,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -901,6 +991,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -911,6 +1002,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -921,6 +1013,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -931,6 +1024,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -941,6 +1035,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -951,6 +1046,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -961,6 +1057,7 @@
         "(no handler) | alpha-key=alpha-key,beta-key=beta-key": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -971,6 +1068,7 @@
         "(no handler) | alpha-key=alpha-key,beta-key=beta-key": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -981,6 +1079,7 @@
         "(no handler) | alpha-key=alpha-key,beta-key=beta-key": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -991,6 +1090,7 @@
         "(no handler) | alpha-key=alpha-key,beta-key=beta-key": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1001,6 +1101,7 @@
         "(no handler) | alpha-key=alpha-key,beta-key=beta-key": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1011,6 +1112,7 @@
         "(no handler) | alpha-key=alpha-key,beta-key=beta-key": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1021,6 +1123,7 @@
         "(no handler) | alpha-key=alpha-key,beta-key=beta-key": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1031,6 +1134,7 @@
         "(no handler) | alpha-key=alpha-key,beta-key=beta-key": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1041,6 +1145,7 @@
         "(no handler) | alpha-key=alpha-key,beta-key=beta-key": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1051,6 +1156,7 @@
         "(no handler) | alpha-key=alpha-key,beta-key=beta-key": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1061,6 +1167,7 @@
         "(no handler) | alpha-key=alpha-key,beta-key=beta-key": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1071,6 +1178,7 @@
         "(no handler) | alpha-key=alpha-key,beta-key=beta-key": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1081,6 +1189,7 @@
         "(no handler) | Open Game (1 Jan)=u-open": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1091,6 +1200,7 @@
         "(no handler) | Open Game (1 Jan)=u-open": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1101,6 +1211,7 @@
         "(no handler) | Queued Game=u-queued": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1111,6 +1222,7 @@
         "(no handler) | Queued Game=u-queued": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1121,6 +1233,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1131,6 +1244,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1141,6 +1255,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1151,6 +1266,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1161,6 +1277,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1171,6 +1288,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1181,6 +1299,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1191,6 +1310,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1201,6 +1321,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1211,6 +1332,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1221,6 +1343,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1231,6 +1354,7 @@
         "(no handler) | Pick a group first=none": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1241,6 +1365,7 @@
         "(no handler) | About Help=about": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1251,6 +1376,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1261,6 +1387,7 @@
         "gameAutocomplete | <gameAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1271,6 +1398,7 @@
         "(no handler) | Title=Title,Description=Description,DM Name=DM Name,Location=Location,+21": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1281,6 +1409,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1291,6 +1420,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1301,6 +1431,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1311,6 +1442,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1321,6 +1453,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1331,6 +1464,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1341,6 +1475,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1351,6 +1486,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1361,6 +1497,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1371,6 +1508,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1381,6 +1519,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1391,6 +1530,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1401,6 +1541,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1411,6 +1552,7 @@
         "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1421,6 +1563,7 @@
         "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1431,6 +1574,7 @@
         "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1441,6 +1585,7 @@
         "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1451,6 +1596,7 @@
         "characterOwnAutocomplete | <characterOwnAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1461,6 +1607,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1471,6 +1618,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1481,6 +1629,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1491,6 +1640,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1501,6 +1651,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1511,6 +1662,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1521,6 +1673,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1531,6 +1684,7 @@
         "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1541,6 +1695,7 @@
         "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1551,6 +1706,7 @@
         "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1561,6 +1717,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1571,6 +1728,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1581,6 +1739,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1591,6 +1750,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1601,6 +1761,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1611,6 +1772,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1621,6 +1783,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1631,6 +1794,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1641,6 +1805,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1651,6 +1816,7 @@
         "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1661,6 +1827,7 @@
         "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1671,6 +1838,7 @@
         "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1681,6 +1849,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1691,6 +1860,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1701,6 +1871,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1711,6 +1882,7 @@
         "characterLogAutocomplete | <characterLogAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1721,6 +1893,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1731,6 +1904,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1741,6 +1915,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1751,6 +1926,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1761,6 +1937,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1771,6 +1948,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1781,6 +1959,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1791,6 +1970,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1801,6 +1981,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1811,6 +1992,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1821,6 +2003,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1831,6 +2014,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1841,6 +2025,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1851,6 +2036,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1861,6 +2047,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1871,6 +2058,7 @@
         "downtimeActivityAutocomplete | <downtimeActivityAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1881,6 +2069,7 @@
         "downtimeTierAutocomplete | <downtimeTierAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1891,6 +2080,7 @@
         "spellAutocomplete | <spellAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1901,6 +2091,7 @@
         "magicItemAutocomplete | <magicItemAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1911,6 +2102,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1921,6 +2113,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1931,6 +2124,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1941,6 +2135,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1951,6 +2146,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1961,6 +2157,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1971,6 +2168,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1981,6 +2179,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -1991,6 +2190,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2001,6 +2201,7 @@
         "backgroundAutocomplete | <backgroundAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2011,6 +2212,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2021,6 +2223,7 @@
         "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2031,6 +2234,7 @@
         "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2041,6 +2245,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2051,6 +2256,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2061,6 +2267,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2071,6 +2278,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2081,6 +2289,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2091,6 +2300,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2101,6 +2311,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2111,6 +2322,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2121,6 +2333,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2131,6 +2344,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2141,6 +2355,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2151,6 +2366,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2161,6 +2377,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2171,6 +2388,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2181,6 +2399,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2191,6 +2410,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2201,6 +2421,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2211,6 +2432,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2221,6 +2443,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2231,6 +2454,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2241,6 +2465,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2251,6 +2476,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2261,6 +2487,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2271,6 +2498,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2281,6 +2509,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2291,6 +2520,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2301,6 +2531,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2311,6 +2542,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2321,6 +2553,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2331,6 +2564,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2341,6 +2575,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2351,6 +2586,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2361,6 +2597,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2371,6 +2608,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2381,6 +2619,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2391,6 +2630,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2401,6 +2641,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2411,6 +2652,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2421,6 +2663,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2431,6 +2674,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2441,6 +2685,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2451,6 +2696,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2461,6 +2707,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2471,6 +2718,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2481,6 +2729,7 @@
         "catalogueAutocomplete | <catalogueAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2491,6 +2740,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2501,6 +2751,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2511,6 +2762,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2521,6 +2773,7 @@
         "questLinkAutocomplete | <questLinkAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2531,6 +2784,7 @@
         "questLinkAutocomplete | <questLinkAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2541,6 +2795,7 @@
         "questLinkAutocomplete | <questLinkAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2551,6 +2806,7 @@
         "dashboardQuestAutocomplete | <dashboardQuestAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2561,6 +2817,7 @@
         "dashboardQuestAutocomplete | <dashboardQuestAutocomplete>=x": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2571,6 +2828,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2581,6 +2839,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2591,6 +2850,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2601,6 +2861,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2610,10 +2871,11 @@
       "results": {
         "(no handler) | (empty list)": [
           "nobody",
+          "admin role",
           "control channel only"
         ],
         "(no handler) | Bot log (BOT_LOG_CHANNEL_ID)=BOT_LOG_CHANNEL_ID,Trap channel (TRAP_CHANNEL_ID)=TRAP_CHANNEL_ID,Incident reports (INCIDENT_REPORT_CHANNEL_ID)=INCIDENT_REPORT_CHANNEL_ID,Quest board (QUEST_BOARD_CHANNEL_ID)=QUEST_BOARD_CHANNEL_ID,+7": [
-          "admin role"
+          "admin role in control channel"
         ]
       }
     },
@@ -2622,10 +2884,11 @@
       "results": {
         "(no handler) | (empty list)": [
           "nobody",
+          "admin role",
           "control channel only"
         ],
         "(no handler) | Bot log (BOT_LOG_CHANNEL_ID)=BOT_LOG_CHANNEL_ID,Trap channel (TRAP_CHANNEL_ID)=TRAP_CHANNEL_ID,Incident reports (INCIDENT_REPORT_CHANNEL_ID)=INCIDENT_REPORT_CHANNEL_ID,Quest board (QUEST_BOARD_CHANNEL_ID)=QUEST_BOARD_CHANNEL_ID,+7": [
-          "admin role"
+          "admin role in control channel"
         ]
       }
     },
@@ -2634,10 +2897,11 @@
       "results": {
         "(no handler) | (empty list)": [
           "nobody",
+          "admin role",
           "control channel only"
         ],
         "(no handler) | Bot log (BOT_LOG_CHANNEL_ID)=BOT_LOG_CHANNEL_ID,Trap channel (TRAP_CHANNEL_ID)=TRAP_CHANNEL_ID,Incident reports (INCIDENT_REPORT_CHANNEL_ID)=INCIDENT_REPORT_CHANNEL_ID,Quest board (QUEST_BOARD_CHANNEL_ID)=QUEST_BOARD_CHANNEL_ID,+7": [
-          "admin role"
+          "admin role in control channel"
         ]
       }
     },
@@ -2646,10 +2910,11 @@
       "results": {
         "(no handler) | (empty list)": [
           "nobody",
+          "admin role",
           "control channel only"
         ],
         "(no handler) | Bot log (BOT_LOG_CHANNEL_ID)=BOT_LOG_CHANNEL_ID,Trap channel (TRAP_CHANNEL_ID)=TRAP_CHANNEL_ID,Incident reports (INCIDENT_REPORT_CHANNEL_ID)=INCIDENT_REPORT_CHANNEL_ID,Quest board (QUEST_BOARD_CHANNEL_ID)=QUEST_BOARD_CHANNEL_ID,+7": [
-          "admin role"
+          "admin role in control channel"
         ]
       }
     },
@@ -2659,6 +2924,7 @@
         "(no handler) | (empty list)": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2669,6 +2935,7 @@
         "(no handler) | (empty list)": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2679,6 +2946,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2689,6 +2957,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2699,6 +2968,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2709,6 +2979,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2719,6 +2990,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2729,6 +3001,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2739,6 +3012,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2749,6 +3023,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2759,6 +3034,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2769,6 +3045,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2779,6 +3056,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2789,6 +3067,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2799,6 +3078,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2809,6 +3089,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2819,6 +3100,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2829,6 +3111,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2839,6 +3122,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2849,6 +3133,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2859,6 +3144,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2869,6 +3155,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2879,6 +3166,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2889,6 +3177,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2899,6 +3188,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2909,6 +3199,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2919,6 +3210,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2929,6 +3221,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }
@@ -2939,6 +3232,7 @@
         "(no handler) | no response": [
           "nobody",
           "admin role",
+          "admin role in control channel",
           "control channel only"
         ]
       }

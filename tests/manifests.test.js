@@ -22,6 +22,7 @@ const registry = loaded.registry && {
 const policyForLegacy = Object.fromEntries(Object.values(POLICIES).filter(p => p.legacy).map(p => [p.legacy, p.name]));
 policyForLegacy.admin_or_discord_admin = 'admin_or_discord_admin';
 policyForLegacy.adventurer = 'adventurer';
+policyForLegacy.admin_ctrl_or_discord_admin = 'admin_ctrl_or_discord_admin';
 
 const keys = (map) => [...map.keys()].sort();
 const prefixes = (table) => table.prefix.map(p => p.id).sort();
@@ -74,7 +75,7 @@ const ENFORCED_COMMANDS = {
     manipulate_table: 'admin', archive: 'admin', 'archive-config': 'admin',
     rss: 'admin_ctrl', anon_msg: 'admin_ctrl', schedule_activation: 'admin_ctrl',
     leagueadmin: 'league_legacy', direct_line: 'hr', channel_file: 'admin',
-    config: 'admin', verification: 'admin_or_discord_admin',
+    config: 'admin_ctrl', verification: 'admin_ctrl_or_discord_admin',   // plan item 11: control channel required
     keep_alive: 'adventurer',   // plan item 9: players only (keeps the router's default refusal)
 };
 // Commands whose refusal is not the router's default: the exact text their handler used to give.
@@ -88,10 +89,10 @@ const COMMAND_DENIED = {
     // channel_file keeps the router's default text (undefined), like the game commands.
 };
 const ENFORCED_SUBCOMMANDS = {
-    'the_long_rest setup': 'admin', 'the_long_rest reindex': 'admin',
+    'the_long_rest setup': 'admin_ctrl', 'the_long_rest reindex': 'admin_ctrl',   // plan item 11
     'the_long_rest add': 'adventurer',   // plan item 12: players only
-    'ticket setup': 'admin', 'ticket config': 'admin', 'ticket reset_counter': 'admin',
-    'ticket type add': 'admin', 'ticket type edit': 'admin', 'ticket type remove': 'admin', 'ticket type list': 'admin',
+    'ticket setup': 'admin_ctrl', 'ticket config': 'admin_ctrl', 'ticket reset_counter': 'admin_ctrl',   // plan item 11
+    'ticket type add': 'admin_ctrl', 'ticket type edit': 'admin_ctrl', 'ticket type remove': 'admin_ctrl', 'ticket type list': 'admin_ctrl',
     'channel_file file': 'cmd',   // the rest of /channel_file (protect add/remove/list) is the command's own 'admin'
 };
 // Button and modal routes the router enforces, and the refusal each one gives.
@@ -175,7 +176,7 @@ function commandGate(route) {
 // Their gate is a claim taken from the source, not proven by the snapshot; each is cross-checked against the
 // static permission inventory below. Writing a test for each is part of lifting its check (step 4).
 const BLIND_SPOTS = {
-    'config:zz': { gate: 'admin', file: 'features/config/buttons.js', policy: 'admin' },
+    'config:zz': { gate: 'admin_ctrl', file: 'features/config/buttons.js', policy: 'admin_ctrl' },
     'dl:zz': { gate: 'hr', file: 'features/directLine/buttons.js', policy: 'hr' },
 };
 
@@ -219,7 +220,7 @@ test('each documented blind spot is backed by a real auth.can call in its source
 test('every handler file that makes its own auth.can check belongs to a route that records a gate', () => {
     // features/config/buttons and features/directLine/buttons call it; the snapshot cannot reach all of
     // them, so check the manifests directly.
-    assert.equal(findCustomIdRoute(registry, 'button', 'config:x').gate, 'admin');
+    assert.equal(findCustomIdRoute(registry, 'button', 'config:x').gate, 'admin_ctrl');
     assert.equal(findCustomIdRoute(registry, 'button', 'dl:x').gate, 'hr');
     // The channelFile: button and modal moved into the router (policy 'cmd'), so they no longer record a gate.
 });

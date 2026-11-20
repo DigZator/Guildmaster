@@ -1118,7 +1118,7 @@
   "permissionChecks": {
     "features/config/buttons.js": {
       "can": {
-        "admin": 1
+        "admin_ctrl": 1
       }
     },
     "features/directLine/buttons.js": {

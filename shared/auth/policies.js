@@ -37,6 +37,11 @@ const definitions = {
     // policy field that grants access whatever `combine` says, so it is declared on exactly the policies that mean it.
     admin_or_discord_admin: { who: ['ADMINS_ROLE_ID'], where: [], combine: 'role', permissions: ['Administrator'] },
 
+    // The Admins role in the control channel, OR anyone Discord lets administer the server, from any channel
+    // (plan item 11, /verification: the Administrator permission has always passed it anywhere). Built from the same
+    // two fields as the two policies above it: `permissions` grants access whatever `combine` says.
+    admin_ctrl_or_discord_admin: { who: ['ADMINS_ROLE_ID'], where: ['ctrl'], combine: 'both', permissions: ['Administrator'] },
+
     // Anyone holding the Adventurer role (the role every current player has). Used by routes that are for players only
     // (plan item 12: /the_long_rest add). The Admins role does not satisfy it on its own.
     adventurer: { who: ['ADVENTURER_ROLE_ID'], where: [], combine: 'role' },

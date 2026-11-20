@@ -15,7 +15,7 @@ async function handle(interaction, client) {
     if (interaction.user.id !== entry.userId) {
         return interaction.reply({ content: '❌ Only the person who ran the command can confirm it.', flags: EPHEMERAL });
     }
-    if (!auth.can('admin', interaction)) {
+    if (!auth.can('admin_ctrl', interaction)) {
         return interaction.reply({ content: '❌ You do not have permission to use this command.', flags: EPHEMERAL });
     }
 

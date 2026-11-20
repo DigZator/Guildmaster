@@ -7,9 +7,9 @@ const ownVerify = { gate: 'own: roles and Discord permissions (utils/verificatio
 module.exports = {
     name: 'verification',
     init,   // see the bottom of this file
-    // Enforced by the router with the Admins role OR the Discord Administrator permission (not a plain admin gate:
-    // anyone Discord lets administer the server has always passed). The refusal text is the command's own.
-    commands: [{ name: 'verification', policy: 'admin_or_discord_admin', denied: '❌ You don\'t have permission to run this.', handler: verification }],
+    // Enforced by the router: the Admins role in the control channel, OR the Discord Administrator permission from
+    // anywhere (plan item 11; anyone Discord lets administer the server has always passed). The refusal text is the command's own.
+    commands: [{ name: 'verification', policy: 'admin_ctrl_or_discord_admin', denied: '❌ You don\'t have permission to run this.', handler: verification }],
     buttons: {
         exact: routes('open', verificationButtons.exact, ownVerify),
         prefix: {

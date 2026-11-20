@@ -39,7 +39,7 @@ function fakeClient(channels = {}) {
     };
 }
 
-function fakeInteraction({ sub, key = null, channel = null, roles = [ADMIN], userId = 'U1', customId, focused = '', where = ELSEWHERE, autocomplete = false } = {}) {
+function fakeInteraction({ sub, key = null, channel = null, roles = [ADMIN], userId = 'U1', customId, focused = '', where = testEnv.GUILDMASTER_CTRL_CHANNEL_ID, autocomplete = false } = {}) {
     const calls = { reply: [], editReply: [], update: [], deferReply: 0, respond: [] };
     return {
         calls,
@@ -97,6 +97,28 @@ test('through the router, the admin role reaches the handler and the refusal nev
     await viaRouter(i, fakeClient());
     assert.doesNotMatch(text(lastReply(i)), /do not have permission/);
     assert.ok(i.calls.deferReply + i.calls.editReply.length + i.calls.reply.length > 0, 'the handler answered');
+});
+
+test('plan item 11: the admin role outside the control channel is refused (command, autocomplete and the confirm button)', async () => {
+    const client = fakeClient({ [ID(1)]: {} });
+    for (const where of [ELSEWHERE, testEnv.LEAGUE_ADMIN_CHANNEL_ID]) {
+        for (const sub of ['status', 'set', 'clear']) {
+            const i = fakeInteraction({ sub, where, key: LOG, channel: { id: ID(1) } });
+            await viaRouter(i, client);
+            assert.match(text(i.calls.reply[0]), /do not have permission/, `${sub} in ${where}`);
+            assert.equal(i.calls.deferReply, 0);
+        }
+        const ac = fakeInteraction({ sub: 'set', where, autocomplete: true });
+        await viaRouter(ac, client);
+        assert.deepEqual(ac.calls.respond[0], []);
+    }
+    // a thread of the control channel counts as the control channel
+    const inThread = fakeInteraction({ sub: 'status' });
+    inThread.channelId = ELSEWHERE;
+    inThread.channel = { id: ELSEWHERE, parentId: testEnv.GUILDMASTER_CTRL_CHANNEL_ID, isThread: () => true };
+    await viaRouter(inThread, fakeClient());
+    assert.doesNotMatch(text(lastReply(inThread)), /do not have permission/);
+    assert.deepEqual(store.peek(), { channels: {} });
 });
 
 test('standing in the control or league-admin channel is not enough: the admin role is required', async () => {

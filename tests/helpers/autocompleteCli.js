@@ -63,6 +63,7 @@ const helpData = require(path.join(root, 'helpData'));
 const personas = {
     nobody: { roles: [], channel: '300000000000000999' },
     'admin role': { roles: [testEnv.ADMINS_ROLE_ID], channel: '300000000000000999' },
+    'admin role in control channel': { roles: [testEnv.ADMINS_ROLE_ID], channel: testEnv.GUILDMASTER_CTRL_CHANNEL_ID },
     'control channel only': { roles: [], channel: testEnv.GUILDMASTER_CTRL_CHANNEL_ID },
 };
 const SUB = 1, GROUP = 2;

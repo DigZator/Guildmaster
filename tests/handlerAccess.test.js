@@ -24,7 +24,7 @@ const EXPECTED = {
             "❌ You do not have permission to use this"
         ],
         "admins-role": [
-            "Cancelled. Nothing was changed."
+            "❌ You do not have permission to use this"
         ],
         "hr-role": [
             "❌ You do not have permission to use this"

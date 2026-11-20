@@ -71,10 +71,11 @@ test('documents current behavior: schedule_activation add offers only games that
     assert.ok(!/Live Game/.test(text));
 });
 
-test('/config autocomplete is the one that checks: only the admin role is offered keys', () => {
+test('/config autocomplete is the one that checks: only the admin role in the control channel is offered keys', () => {
     assert.match(answersFor('config set  [focused: key]', 'nobody'), /\(empty list\)$/);
     assert.match(answersFor('config set  [focused: key]', 'control channel only'), /\(empty list\)$/);
-    assert.match(answersFor('config set  [focused: key]', 'admin role'), /BOT_LOG_CHANNEL_ID/);
+    assert.match(answersFor('config set  [focused: key]', 'admin role'), /\(empty list\)$/);   // plan item 11: the role alone is no longer enough
+    assert.match(answersFor('config set  [focused: key]', 'admin role in control channel'), /BOT_LOG_CHANNEL_ID/);
 });
 
 test('a branch with its own condition: edit_game offers games for "game" and fields for "field"', () => {
