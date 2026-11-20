@@ -6,6 +6,7 @@ const PAGE_SIZE = 12;
 const TIMEOUT_MS = 10 * 60 * 1000; // 10 minutes
 
 const timeouts = new Map();
+const inventorySessions = new Map();   // message id -> { characterName, items, totalPages }
 
 function buildInventoryEmbed(characterName, items, page, totalPages) {
     const start = page * PAGE_SIZE;
@@ -103,7 +104,7 @@ module.exports = {
         });
 
         if (totalPages > 1) scheduleTimeout(message, TIMEOUT_MS);
-        module.exports.inventorySessions.set(message.id, { characterName, items, totalPages });
+        inventorySessions.set(message.id, { characterName, items, totalPages });
     },
 
 
@@ -113,7 +114,7 @@ module.exports = {
             const parts = interaction.customId.split('_'); // ['inv','prev', page, messageId]
             const page = parseInt(parts[2]) - 1;
             const messageId = interaction.message.id;
-            const session = module.exports.inventorySessions.get(messageId);
+            const session = inventorySessions.get(messageId);
             if (!session) return interaction.editReply({ content: '❌ Session expired.', components: [] });
 
             const { characterName, items, totalPages } = session;
@@ -131,7 +132,7 @@ module.exports = {
             const parts = interaction.customId.split('_'); // ['inv','next', page, messageId]
             const page = parseInt(parts[2]) + 1;
             const messageId = interaction.message.id;
-            const session = module.exports.inventorySessions.get(messageId);
+            const session = inventorySessions.get(messageId);
             if (!session) return interaction.editReply({ content: '❌ Session expired.', components: [] });
 
             const { characterName, items, totalPages } = session;
