@@ -21,6 +21,7 @@ function installFakeClock() {
             now = target;
         },
         pending: () => timers.size,
+        now: () => now,
         restore() { global.setTimeout = real.setTimeout; global.clearTimeout = real.clearTimeout; },
     };
 }

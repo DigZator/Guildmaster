@@ -16,11 +16,15 @@ const FILES = [
     'features/league/quests/command.js',
 ];
 
-test('notion: every Notion client is built with the token and nothing else', () => {
+test('notion: every Notion client is built with the token and the queueing fetch, and nothing else', () => {
     const out = run(FILES);
     assert.deepEqual(out.failed, []);
     assert.ok(out.built.length >= 1);
-    for (const opts of out.built) assert.deepEqual(opts, { auth: 'test-token' });
+    for (const opts of out.built) {
+        assert.deepEqual(Object.keys(opts).sort(), ['auth', 'fetch']);
+        assert.equal(opts.auth, 'test-token');
+        assert.equal(opts.fetch, 'function');
+    }
 });
 
 test('notion: the games layer, the league layer and the quest command share one client', () => {

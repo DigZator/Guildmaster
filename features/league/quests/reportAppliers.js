@@ -1,10 +1,14 @@
 const { adjustCharacterNumber, createInventoryItem, getActiveCharacter } = require('../notion');
 const { applyMilestones } = require('../milestones');
+const { isSafeToRetry } = require('../../../shared/notion/retryPolicy');
 
 const DEFAULT_RETRY_ATTEMPTS = 3;
 const DEFAULT_RETRY_BACKOFF_MS = 500;
 
 // ── Retry helper ──────────────────────────────────────────────────────────
+// A retry runs the whole applier again (read the gold, add the amount, write it). If the first write had actually landed,
+// that would pay twice, so only a failure that cannot have been applied is retried (a rate limit, a connection that was
+// never made; see shared/notion/retryPolicy.js). Anything else fails the line at once, and an admin can apply it again.
 
 async function withRetry(fn, { attempts = DEFAULT_RETRY_ATTEMPTS, backoffMs = DEFAULT_RETRY_BACKOFF_MS } = {}) {
     let lastErr;
@@ -13,6 +17,7 @@ async function withRetry(fn, { attempts = DEFAULT_RETRY_ATTEMPTS, backoffMs = DE
             return await fn();
         } catch (err) {
             lastErr = err;
+            if (!isSafeToRetry(err)) throw err;
             if (attempt < attempts) {
                 await new Promise(resolve => setTimeout(resolve, backoffMs * attempt));
             }

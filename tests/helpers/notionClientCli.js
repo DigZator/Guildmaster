@@ -5,7 +5,7 @@ require('./env');
 const root = path.resolve(__dirname, '..', '..');
 
 const built = [];
-class FakeClient { constructor(opts) { built.push(opts); this.dataSources = {}; this.pages = {}; this.blocks = {}; this.databases = {}; } }
+class FakeClient { constructor(opts) { built.push(Object.fromEntries(Object.entries(opts).map(([k, v]) => [k, typeof v === 'function' ? 'function' : v]))); this.dataSources = {}; this.pages = {}; this.blocks = {}; this.databases = {}; } }
 const sdk = require.resolve('@notionhq/client', { paths: [root] });
 require.cache[sdk] = { id: sdk, filename: sdk, loaded: true, exports: { Client: FakeClient } };
 

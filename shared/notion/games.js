@@ -14,7 +14,7 @@ function richText(segments) {
 async function fetchGames() {
 	const games  = [];
 	const seatRecords = await fetchSeats();
-	
+
 	let cursor = undefined;
 
 	do {
@@ -100,7 +100,7 @@ async function fetchSeats() {
 		}
 		cursor = response.has_more ? response.next_cursor : undefined;
 	} while (cursor);
-	
+
 	return seats;
 }
 
