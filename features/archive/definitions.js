@@ -5,7 +5,7 @@ const definitions = [
 	//archive
 	new SlashCommandBuilder()
 		.setName('archive')
-		.setDescription('Archive a channel or category (locks it read-only and moves it into the configured archive category)')
+		.setDescription('Archive a channel or category (locks it read-only and moves it into the archive category)')
 		.addChannelOption(option => option
 			.setName('target')
 			.setDescription('The channel or category to archive')

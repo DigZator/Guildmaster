@@ -5,7 +5,7 @@ const definitions = [
 	//verification (the Admins role or the Discord Administrator permission; enforced by the router, see manifest.js)
 	new SlashCommandBuilder()
 		.setName('verification')
-		.setDescription('Admin: manage member verification')
+		.setDescription('Manage member verification')
 		.addSubcommand(sub => sub
 			.setName('setup')
 			.setDescription('Post (or repost) the verification dashboard')

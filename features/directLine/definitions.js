@@ -5,7 +5,7 @@ const definitions = [
 	//direct_line
 	new SlashCommandBuilder()
 		.setName('direct_line')
-		.setDescription('HR-only: open and manage a private direct line of communication with one or more members')
+		.setDescription('Open and manage a private direct line of communication with one or more members')
 		.addSubcommand(sub => sub
 			.setName('create')
 			.setDescription('Open a new direct line channel with one to four targets')

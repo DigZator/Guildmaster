@@ -1,5 +1,7 @@
 const { REST, Routes } = require('discord.js');
 require('dotenv').config();
+const { createRegistry } = require('./core/registry');
+const { applyAudienceTags } = require('./core/audienceTags');
 
 const token = process.env.DISCORD_TOKEN;
 const clientId = process.env.CLIENT_ID;
@@ -50,12 +52,16 @@ const REGISTRATION_ORDER = [
     ['verification'],
 ];
 
-const commands = REGISTRATION_ORDER.flatMap(([feature, name]) => {
+const built = REGISTRATION_ORDER.flatMap(([feature, name]) => {
     const { definitions } = features[feature];
     if (!name) return [...definitions];
     if (!definitions[name]) throw new Error(`Feature "${feature}" has no command definition "${name}"`);
     return [definitions[name]];
 }).map(cmd => cmd.toJSON());
+
+// The description of each restricted command starts with who it is for ([Admin], [HR], [DM]...), worked out from the
+// manifests' own policies (core/audienceTags.js) so it cannot disagree with what the router enforces.
+const commands = applyAudienceTags(built, createRegistry(require('./features')).commands);
 
 const rest = new REST({ version: '10' }).setToken(token);
 

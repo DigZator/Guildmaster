@@ -12,7 +12,7 @@ const definitions = [
 			.setDescription('Post (or refresh) the The Long Rest button dashboard in this channel'))
 		.addSubcommand(sub => sub
 			.setName('reindex')
-			.setDescription('Rebuild the memorial index by scanning the output channel (run once after adding this feature)'))
+			.setDescription('Rebuild the memorial index by scanning the output channel (run once after setup)'))
 		.addSubcommand(subcommand => subcommand
 			.setName('add')
 			.setDescription('Add a character memorial'))

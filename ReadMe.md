@@ -156,6 +156,7 @@ Multi-step, message-driven flows (not just component-driven) live in their featu
 3. Add its route to the feature's `manifest.js` with a `policy` (and `denied` text if it should differ from the default).
 4. Run `npm run verify`. If the change to commands, help or routes is intended, run `npm run snapshots:update` and review the diff of `tests/snapshots/` with the code change.
 5. Run `node deploy-commands.js` to register the new payload with Discord.
+   `deploy-commands.js` starts the description of every restricted command or subcommand with who it is for (`[Admin]`, `[Mod]`, `[HR]`, `[CMD]`, `[DM]`), worked out from its policy in `core/audienceTags.js`: do not type the tag yourself. A description must be at most 100 characters **including** the tag, or the registration stops and says which one to shorten.
 
 ---
 

@@ -15,7 +15,7 @@
       "type": 1
     },
     {
-      "description": "Create a campaign role, category, and text/voice channels",
+      "description": "[Admin] Create a campaign role, category, and text/voice channels",
       "name": "create_campaign",
       "options": [
         {
@@ -105,13 +105,13 @@
       "name": "the_long_rest",
       "options": [
         {
-          "description": "Post (or refresh) the The Long Rest button dashboard in this channel",
+          "description": "[Admin] Post (or refresh) the The Long Rest button dashboard in this channel",
           "name": "setup",
           "options": [],
           "type": 1
         },
         {
-          "description": "Rebuild the memorial index by scanning the output channel (run once after adding this feature)",
+          "description": "[Admin] Rebuild the memorial index by scanning the output channel (run once after setup)",
           "name": "reindex",
           "options": [],
           "type": 1
@@ -139,7 +139,7 @@
       "type": 1
     },
     {
-      "description": "Announce a game to the quest board",
+      "description": "[Admin] Announce a game to the quest board",
       "name": "announce_game",
       "options": [
         {
@@ -213,7 +213,7 @@
           "type": 1
         },
         {
-          "description": "Post or refresh the ticket dashboard in this channel",
+          "description": "[Admin] Post or refresh the ticket dashboard in this channel",
           "name": "setup",
           "options": [
             {
@@ -226,7 +226,7 @@
           "type": 1
         },
         {
-          "description": "View or set the ticket category / log channel",
+          "description": "[Admin] View or set the ticket category / log channel",
           "name": "config",
           "options": [
             {
@@ -271,7 +271,7 @@
           "type": 1
         },
         {
-          "description": "Reset a ticket type's counter back to 000 (or all, if left blank)",
+          "description": "[Admin] Reset a ticket type's counter back to 000 (or all, if left blank)",
           "name": "reset_counter",
           "options": [
             {
@@ -289,7 +289,7 @@
           "name": "type",
           "options": [
             {
-              "description": "Add a new ticket type",
+              "description": "[Admin] Add a new ticket type",
               "name": "add",
               "options": [
                 {
@@ -360,7 +360,7 @@
               "type": 1
             },
             {
-              "description": "Edit an existing ticket type",
+              "description": "[Admin] Edit an existing ticket type",
               "name": "edit",
               "options": [
                 {
@@ -432,7 +432,7 @@
               "type": 1
             },
             {
-              "description": "Remove a ticket type (existing tickets of this type are unaffected)",
+              "description": "[Admin] Remove a ticket type (existing tickets of this type are unaffected)",
               "name": "remove",
               "options": [
                 {
@@ -446,7 +446,7 @@
               "type": 1
             },
             {
-              "description": "List all configured ticket types",
+              "description": "[Admin] List all configured ticket types",
               "name": "list",
               "options": [],
               "type": 1
@@ -458,7 +458,7 @@
       "type": 1
     },
     {
-      "description": "HR-only: open and manage a private direct line of communication with one or more members",
+      "description": "[HR] Open and manage a private direct line of communication with one or more members",
       "name": "direct_line",
       "options": [
         {
@@ -609,7 +609,7 @@
       "type": 1
     },
     {
-      "description": "List players signed up for a table",
+      "description": "[Admin] List players signed up for a table",
       "name": "get_players",
       "options": [
         {
@@ -623,7 +623,7 @@
       "type": 1
     },
     {
-      "description": "Admin dashboard for managing seats on the Test game",
+      "description": "[Admin] Admin dashboard for managing seats on the Test game",
       "name": "manipulate_table",
       "options": [
         {
@@ -657,7 +657,7 @@
       "type": 1
     },
     {
-      "description": "Manage RSS feeds",
+      "description": "[Admin] Manage RSS feeds",
       "name": "rss",
       "options": [
         {
@@ -708,7 +708,7 @@
       "type": 1
     },
     {
-      "description": "Manage anonymous messages",
+      "description": "[Admin] Manage anonymous messages",
       "name": "anon_msg",
       "options": [
         {
@@ -793,7 +793,7 @@
       "type": 1
     },
     {
-      "description": "Manage the game activation schedule",
+      "description": "[Admin] Manage the game activation schedule",
       "name": "schedule_activation",
       "options": [
         {
@@ -937,7 +937,7 @@
       "type": 1
     },
     {
-      "description": "Edit a field on a game in Notion",
+      "description": "[Admin] Edit a field on a game in Notion",
       "name": "edit_game",
       "options": [
         {
@@ -1626,7 +1626,7 @@
       "type": 1
     },
     {
-      "description": "League admin commands",
+      "description": "[Admin] League admin commands",
       "name": "leagueadmin",
       "options": [
         {
@@ -2145,7 +2145,7 @@
       "type": 1
     },
     {
-      "description": "League DM commands",
+      "description": "[DM] League DM commands",
       "name": "leaguedm",
       "options": [
         {
@@ -2193,7 +2193,7 @@
       "type": 1
     },
     {
-      "description": "Archive a channel or category (locks it read-only and moves it into the configured archive category)",
+      "description": "[Admin] Archive a channel or category (locks it read-only and moves it into the archive category)",
       "name": "archive",
       "options": [
         {
@@ -2214,7 +2214,7 @@
       "type": 1
     },
     {
-      "description": "Set which category /archive moves archived channels into",
+      "description": "[Admin] Set which category /archive moves archived channels into",
       "name": "archive-config",
       "options": [
         {
@@ -2230,7 +2230,7 @@
       "type": 1
     },
     {
-      "description": "Change where the bot sends things (applies after a restart)",
+      "description": "[Admin] Change where the bot sends things (applies after a restart)",
       "name": "config",
       "options": [
         {
@@ -2285,11 +2285,11 @@
       "type": 1
     },
     {
-      "description": "Copy a channel (and its threads) into a thread, then delete the original after review",
+      "description": "[Admin] Copy a channel (and its threads) into a thread, then delete the original after review",
       "name": "channel_file",
       "options": [
         {
-          "description": "File a channel into a thread, verify the copy, then delete the original once approved",
+          "description": "[CMD] File a channel into a thread, verify the copy, then delete the original once approved",
           "name": "file",
           "options": [
             {
@@ -2383,7 +2383,7 @@
       "type": 1
     },
     {
-      "description": "Admin: manage member verification",
+      "description": "[Admin] Manage member verification",
       "name": "verification",
       "options": [
         {
