@@ -1,6 +1,6 @@
 const { adjustCharacterNumber, createInventoryItem, getActiveCharacter } = require('../notion');
 const { applyMilestones } = require('../milestones');
-const { isSafeToRetry } = require('../../../shared/notion/retryPolicy');
+const { isSafeToRetry, isPossiblyApplied } = require('../../../shared/notion/retryPolicy');
 
 const DEFAULT_RETRY_ATTEMPTS = 3;
 const DEFAULT_RETRY_BACKOFF_MS = 500;
@@ -140,10 +140,13 @@ async function applyReportLines(entry, { client, guild, retry } = {}) {
             line.applyStatus = 'applied';
             line.applyResult = result.summary;
             delete line.applyError;
+            delete line.mayHaveSaved;
             applied.push(line);
         } catch (err) {
             line.applyStatus = 'failed';
             line.applyError = err.message;
+            // the write may have landed before the error (a timeout, a dropped connection): the admin is warned before applying it again
+            if (isPossiblyApplied(err)) line.mayHaveSaved = true; else delete line.mayHaveSaved;
             failed.push(line);
         }
     }

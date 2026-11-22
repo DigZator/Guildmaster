@@ -31,4 +31,23 @@ function isSafeToRetry(err) {
     return isNeverSent(err);
 }
 
-module.exports = { NEVER_SENT_CODES, NotionBusyError, errorCode, isNeverSent, isSafeToRetry };
+// Did this failure happen at a point where the write may already have been saved? True for a timeout, a server error and a
+// connection that dropped after the request was sent. False for a rejection (a validation error, not found, forbidden,
+// a conflict), for what is safe to retry (nothing was done), and for a plain error from this bot's own code (nothing was
+// sent yet). Used only to warn an admin before they apply a failed line again.
+const POSSIBLY_APPLIED_CODES = new Set([
+    'request_timeout', 'notionhq_client_request_timeout',                        // the client gave up waiting
+    'internal_server_error', 'service_unavailable', 'bad_gateway', 'gateway_timeout',
+    'ECONNRESET', 'ETIMEDOUT', 'EPIPE', 'ECONNABORTED',                          // the connection dropped after sending
+]);
+
+function isPossiblyApplied(err) {
+    if (!err || isSafeToRetry(err)) return false;
+    const code = errorCode(err);
+    if (POSSIBLY_APPLIED_CODES.has(code)) return true;
+    if (typeof code === 'string' && code.startsWith('UND_ERR')) return true;     // Node's fetch (undici): socket, headers or body timeouts and aborts
+    if (typeof err.status === 'number' && err.status >= 500) return true;
+    return err instanceof TypeError && err.message === 'fetch failed';
+}
+
+module.exports = { NEVER_SENT_CODES, NotionBusyError, errorCode, isNeverSent, isSafeToRetry, isPossiblyApplied };

@@ -10,6 +10,7 @@ const leagueNotion = require('../../notion');
 const { applyMilestones } = require('../../milestones');
 const { getById, removeById, updateById } = require('../../pendingActions');
 const { applyReportLines } = require('../../quests/reportAppliers');
+const { failedLinesFields } = require('./failedLines');
 const { buildByCharacterEmbed } = require('../../quests/reportEmbed');
 const questDrafts = require('../../quests/drafts');
 const { approveQuestLink, approveQuestComplete, approveQuestCancel } = require('../../quests/command');
@@ -181,7 +182,6 @@ async function handleApprove(interaction, client) {
                     entry.status = 'partially_failed';
                     updateById(id, () => entry);
 
-                    const failedDetail = summary.failed.map(l => `**${l.characterName}** — ${l.type}: ${l.applyError}`).join('\n');
                     await sendAdminLog(interaction.guild, new EmbedBuilder()
                         .setColor(0xe67e22)
                         .setTitle(`⚠️ Manual Attention Needed — Quest Completion ${entry.quest?.questId ?? ''}`)
@@ -190,7 +190,7 @@ async function handleApprove(interaction, client) {
                             { name: 'Requested By', value: `<@${entry.dm.discordId}>`, inline: true },
                             { name: 'Action ID',    value: `\`${entry.id}\``,          inline: true },
                             { name: 'Applied',      value: `${summary.applied.length}`, inline: true },
-                            { name: 'Failed lines', value: failedDetail || 'None',     inline: false },
+                            ...failedLinesFields(summary.failed),
                         )
                         .setTimestamp()
                     );
@@ -237,7 +237,6 @@ async function handleApprove(interaction, client) {
                     entry.status = 'partially_failed';
                     updateById(id, () => entry);
 
-                    const failedDetail = summary.failed.map(l => `**${l.characterName}** — ${l.type}: ${l.applyError}`).join('\n');
                     await sendAdminLog(interaction.guild, new EmbedBuilder()
                         .setColor(0xe67e22)
                         .setTitle(`⚠️ Manual Attention Needed — Quest Report ${entry.quest?.questId ?? ''}`)
@@ -245,7 +244,7 @@ async function handleApprove(interaction, client) {
                             { name: 'Requested By', value: `<@${entry.dm.discordId}>`, inline: true },
                             { name: 'Action ID',    value: `\`${entry.id}\``,          inline: true },
                             { name: 'Applied',      value: `${summary.applied.length}`, inline: true },
-                            { name: 'Failed lines', value: failedDetail || 'None',     inline: false },
+                            ...failedLinesFields(summary.failed),
                         )
                         .setTimestamp()
                     );
