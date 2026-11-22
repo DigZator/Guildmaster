@@ -12,7 +12,7 @@ const definitions = [
     { key: 'CLERK_OF_MORTAL_AFFAIRS_ROLE_ID', tier: 'feature', usedBy: 'The Long Rest moderation', effect: 'only the admin role can moderate The Long Rest' },
     { key: 'CLANKERS_ROLE_ID', tier: 'feature', usedBy: 'verification staff, /create_campaign', effect: 'Clankers are not treated as verification staff and /create_campaign refuses to run' },
     { key: 'ADVENTURER_ROLE_ID', tier: 'feature', usedBy: '/verification, /create_campaign, /the_long_rest add, /keep_alive', effect: '/verification needs the role passed in by hand, /create_campaign refuses to run and /the_long_rest add and /keep_alive deny everyone' },
-    { key: 'LEAGUE_PLAYERS_ROLE_ID', tier: 'feature', usedBy: '/league create', effect: 'new league members are not given the player role' },
+    { key: 'LEAGUE_PLAYERS_ROLE_ID', tier: 'feature', usedBy: '/league create (grants it) and every /league command, button and form', effect: 'new league members are not given the player role, and only admins can use /league' },
     { key: 'INVENTORY_ROLE_ID', tier: 'feature', usedBy: 'physical asset tickets', effect: 'physical asset tickets ping nobody' },
     { key: 'TLR_MOD_PING_ROLE_ID', tier: 'feature', usedBy: 'The Long Rest submissions', effect: 'new memorial submissions do not ping a mod role' },
 ];

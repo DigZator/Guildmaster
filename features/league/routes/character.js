@@ -1,6 +1,6 @@
 // The /league routes of the character commands: its buttons, modals, selects and autocomplete. ../manifest.js puts them together in the order
 // the old single manifest listed them (the order of the keys decides which prefix route wins).
-const { route, routes } = require('../../../core/manifest');
+const { playerRoutes, creatorRoute } = require('./rules');
 const { characterLogAutocomplete, characterOwnAutocomplete } = require('../character/autocomplete');
 const characterStatus = require('../character/statusButton');
 
@@ -28,9 +28,9 @@ async function autocomplete(interaction, group, sub) {
 }
 
 module.exports = {
-    buttons: { prefix: { ...routes('open', characterStatus.prefix) } },
+    buttons: { prefix: { ...playerRoutes(characterStatus.prefix) } },
     modals: {
-        exact: { leagueCreate: route('open', (i, c) => require('../character/createSubmit').handleLeagueCreate(i, c)) },
+        exact: { leagueCreate: creatorRoute((i, c) => require('../character/createSubmit').handleLeagueCreate(i, c)) },
     },
     autocomplete,
 };

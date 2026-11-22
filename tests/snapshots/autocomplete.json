@@ -1557,847 +1557,1001 @@
     {
       "route": "league create  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league profile  [focused: user]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league profile  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league edit  [focused: name]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league edit  [focused: class]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league edit  [focused: species]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league edit  [focused: background]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league edit  [focused: charsheet]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league edit  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league setart  [focused: image]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league setart  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league inv  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league item  [focused: item]",
       "results": {
-        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league item  [focused: id]",
       "results": {
-        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league item  [focused: public]",
       "results": {
-        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league item  [focused: zz-not-an-option]",
       "results": {
-        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league character status  [focused: character]",
       "results": {
-        "characterOwnAutocomplete | <characterOwnAutocomplete>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "characterOwnAutocomplete | <characterOwnAutocomplete>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league character status  [focused: new_status]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league character status  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league shop browse  [focused: rarity]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league shop browse  [focused: sort]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league shop browse  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league shop buy  [focused: id]",
       "results": {
-        "catalogueAutocomplete | <catalogueAutocomplete>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "catalogueAutocomplete | <catalogueAutocomplete>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league shop buy  [focused: zz-not-an-option]",
       "results": {
-        "catalogueAutocomplete | <catalogueAutocomplete>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "catalogueAutocomplete | <catalogueAutocomplete>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league shop sell  [focused: item]",
       "results": {
-        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league shop sell  [focused: item_id]",
       "results": {
-        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league shop sell  [focused: zz-not-an-option]",
       "results": {
-        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league shop search  [focused: name]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league shop search  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league shop info  [focused: code]",
       "results": {
-        "catalogueAutocomplete | <catalogueAutocomplete>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "catalogueAutocomplete | <catalogueAutocomplete>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league shop info  [focused: zz-not-an-option]",
       "results": {
-        "catalogueAutocomplete | <catalogueAutocomplete>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "catalogueAutocomplete | <catalogueAutocomplete>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league marketplace browse  [focused: rarity]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league marketplace browse  [focused: sort]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league marketplace browse  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league marketplace buy  [focused: id]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league marketplace buy  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league marketplace list  [focused: item_id]",
       "results": {
-        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league marketplace list  [focused: price]",
       "results": {
-        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league marketplace list  [focused: zz-not-an-option]",
       "results": {
-        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league marketplace unlist  [focused: id]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league marketplace unlist  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league log  [focused: player]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league log  [focused: character]",
       "results": {
-        "characterLogAutocomplete | <characterLogAutocomplete>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "characterLogAutocomplete | <characterLogAutocomplete>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league log  [focused: quest_id]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league log  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league leaderboard  [focused: sort_by]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league leaderboard  [focused: order]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league leaderboard  [focused: class]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league leaderboard  [focused: species]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league leaderboard  [focused: status]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league leaderboard  [focused: public]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league leaderboard  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league dashboard  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league gold  [focused: player]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league gold  [focused: amount]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league gold  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league balance  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league quest list  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league downtime start  [focused: activity]",
       "results": {
-        "downtimeActivityAutocomplete | <downtimeActivityAutocomplete>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "downtimeActivityAutocomplete | <downtimeActivityAutocomplete>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league downtime start  [focused: tier]",
       "results": {
-        "downtimeTierAutocomplete | <downtimeTierAutocomplete>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "downtimeTierAutocomplete | <downtimeTierAutocomplete>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league downtime start  [focused: spell]",
       "results": {
-        "spellAutocomplete | <spellAutocomplete>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "spellAutocomplete | <spellAutocomplete>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league downtime start  [focused: item]",
       "results": {
-        "magicItemAutocomplete | <magicItemAutocomplete>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "magicItemAutocomplete | <magicItemAutocomplete>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league downtime start  [focused: quantity]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league downtime start  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league downtime progress  [focused: id]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league downtime progress  [focused: days]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league downtime progress  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league downtime list  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league downtime buy-days  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league downtime activities  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league starter-items  [focused: class]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league starter-items  [focused: background]",
       "results": {
-        "backgroundAutocomplete | <backgroundAutocomplete>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "backgroundAutocomplete | <backgroundAutocomplete>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league starter-items  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league void item  [focused: id]",
       "results": {
-        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league void item  [focused: zz-not-an-option]",
       "results": {
-        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "getItemAutocompleteChoices | <getItemAutocompleteChoices>=x": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league void gold  [focused: amount]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },
     {
       "route": "league void gold  [focused: zz-not-an-option]",
       "results": {
-        "(no handler) | no response": [
+        "(no handler) | (empty list)": [
           "nobody",
-          "admin role",
-          "admin role in control channel",
           "control channel only"
+        ],
+        "(no handler) | no response": [
+          "admin role",
+          "admin role in control channel"
         ]
       }
     },

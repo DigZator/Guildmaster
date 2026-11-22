@@ -46,6 +46,10 @@ const definitions = {
     // (plan item 12: /the_long_rest add). The Admins role does not satisfy it on its own.
     adventurer: { who: ['ADVENTURER_ROLE_ID'], where: [], combine: 'role' },
 
+    // The player side of the league (plan item 14): League Players, or the Admins role (the bot grants League Players when a
+    // character is created; admins pass so they never need the role just to look after the league).
+    league_player: { who: ['LEAGUE_PLAYERS_ROLE_ID', 'ADMINS_ROLE_ID'], where: [], combine: 'role' },
+
     // Anyone holding the DM role (what every /leaguedm handler checks inside itself today). Used by the /leaguedm
     // autocomplete (POST_REFACTOR.md, issue 1); the Admins role does not satisfy it, exactly as in the handlers.
     dm: { who: ['DM_ROLE_ID'], where: [], combine: 'role' },

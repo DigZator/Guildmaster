@@ -14,7 +14,7 @@ const commands = new Map(registry.commands.map(c => [c.name, c]));
 const OPEN_ON_PURPOSE = {
     'game_info': { 'games': 'open' },                                   // players look games up; the picker offers each person what /list_games shows them
     'help': { 'family': 'open' },                                       // the help pages are documentation
-    'league': { 'league / leagueadmin / leaguedm': 'open' },            // item 14 puts the League Players rule here
+    'league': { 'league / leagueadmin / leaguedm': 'league_player' },   // plan item 14: League Players or the Admins role
     'leaguedm': { 'league / leagueadmin / leaguedm': 'dm' },            // the handlers check the DM role inside themselves
     'ticket': { 'raise: type': 'open', 'admin subcommands: type / key': 'admin_ctrl' },   // raising a ticket is for everyone
 };

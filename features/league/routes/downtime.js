@@ -1,6 +1,6 @@
 // The /league routes of the downtime: its buttons, modals, selects and autocomplete. ../manifest.js puts them together in the order
 // the old single manifest listed them (the order of the keys decides which prefix route wins).
-const { routes } = require('../../../core/manifest');
+const { playerRoutes } = require('./rules');
 const { downtimeActivityAutocomplete, downtimeTierAutocomplete } = require('../downtime/autocomplete');
 const { spellAutocomplete } = require('../downtime/spellAutocomplete');
 const { magicItemAutocomplete } = require('../downtime/magicItemAutocomplete');
@@ -31,6 +31,6 @@ async function autocomplete(interaction, group, sub) {
 }
 
 module.exports = {
-    buttons: { exact: { ...routes('open', downtimeBuyDays.exact) } },
+    buttons: { exact: { ...playerRoutes(downtimeBuyDays.exact) } },
     autocomplete,
 };

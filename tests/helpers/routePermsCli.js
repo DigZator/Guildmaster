@@ -120,6 +120,8 @@ const PERSONAS = [
     { name: 'clerk+clankers', roles: [E.CLERK_OF_MORTAL_AFFAIRS_ROLE_ID, E.CLANKERS_ROLE_ID], channel: ELSE },
     { name: 'dm-role', roles: [E.DM_ROLE_ID], channel: ELSE },
     { name: 'player-roles', roles: [E.LEAGUE_PLAYERS_ROLE_ID, E.ADVENTURER_ROLE_ID], channel: ELSE },
+    { name: 'adventurer-only', roles: [E.ADVENTURER_ROLE_ID], channel: ELSE },           // a new player: no character yet, so no League Players role
+    { name: 'league-player-only', roles: [E.LEAGUE_PLAYERS_ROLE_ID], channel: ELSE },   // a League Player who no longer holds Adventurer
     { name: 'discord-administrator', roles: [], channel: ELSE, discordAdmin: true },
     { name: 'nobody@ctrl-channel', roles: [], channel: E.GUILDMASTER_CTRL_CHANNEL_ID },
     { name: 'nobody@league-channel', roles: [], channel: E.LEAGUE_ADMIN_CHANNEL_ID },

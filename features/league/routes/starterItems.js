@@ -1,6 +1,6 @@
 // The /league routes of the starter items: its buttons, modals, selects and autocomplete. ../manifest.js puts them together in the order
 // the old single manifest listed them (the order of the keys decides which prefix route wins).
-const { route, routes } = require('../../../core/manifest');
+const { playerRoute, playerRoutes } = require('./rules');
 const { backgroundAutocomplete } = require('../starterItems/command');
 const starterItems = require('../starterItems/buttons');
 
@@ -18,11 +18,11 @@ async function autocomplete(interaction, group, sub) {
 
 module.exports = {
     buttons: {
-        exact: { ...routes('open', starterItems.exact) },
-        prefix: { ...routes('open', starterItems.prefix) },
+        exact: { ...playerRoutes(starterItems.exact) },
+        prefix: { ...playerRoutes(starterItems.prefix) },
     },
     selects: {
-        exact: { starter_items_select: route('open', (i) => require('../starterItems/select')(i)) },
+        exact: { starter_items_select: playerRoute((i) => require('../starterItems/select')(i)) },
     },
     autocomplete,
 };

@@ -117,7 +117,9 @@ Each feature declares its routes in `features/<name>/manifest.js`: `{ name, comm
 | `admin_or_discord_admin` | the Admins role **or** Discord's Administrator permission, from any channel (the `/verification pending` pager buttons) |
 | `bot_legacy`, `league_legacy` | role **or** channel; the combine mode can be overridden with `ADMIN_CHECK_MODE_BOT` / `ADMIN_CHECK_MODE_LEAGUE` in `.env` |
 | `hr`, `cmd` | the HR role, the CMD role (the Admins role satisfies neither) |
-| `adventurer` | the Adventurer role (the Admins role does not satisfy it on its own); used by `/the_long_rest add` and `/keep_alive` |
+| `adventurer` | the Adventurer role (the Admins role does not satisfy it on its own); used by `/the_long_rest add`, `/keep_alive` and `/league create` (and its form) |
+| `league_player` | the League Players role **or** the Admins role; used by `/league` (everything except `create`), its autocomplete, buttons, forms and selects. The bot grants League Players when a character has been created (`features/league/character/createSubmit.js`) |
+| `dm` | the DM role and nothing else; used by the `/leaguedm` autocomplete (its handlers check the DM role inside themselves) |
 | `tlr_mod` | Admins or Clerk of Mortal Affairs (The Long Rest moderators) |
 
 Some checks deliberately stay inside handlers because they are not plain role checks (ticket staff and raiser rules, the memorial author-or-moderator rule, the per-action active-character checks of the league). Those handlers ask `auth.can(...)` themselves.

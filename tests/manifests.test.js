@@ -23,6 +23,7 @@ const policyForLegacy = Object.fromEntries(Object.values(POLICIES).filter(p => p
 policyForLegacy.admin_or_discord_admin = 'admin_or_discord_admin';
 policyForLegacy.adventurer = 'adventurer';
 policyForLegacy.admin_ctrl_or_discord_admin = 'admin_ctrl_or_discord_admin';
+policyForLegacy.league_player = 'league_player';
 
 const keys = (map) => [...map.keys()].sort();
 const prefixes = (table) => table.prefix.map(p => p.id).sort();
@@ -70,6 +71,8 @@ test('select menus: exactly the routes the old select router handled (string and
 // The routes the router enforces today. Written out by hand on purpose: lifting a check out of a handler into
 // the router is a deliberate step, so it must show up here (Phase 3, step 4 moves routes onto this list).
 const DENIED_TEXT = '❌ You don\'t have permission to run this.';
+const LEAGUE_PLAYER_TEXT = '❌ This is for League Players. Use `/league create` to make a character and join the league, or ask an admin if you already have one.';
+const ADVENTURER_TEXT = '❌ You need the Adventurer role to create a league character.';
 const ENFORCED_COMMANDS = {
     create_campaign: 'admin', announce_game: 'admin', edit_game: 'admin', get_players: 'admin',
     manipulate_table: 'admin', archive: 'admin', 'archive-config': 'admin',
@@ -77,6 +80,7 @@ const ENFORCED_COMMANDS = {
     leagueadmin: 'league_legacy', direct_line: 'hr', channel_file: 'admin',
     config: 'admin_ctrl', verification: 'admin_ctrl_or_discord_admin',   // plan item 11: control channel required
     keep_alive: 'adventurer',   // plan item 9: players only (keeps the router's default refusal)
+    league: 'league_player',    // plan item 14: League Players or the Admins role (/league create is the Adventurer exception below)
 };
 // Commands whose refusal is not the router's default: the exact text their handler used to give.
 const COMMAND_DENIED = {
@@ -86,6 +90,7 @@ const COMMAND_DENIED = {
     leagueadmin: '❌ You must be an admin or use this in the league admin channel.',
     direct_line: '❌ Only HR can use this command.',
     verification: '❌ You don\'t have permission to run this.',
+    league: LEAGUE_PLAYER_TEXT,
     // channel_file keeps the router's default text (undefined), like the game commands.
 };
 const ENFORCED_SUBCOMMANDS = {
@@ -93,17 +98,25 @@ const ENFORCED_SUBCOMMANDS = {
     'the_long_rest add': 'adventurer',   // plan item 12: players only
     'ticket setup': 'admin_ctrl', 'ticket config': 'admin_ctrl', 'ticket reset_counter': 'admin_ctrl',   // plan item 11
     'ticket type add': 'admin_ctrl', 'ticket type edit': 'admin_ctrl', 'ticket type remove': 'admin_ctrl', 'ticket type list': 'admin_ctrl',
+    'league create': 'adventurer',   // plan item 14: someone with no character yet is not a League Player; the bot grants the role after creation
     'channel_file file': 'cmd',   // the rest of /channel_file (protect add/remove/list) is the command's own 'admin'
 };
 // Button and modal routes the router enforces, and the refusal each one gives.
 const CHANNEL_FILE_TEXT = '❌ You do not have permission to use this.';
 const PAGER_TEXT = '❌ You don\'t have permission to do that.';
+// The player side of the league (plan item 14), written out id by id. questDash: (the DM dashboard) is not here on purpose: it stays
+// open and checks the DM role inside its handlers.
+const LP = ['league_player', LEAGUE_PLAYER_TEXT];
+const LEAGUE_BUTTONS = ['shopbuy_discount_no', 'shopbuy_discount_yes', 'shopsell_confirm_no', 'shopsell_confirm_yes', 'dtbuy_confirm', 'dtbuy_cancel',
+    'startitems_confirm', 'startitems_cancel', 'leagueDashProfile', 'leagueDashQuests', 'leagueDashDowntimes', 'leagueDashInventory', 'leagueDashBalance',
+    'leagueDashSwitch', 'leagueDashEdit', 'leagueDashSetArt', 'inv_prev_', 'inv_next_', 'shopsearch_prev_', 'shopsearch_next_', 'shopbrowse_prev_',
+    'shopbrowse_next_', 'marketbrowse_prev_', 'marketbrowse_next_', 'startitems_pick_', 'leaderboard_page:', 'charstatus_confirm:', 'charstatus_cancel:'];
 const ENFORCED_ROUTES = {
-    button: { 'channelFile:': ['cmd', CHANNEL_FILE_TEXT], 'verification:pending:': ['admin_or_discord_admin', PAGER_TEXT], 'archive_confirm_': ['admin', undefined],
+    button: { ...Object.fromEntries(LEAGUE_BUTTONS.map(id => [id, LP])), 'channelFile:': ['cmd', CHANNEL_FILE_TEXT], 'verification:pending:': ['admin_or_discord_admin', PAGER_TEXT], 'archive_confirm_': ['admin', undefined],
         'tableAdmin:': ['admin', undefined], 'tableAdminReactivate:': ['admin', undefined],
         create_campaign_confirm: ['admin', undefined], create_campaign_cancel: ['admin', undefined] },
-    modal: { 'channelFile:': ['cmd', CHANNEL_FILE_TEXT], 'tableAdminAddPlayerModal:': ['admin', undefined], 'tableAdminNumberModal:': ['admin', undefined] },
-    select: { 'tableAdminSeatSelect:': ['admin', undefined] },
+    modal: { leagueCreate: ['adventurer', ADVENTURER_TEXT], 'leagueDashEditModal:': LP, 'channelFile:': ['cmd', CHANNEL_FILE_TEXT], 'tableAdminAddPlayerModal:': ['admin', undefined], 'tableAdminNumberModal:': ['admin', undefined] },
+    select: { shopbuy_discount_select: LP, starter_items_select: LP, leagueDashSwitchSelect: LP, 'tableAdminSeatSelect:': ['admin', undefined] },
 };
 const OWN_DENIED = new Set(['the_long_rest', 'ticket']);
 
@@ -143,8 +156,9 @@ test('the refusal text of each enforced route is the one its handler used to giv
     for (const key of Object.keys(ENFORCED_SUBCOMMANDS)) {
         const [name, ...rest] = key.split(' ');
         // /channel_file file has no text of its own: it refuses with the router's default, like its old handler.
-        assert.ok(OWN_DENIED.has(name) || name === 'channel_file');
-        assert.equal(registry.commands.get(name).subcommands[rest.join(' ')].denied, name === 'channel_file' ? undefined : DENIED_TEXT, key);
+        assert.ok(OWN_DENIED.has(name) || name === 'channel_file' || key === 'league create');
+        const expected = name === 'channel_file' ? undefined : key === 'league create' ? ADVENTURER_TEXT : DENIED_TEXT;
+        assert.equal(registry.commands.get(name).subcommands[rest.join(' ')].denied, expected, key);
     }
     for (const [kind, ids] of Object.entries(ENFORCED_ROUTES)) {
         for (const [id, [, text]] of Object.entries(ids)) assert.equal(findCustomIdRoute(registry, kind, id).denied, text, `${kind} ${id}`);

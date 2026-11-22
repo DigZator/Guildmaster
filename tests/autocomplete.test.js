@@ -40,9 +40,10 @@ test('autocomplete: every option the commands declare as autocomplete gets an an
     assert.equal(count, 36);
 });
 
-test('autocomplete: a plain option on a subcommand with no autocomplete routing gets no answer', () => {
+test('autocomplete: a plain option on a subcommand with no autocomplete routing gets no answer (or an empty list, for someone the command refuses)', () => {
     for (const route of ['league profile  [focused: user]', 'league edit  [focused: name]', 'league edit  [focused: class]']) {
-        assert.ok(Object.keys(entry(route).results).every(k => k.startsWith('(no handler) | no response')), route);
+        assert.ok(Object.keys(entry(route).results).every(k => k.startsWith('(no handler) | no response') || /\(empty list\)$/.test(k)), route);
+        assert.ok(!Object.keys(entry(route).results).some(k => /=/.test(k)), `${route} offers no choices`);
     }
 });
 
@@ -50,7 +51,7 @@ test('autocomplete: a plain option on a subcommand with no autocomplete routing 
 // option of "league shop buy" gets the catalogue). Discord only asks for autocomplete on options flagged as
 // autocomplete, so this is harmless, but it is today's behavior and the manifests reproduce it.
 test('documents current behavior: several commands answer whatever option is focused', () => {
-    assert.match(answersFor('league shop buy  [focused: zz-not-an-option]', 'nobody'), /^catalogueAutocomplete/);
+    assert.match(answersFor('league shop buy  [focused: zz-not-an-option]', 'admin role'), /^catalogueAutocomplete/);
     assert.match(answersFor('anon_msg add  [focused: zz-not-an-option]', 'admin role in control channel'), /alpha-key/);
     assert.match(answersFor('announce_game  [focused: zz-not-an-option]', 'admin role'), /^gameAutocomplete/);
 });
