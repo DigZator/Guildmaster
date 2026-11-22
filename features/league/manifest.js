@@ -14,18 +14,19 @@ const character = require('./routes/character');
 const quests = require('./routes/quests');
 
 const LEAGUE_ADMIN_DENIED = '❌ You must be an admin or use this in the league admin channel.';
-const leagueAutocompleteEntries = [{ name: 'league / leagueadmin / leaguedm', policy: 'open', handle: leagueAutocomplete }];
+// One handler answers all three commands; each command gets the entry that matches its own rule (POST_REFACTOR.md, issue 1).
+const autocompleteFor = (policy) => [{ name: 'league / leagueadmin / leaguedm', policy, handle: leagueAutocomplete }];
 
 module.exports = {
     name: 'league',
     init,   // see the bottom of this file
     commands: [
         // Player commands: no role check today (several check for an active character inside the handler).
-        { name: 'league', policy: 'open', handler: league, autocomplete: leagueAutocompleteEntries },
+        { name: 'league', policy: 'open', handler: league, autocomplete: autocompleteFor('open') },
         // Everything under /leagueadmin, enforced by the router: admin role OR the league-admin / control channel
         // (the old quirk, kept on purpose). Every subcommand used to check this at the top of its handler.
-        { name: 'leagueadmin', policy: 'league_legacy', denied: LEAGUE_ADMIN_DENIED, handler: leagueAdmin, autocomplete: leagueAutocompleteEntries },
-        { name: 'leaguedm', policy: 'open', gate: 'own: DM role', handler: leagueDM, autocomplete: leagueAutocompleteEntries },
+        { name: 'leagueadmin', policy: 'league_legacy', denied: LEAGUE_ADMIN_DENIED, handler: leagueAdmin, autocomplete: autocompleteFor('league_legacy') },
+        { name: 'leaguedm', policy: 'open', gate: 'own: DM role', handler: leagueDM, autocomplete: autocompleteFor('dm') },
     ],
     buttons: {
         exact: {

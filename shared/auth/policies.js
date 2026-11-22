@@ -46,6 +46,10 @@ const definitions = {
     // (plan item 12: /the_long_rest add). The Admins role does not satisfy it on its own.
     adventurer: { who: ['ADVENTURER_ROLE_ID'], where: [], combine: 'role' },
 
+    // Anyone holding the DM role (what every /leaguedm handler checks inside itself today). Used by the /leaguedm
+    // autocomplete (POST_REFACTOR.md, issue 1); the Admins role does not satisfy it, exactly as in the handlers.
+    dm: { who: ['DM_ROLE_ID'], where: [], combine: 'role' },
+
     // The Long Rest moderators: Admins or Clerk of Mortal Affairs (the old isTlrMod helper, now deleted).
     tlr_mod: { who: ['ADMINS_ROLE_ID', 'CLERK_OF_MORTAL_AFFAIRS_ROLE_ID'], where: [], combine: 'role' },
 };

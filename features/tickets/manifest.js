@@ -44,7 +44,11 @@ module.exports = {
     init,   // see the bottom of this file
     commands: [{
         name: 'ticket', policy: 'open', handler: ticket,
-        autocomplete: [{ name: 'type / key', policy: 'open', handle: ticketAutocomplete }],
+        // Raising a ticket is open to everyone, so its type picker is; the pickers of the admin subcommands follow them.
+        autocomplete: [
+            { name: 'raise: type', when: (i) => i.options.getSubcommand(false) === 'raise', policy: 'open', handle: ticketAutocomplete },
+            { name: 'admin subcommands: type / key', policy: 'admin_ctrl', handle: ticketAutocomplete },
+        ],
         // Admin subcommands are enforced by the router (Admins role in the control channel, plan item 11), with the refusal each handler used to give.
         subcommands: Object.fromEntries([
             'setup', 'config', 'reset_counter', 'type add', 'type edit', 'type remove', 'type list',

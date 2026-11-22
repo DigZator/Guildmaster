@@ -22,7 +22,7 @@ module.exports = {
     init,   // see the bottom of this file
     commands: [
         adminCtrl('rss', ADMIN_CHANNEL_ONLY, rss),
-        adminCtrl('anon_msg', ADMIN_CHANNEL_ONLY, anon_msg, [{ name: 'keys', policy: 'open', handle: anonKeyAutocomplete }]),
+        adminCtrl('anon_msg', ADMIN_CHANNEL_ONLY, anon_msg, [{ name: 'keys', policy: 'admin_ctrl', handle: anonKeyAutocomplete }]),
     ],
     buttons: {
         exact: routes('open', anonMessages.exact),

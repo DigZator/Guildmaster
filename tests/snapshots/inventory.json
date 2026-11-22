@@ -198,7 +198,8 @@
         "add / remove"
       ],
       "ticket": [
-        "type / key"
+        "raise: type",
+        "admin subcommands: type / key"
       ]
     }
   },

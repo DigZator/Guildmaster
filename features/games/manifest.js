@@ -18,8 +18,10 @@ const { gameAutocomplete } = require('./gameAutoComplete');
 
 const MOD_CHANNEL_ONLY = '❌ This command can only be used by admins in the mod channel.';
 
-// Autocomplete is not permission-checked today (see POST_REFACTOR.md, issue 1), so every entry is 'open'.
+// Each autocomplete follows the command it belongs to (POST_REFACTOR.md, issue 1): someone who may not run the command
+// is offered nothing. The one open picker is /game_info's, and it offers only what /list_games shows that person.
 const gamePicker = [{ name: 'games', policy: 'open', handle: gameAutocomplete }];
+const adminGamePicker = [{ name: 'games', policy: 'admin', handle: gameAutocomplete }];
 
 // The routes of every games command (plan section 8.1, A3a to A3e): the info, announcement, create campaign, table admin
 // and activation commands, with their buttons, forms and selects.
@@ -32,13 +34,13 @@ module.exports = {
         // unreleased games to the Admins role only, a view and not an access check.
         { name: 'list_games', policy: 'open', gate: 'admin', handler: listGames },
         // Enforced by the router; the refusal is the router's default text, which is what the handler used to say.
-        { name: 'get_players', policy: 'admin', handler: getPlayers, autocomplete: gamePicker },
-        { name: 'announce_game', policy: 'admin', handler: announceGame, autocomplete: gamePicker },
+        { name: 'get_players', policy: 'admin', handler: getPlayers, autocomplete: adminGamePicker },
+        { name: 'announce_game', policy: 'admin', handler: announceGame, autocomplete: adminGamePicker },
         { name: 'create_campaign', policy: 'admin', handler: createCampaign },
-        { name: 'manipulate_table', policy: 'admin', handler: manipulateTable, autocomplete: gamePicker },
+        { name: 'manipulate_table', policy: 'admin', handler: manipulateTable, autocomplete: adminGamePicker },
         // Enforced by the router: the admin role AND the control channel, with this command's own refusal text.
-        { name: 'schedule_activation', policy: 'admin_ctrl', denied: MOD_CHANNEL_ONLY, handler: scheduleActivation, autocomplete: [{ name: 'add / remove', policy: 'open', handle: scheduleActivationAutocomplete }] },
-        { name: 'edit_game', policy: 'admin', handler: editGame, autocomplete: [{ name: 'game / field', policy: 'open', handle: editGameAutocomplete }] },
+        { name: 'schedule_activation', policy: 'admin_ctrl', denied: MOD_CHANNEL_ONLY, handler: scheduleActivation, autocomplete: [{ name: 'add / remove', policy: 'admin_ctrl', handle: scheduleActivationAutocomplete }] },
+        { name: 'edit_game', policy: 'admin', handler: editGame, autocomplete: [{ name: 'game / field', policy: 'admin', handle: editGameAutocomplete }] },
     ],
     buttons: {
         // These buttons check nothing themselves; their messages are ephemeral replies to admin-gated commands (see

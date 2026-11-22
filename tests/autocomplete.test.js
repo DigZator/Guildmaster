@@ -51,24 +51,55 @@ test('autocomplete: a plain option on a subcommand with no autocomplete routing 
 // autocomplete, so this is harmless, but it is today's behavior and the manifests reproduce it.
 test('documents current behavior: several commands answer whatever option is focused', () => {
     assert.match(answersFor('league shop buy  [focused: zz-not-an-option]', 'nobody'), /^catalogueAutocomplete/);
-    assert.match(answersFor('anon_msg add  [focused: zz-not-an-option]', 'nobody'), /alpha-key/);
-    assert.match(answersFor('announce_game  [focused: zz-not-an-option]', 'nobody'), /^gameAutocomplete/);
+    assert.match(answersFor('anon_msg add  [focused: zz-not-an-option]', 'admin role in control channel'), /alpha-key/);
+    assert.match(answersFor('announce_game  [focused: zz-not-an-option]', 'admin role'), /^gameAutocomplete/);
 });
 
-// ── documents current behavior: see POST_REFACTOR.md, issue 1 ────────────────
-// Nothing checks permissions on autocomplete today (except /config, inline). These tests pin that so the fix
-// is a deliberate, visible change: when it lands, update them together with the snapshot.
-test('documents current behavior: a member with no roles is offered game titles, the queue and anonymous keys', () => {
-    assert.match(answersFor('announce_game  [focused: game]', 'nobody'), /^gameAutocomplete \|/);
-    assert.match(answersFor('schedule_activation add  [focused: game]', 'nobody'), /Open Game \(1 Jan\)=u-open/);
-    assert.match(answersFor('schedule_activation remove  [focused: game]', 'nobody'), /Queued Game=u-queued/);
-    assert.match(answersFor('anon_msg rmv  [focused: key]', 'nobody'), /alpha-key/);
-    assert.match(answersFor('ticket reset_counter  [focused: type]', 'nobody'), /s-one/);
+// ── POST_REFACTOR.md, issue 1: an autocomplete answers the people who may run its command ──────────────────────
+const EMPTY = /\(empty list\)$/;
+const everyone = ['nobody', 'admin role', 'admin role in control channel', 'control channel only'];
+
+test('a member with no roles is offered nothing by the admin commands: no games, queue, anonymous keys or ticket types', () => {
+    for (const route of ['announce_game  [focused: game]', 'get_players  [focused: game]', 'manipulate_table  [focused: game]', 'edit_game  [focused: game]',
+        'edit_game  [focused: field]', 'schedule_activation add  [focused: game]', 'schedule_activation remove  [focused: game]', 'anon_msg rmv  [focused: key]',
+        'ticket reset_counter  [focused: type]', 'ticket type edit  [focused: key]', 'ticket type remove  [focused: key]',
+        'leagueadmin shop stock  [focused: code]', 'leagueadmin item import  [focused: code]', 'leaguedm quest link  [focused: game]', 'leaguedm dashboard  [focused: quest_id]']) {
+        assert.match(answersFor(route, 'nobody'), EMPTY, route);
+    }
 });
 
-test('documents current behavior: schedule_activation add offers only games that are not activated yet', () => {
-    const text = answersFor('schedule_activation add  [focused: game]', 'nobody');
+test('the games commands offer games to the Admins role (the commands themselves need the role only)', () => {
+    for (const route of ['announce_game  [focused: game]', 'get_players  [focused: game]', 'manipulate_table  [focused: game]', 'edit_game  [focused: game]']) {
+        for (const persona of ['admin role', 'admin role in control channel']) assert.match(answersFor(route, persona), /^gameAutocomplete/, `${route} / ${persona}`);
+        for (const persona of ['nobody', 'control channel only']) assert.match(answersFor(route, persona), EMPTY, `${route} / ${persona}`);
+    }
+});
+
+test('the control channel commands (schedule_activation, anon_msg, ticket admin) offer data to the admin role in the control channel only', () => {
+    for (const route of ['schedule_activation add  [focused: game]', 'schedule_activation remove  [focused: game]', 'anon_msg rmv  [focused: key]', 'ticket reset_counter  [focused: type]', 'ticket type edit  [focused: key]']) {
+        assert.doesNotMatch(answersFor(route, 'admin role in control channel'), EMPTY, route);
+        for (const persona of ['nobody', 'admin role', 'control channel only']) assert.match(answersFor(route, persona), EMPTY, `${route} / ${persona}`);
+    }
+});
+
+test('the league admin commands keep the league admin rule: the Admins role, the league admin channel or the control channel (the old quirk)', () => {
+    for (const persona of ['admin role', 'admin role in control channel', 'control channel only']) assert.match(answersFor('leagueadmin shop stock  [focused: code]', persona), /^catalogueAutocomplete/, persona);
+    assert.match(answersFor('leagueadmin shop stock  [focused: code]', 'nobody'), EMPTY);
+});
+
+test('raising a ticket stays open to everyone, with the ticket types to choose from', () => {
+    for (const persona of everyone) assert.match(answersFor('ticket raise  [focused: type]', persona), /Label One=k-one/, persona);
+});
+
+test('/game_info stays open to everyone (what it offers each person is decided by the picker, see gameAutocomplete.test.js)', () => {
+    for (const persona of everyone) assert.match(answersFor('game_info  [focused: uid]', persona), /^gameAutocomplete/, persona);
+});
+
+test('schedule_activation add offers only games that are not activated yet', () => {
+    const text = answersFor('schedule_activation add  [focused: game]', 'admin role in control channel');
+    assert.match(text, /Open Game \(1 Jan\)=u-open/);
     assert.ok(!/Live Game/.test(text));
+    assert.match(answersFor('schedule_activation remove  [focused: game]', 'admin role in control channel'), /Queued Game=u-queued/);
 });
 
 test('/config autocomplete is the one that checks: only the admin role in the control channel is offered keys', () => {
@@ -78,9 +109,9 @@ test('/config autocomplete is the one that checks: only the admin role in the co
     assert.match(answersFor('config set  [focused: key]', 'admin role in control channel'), /BOT_LOG_CHANNEL_ID/);
 });
 
-test('a branch with its own condition: edit_game offers games for "game" and fields for "field"', () => {
-    assert.match(answersFor('edit_game  [focused: game]', 'nobody'), /^gameAutocomplete/);
-    assert.match(answersFor('edit_game  [focused: field]', 'nobody'), /Title=Title/);
+test('a branch with its own condition: edit_game offers games for "game" and fields for "field", to the Admins role', () => {
+    assert.match(answersFor('edit_game  [focused: game]', 'admin role'), /^gameAutocomplete/);
+    assert.match(answersFor('edit_game  [focused: field]', 'admin role'), /Title=Title/);
 });
 
 test('help family: asks for a group first, then lists that group', () => {
