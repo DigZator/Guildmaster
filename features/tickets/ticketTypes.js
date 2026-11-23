@@ -16,6 +16,7 @@
 
 const { statePath } = require('../../shared/data-access/paths');
 const { createJsonStore } = require('../../shared/data-access/jsonStore');
+const { roleId } = require('../../shared/auth');
 
 const DEFAULT_TICKET_TYPES = [
     {
@@ -79,10 +80,10 @@ function applyEnvFallbacks(type) {
 
     const resolved = { ...type };
     if (resolved.viewerRoleId === undefined && fallback.viewerRoleId) {
-        resolved.viewerRoleId = process.env[fallback.viewerRoleId] || null;
+        resolved.viewerRoleId = roleId(fallback.viewerRoleId) || null;
     }
     if (resolved.pingTargetId === undefined && fallback.pingTargetId) {
-        resolved.pingTargetId = process.env[fallback.pingTargetId] || null;
+        resolved.pingTargetId = roleId(fallback.pingTargetId) || null;
     }
     return resolved;
 }

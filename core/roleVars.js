@@ -2,7 +2,9 @@
 // A missing role id never crashes anything: the checks that use it quietly deny everyone, which is hard to
 // notice. report() prints one startup warning listing them. It only logs; it changes no behavior.
 //
-// Adding a new `process.env.SOMETHING_ROLE_ID` anywhere? Add it here too (a test enforces it).
+// This is also the ONE place a role id is read from .env: code asks for it with roleId('SOMETHING_ROLE_ID') (via shared/auth)
+// and never reads process.env itself. Adding a new role? Add it to the table below; asking for one that is not here throws.
+// A test refuses any other read of a role variable.
 
 const definitions = [
     { key: 'ADMINS_ROLE_ID', tier: 'core', usedBy: 'bot admin checks, The Long Rest moderation, verification staff, ticket viewers, /create_campaign', effect: 'the role-only admin checks (botAdmin, botChannelAdmin) deny everyone, /create_campaign refuses to run, and the control/league channel checks still work' },
@@ -18,6 +20,13 @@ const definitions = [
 ];
 
 const ROLE_VARS = Object.freeze(definitions.map(entry => Object.freeze({ ...entry })));
+
+// The value of one registered role variable, read from the environment at the moment of the call (so a module that
+// asked at load time still gets what it always got). An unregistered name is a bug, so it throws instead of returning undefined.
+function roleId(key, env = process.env) {
+    if (!ROLE_VARS.some(entry => entry.key === key)) throw new Error(`roleId: "${key}" is not a registered role variable (add it to core/roleVars.js)`);
+    return env[key];
+}
 
 function missingRoles(env = process.env) {
     return ROLE_VARS.filter(entry => !env[entry.key]);
@@ -37,4 +46,4 @@ function report(log = console, env = process.env) {
     return missing;
 }
 
-module.exports = { ROLE_VARS, missingRoles, formatReport, report };
+module.exports = { ROLE_VARS, roleId, missingRoles, formatReport, report };

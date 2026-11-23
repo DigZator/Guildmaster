@@ -8,7 +8,8 @@ const {
     PermissionsBitField,
 } = require('discord.js');
 const { getCategoryIdForGroup, getLogChannelIdForGroup } = require('../../shared/ticketConfig/guildConfig');
-const HR_ROLE_ID = process.env.HR_ROLE_ID;
+const { roleId } = require('../../shared/auth');
+const HR_ROLE_ID = roleId('HR_ROLE_ID');
 const directLineStore = require('./store');
 const { buildTranscript, sendTranscript, formatStamp } = require('../../shared/transcript');
 const { reportError } = require('../../shared/utilities/errorReporter');

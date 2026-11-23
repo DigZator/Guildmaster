@@ -9,6 +9,6 @@ const roleVars = require('../../core/roleVars');
 module.exports = {
     can, getPolicy, knownPolicies, validate,
     POLICIES, COMBINE_MODES, CHANNEL_ENV, currentChannelIds,
-    // One place for role ids and the startup warning about missing ones (the table itself lives in core/roleVars.js).
-    ROLE_VARS: roleVars.ROLE_VARS, missingRoles: roleVars.missingRoles, reportMissingRoles: roleVars.report,
+    // One place for role ids (roleId: the only read of a role variable) and the startup warning about missing ones (the table itself lives in core/roleVars.js).
+    ROLE_VARS: roleVars.ROLE_VARS, roleId: roleVars.roleId, missingRoles: roleVars.missingRoles, reportMissingRoles: roleVars.report,
 };

@@ -1,6 +1,7 @@
 const { getActiveCharacter } = require('../notion');
+const { roleId } = require('../../../shared/auth');
 
-const DM_ROLE_ID = process.env.DM_ROLE_ID;
+const DM_ROLE_ID = roleId('DM_ROLE_ID');
 const REP_MAX    = 2;
 
 // ─── Shared resolvers ─────────────────────────────────────────────────────────

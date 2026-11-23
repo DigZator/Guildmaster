@@ -10,6 +10,7 @@ const { reportError } = require('../../shared/utilities/errorReporter');
 const { formatStamp } = require('../../shared/transcript');
 const { GUILDMASTER_CTRL_CHANNEL_ID } = require('../../data/channels');
 const { EPHEMERAL } = require('../../shared/utilities/ephemeral');
+const { roleId } = require('../../shared/auth');
 
 const { PHASES } = jobsStore;
 
@@ -156,7 +157,7 @@ async function runJob(client, jobId, message) {
 async function postReview(client, jobId, progressMessage) {
     const job = jobsStore.getJob(jobId);
     const control = await getControlChannel(client);
-    const cmdRole = process.env.CMD_ROLE_ID;
+    const cmdRole = roleId('CMD_ROLE_ID');
 
     const review = await control.send({
         content: cmdRole ? `<@&${cmdRole}> a channel filing is ready for review.` : 'A channel filing is ready for review.',
@@ -407,7 +408,7 @@ async function sendReminders(client) {
 
         try {
             const control = await getControlChannel(client);
-            const cmdRole = process.env.CMD_ROLE_ID;
+            const cmdRole = roleId('CMD_ROLE_ID');
             const hours = Math.floor((now - (job.reviewReadyAt ?? since)) / 3600000);
             await control.send({
                 content: `${cmdRole ? `<@&${cmdRole}> ` : ''}⏰ **#${job.targetName}** has been frozen and waiting for review for about ${hours} hours. Please press **Proceed** or **Abort** on the review message: ${(await fetchControlMessage(client, job))?.url ?? '(message not found)'}`,

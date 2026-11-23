@@ -1,7 +1,8 @@
-const ADMINS_ROLE_ID     = process.env.ADMINS_ROLE_ID;
-const CLANKERS_ROLE_ID   = process.env.CLANKERS_ROLE_ID;
-const ADVENTURER_ROLE_ID = process.env.ADVENTURER_ROLE_ID;
-const DM_ROLE_ID         = process.env.DM_ROLE_ID;
+const { roleId } = require('../../../shared/auth');
+const ADMINS_ROLE_ID     = roleId('ADMINS_ROLE_ID');
+const CLANKERS_ROLE_ID   = roleId('CLANKERS_ROLE_ID');
+const ADVENTURER_ROLE_ID = roleId('ADVENTURER_ROLE_ID');
+const DM_ROLE_ID         = roleId('DM_ROLE_ID');
 
 const MAX_PLAYERS       = 6;
 const MAX_NAME_LENGTH   = 92;     // "[Table] " (8 chars) + name - 100-char channel limit

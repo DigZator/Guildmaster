@@ -1,5 +1,6 @@
 const { statePath } = require('../../shared/data-access/paths');
 const { createJsonStore } = require('../../shared/data-access/jsonStore');
+const { roleId } = require('../../shared/auth');
 
 const DEFAULTS = {
     dashboardChannelId: null,
@@ -30,7 +31,7 @@ function getConfig() {
     return {
         ...DEFAULTS,
         ...stored,
-        adventurerRoleId: stored.adventurerRoleId || process.env.ADVENTURER_ROLE_ID || null,
+        adventurerRoleId: stored.adventurerRoleId || roleId('ADVENTURER_ROLE_ID') || null,
         logChannelId: stored.logChannelId || process.env.BOT_LOG_CHANNEL_ID || null,
     };
 }

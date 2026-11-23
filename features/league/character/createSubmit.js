@@ -3,8 +3,9 @@ const { createCharacter, getActiveCharacter, createInventoryItem } = require('..
 const { getCatalogueItemByName, defaultPriceFor } = require('../fiveEtools/catalogue');
 const { LEAGUE_ADMIN_CHANNEL_ID } = require('../../../data/channels');
 const { EPHEMERAL } = require('../../../shared/utilities/ephemeral');
+const { roleId } = require('../../../shared/auth');
 
-const LEAGUE_PLAYERS_ROLE_ID = process.env.LEAGUE_PLAYERS_ROLE_ID;
+const LEAGUE_PLAYERS_ROLE_ID = roleId('LEAGUE_PLAYERS_ROLE_ID');
 const STARTER_POTION_NAME = 'Potion of Healing';
 
 function isValidInput(input) {

@@ -13,8 +13,9 @@ const { addAction } = require('../pendingActions');
 const { sendAdminLog } = require('../adminLog');
 const questDrafts = require('./drafts');
 const { buildByCharacterEmbed } = require('./reportEmbed');
+const { roleId } = require('../../../shared/auth');
 
-const DM_ROLE_ID = process.env.DM_ROLE_ID;
+const DM_ROLE_ID = roleId('DM_ROLE_ID');
 
 // ─── Notion setup ─────────────────────────────────────────────────────────────
 

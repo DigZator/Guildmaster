@@ -2,7 +2,7 @@
 require('./helpers/env');
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { ROLE_VARS, missingRoles, formatReport, report } = require('../core/roleVars');
+const { ROLE_VARS, roleId, missingRoles, formatReport, report } = require('../core/roleVars');
 const { sourceFiles, read } = require('./helpers/repo');
 const { stripComments } = require('./helpers/scan');
 
@@ -56,6 +56,48 @@ test('every *_ROLE_ID the code reads from process.env is in the registry', () =>
         for (const m of stripComments(read(file)).matchAll(/process\.env\.([A-Z][A-Z0-9_]*_ROLE_ID)\b/g)) if (!known.has(m[1])) unregistered.add(`${m[1]} (${file})`);
     }
     assert.deepEqual([...unregistered], [], 'add these to core/roleVars.js');
+});
+
+test('roleId returns the value of a registered role variable and reads it at the moment of the call', () => {
+    assert.equal(roleId('HR_ROLE_ID', { HR_ROLE_ID: '123' }), '123');
+    assert.equal(roleId('HR_ROLE_ID', {}), undefined);
+    const saved = process.env.CMD_ROLE_ID;
+    try {
+        process.env.CMD_ROLE_ID = 'first';
+        assert.equal(roleId('CMD_ROLE_ID'), 'first');
+        process.env.CMD_ROLE_ID = 'second';
+        assert.equal(roleId('CMD_ROLE_ID'), 'second');
+    } finally { if (saved === undefined) delete process.env.CMD_ROLE_ID; else process.env.CMD_ROLE_ID = saved; }
+});
+
+test('roleId refuses a name that is not registered, so a typo cannot quietly become "no role"', () => {
+    assert.throws(() => roleId('NOT_A_REAL_ROLE_ID', { NOT_A_REAL_ROLE_ID: 'x' }), /not a registered role variable/);
+    assert.throws(() => roleId('HR_ROL_ID'), /not a registered role variable/);
+});
+
+test('shared/auth hands out the same roleId', () => {
+    assert.equal(require('../shared/auth').roleId, roleId);
+});
+
+// The one place a role id is read from .env is roleId() (core/roleVars.js). Everything else asks it.
+test('no source file reads a role variable from process.env itself', () => {
+    const offenders = [];
+    for (const file of sourceFiles()) {
+        if (file === 'core/roleVars.js') continue;
+        const src = stripComments(read(file));
+        if (/process\.env\.[A-Z0-9_]*ROLE_ID\b/.test(src)) offenders.push(`${file}: process.env.<...>_ROLE_ID`);
+        if (/process\.env\[/.test(src) && file !== 'core/mappings.js') offenders.push(`${file}: process.env[...] (only core/mappings.js reads by a computed name, and those are channels)`);
+    }
+    assert.deepEqual(offenders, [], 'ask for the role with roleId(...) from shared/auth instead');
+});
+
+test('every role the code asks for with roleId(\'...\') is registered', () => {
+    const known = new Set(ROLE_VARS.map(r => r.key));
+    const unknown = [];
+    for (const file of sourceFiles()) {
+        for (const m of stripComments(read(file)).matchAll(/\broleId\(\s*'([A-Z0-9_]+)'/g)) if (!known.has(m[1])) unknown.push(`${m[1]} (${file})`);
+    }
+    assert.deepEqual(unknown, []);
 });
 
 test('every registered role variable is documented in .env.example', () => {
