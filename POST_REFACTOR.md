@@ -21,7 +21,7 @@ fails it is offered nothing (the router answers an empty list):
 | `/ticket raise` | everyone |
 | `/game_info` | everyone, but the picker offers each person what `/list_games` shows them: released games to all, and the Admins role also sees the unreleased ones marked `[HIDDEN]` |
 | `/help` | everyone (documentation) |
-| `/league` | everyone until plan item 14 puts the League Players rule on it |
+| `/league` | League Players or the Admins role (the `league_player` policy, plan item 14) |
 
 `tests/autocompletePolicies.test.js` lists every autocomplete entry and its reason, so a new admin command cannot
 ship with an open picker by accident; `tests/autocomplete.test.js` drives every route as four kinds of member.

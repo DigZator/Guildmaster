@@ -2,7 +2,7 @@ const { route, routes } = require('../../core/manifest');
 const verification = require('./command');
 const verificationButtons = require('./buttons');
 
-const ownVerify = { gate: 'own: roles and Discord permissions (utils/verificationService.js)' };
+const ownVerify = { gate: 'own: roles and Discord permissions (features/verification/service.js)' };
 
 module.exports = {
     name: 'verification',
