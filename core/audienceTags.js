@@ -8,7 +8,7 @@
 const MAX_DESCRIPTION = 100;   // Discord's limit for a command or option description
 
 const TAG_OF_POLICY = {
-    admin: '[Admin]', admin_ctrl: '[Admin]', bot_legacy: '[Admin]', league_legacy: '[Admin]',
+    admin: '[Admin]', admin_ctrl: '[Admin]', league_legacy: '[Admin]',
     admin_or_discord_admin: '[Admin]', admin_ctrl_or_discord_admin: '[Admin]',
     tlr_mod: '[Mod]', hr: '[HR]', cmd: '[CMD]', dm: '[DM]',
 };

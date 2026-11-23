@@ -10,7 +10,7 @@ const { loadRegistryData } = require('./helpers/registryRoutes');
 test('tags: one tag per audience, written out policy by policy', () => {
     const expected = {
         open: null, adventurer: null, league_player: null,
-        admin: '[Admin]', admin_ctrl: '[Admin]', bot_legacy: '[Admin]', league_legacy: '[Admin]', admin_or_discord_admin: '[Admin]', admin_ctrl_or_discord_admin: '[Admin]',
+        admin: '[Admin]', admin_ctrl: '[Admin]', league_legacy: '[Admin]', admin_or_discord_admin: '[Admin]', admin_ctrl_or_discord_admin: '[Admin]',
         tlr_mod: '[Mod]', hr: '[HR]', cmd: '[CMD]', dm: '[DM]',
     };
     assert.deepEqual(Object.keys(POLICIES).sort(), Object.keys(expected).sort(), 'a new policy needs a decision here: does its audience get a tag?');

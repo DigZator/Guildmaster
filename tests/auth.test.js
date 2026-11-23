@@ -45,8 +45,15 @@ function everyone() {
 
 const legacyToPolicy = Object.fromEntries(Object.values(auth.POLICIES).filter(p => p.legacy).map(p => [p.legacy, p.name]));
 
-test('every old isAdminChannel type has exactly one matching policy', () => {
-    assert.deepEqual(Object.keys(legacyToPolicy).sort(), Object.keys(ADMIN_CONFIG).sort());
+// The old "bot" type has no policy any more (bot_legacy was removed in Rev 33: no route used it); every other type does.
+const RETIRED_TYPES = ['bot'];
+test('every old isAdminChannel type still in use has exactly one matching policy', () => {
+    assert.deepEqual(Object.keys(legacyToPolicy).sort(), Object.keys(ADMIN_CONFIG).filter(type => !RETIRED_TYPES.includes(type)).sort());
+});
+
+test('bot_legacy is gone: no policy by that name, and nothing reads ADMIN_CHECK_MODE_BOT', () => {
+    assert.equal(auth.POLICIES.bot_legacy, undefined);
+    assert.deepEqual(Object.values(auth.POLICIES).filter(p => p.modeEnv).map(p => p.modeEnv), ['ADMIN_CHECK_MODE_LEAGUE']);
 });
 
 for (const [legacy, policy] of Object.entries(legacyToPolicy)) {
@@ -57,15 +64,15 @@ for (const [legacy, policy] of Object.entries(legacyToPolicy)) {
     });
 }
 
-test('the ADMIN_CHECK_MODE_* overrides behave like the old modes, including the typo fallback', () => {
-    for (const [legacy, envName] of [['bot', 'ADMIN_CHECK_MODE_BOT'], ['league', 'ADMIN_CHECK_MODE_LEAGUE']]) {
+test('the ADMIN_CHECK_MODE_LEAGUE override behaves like the old mode, including the typo fallback', () => {
+    for (const [legacy, envName] of [['league', 'ADMIN_CHECK_MODE_LEAGUE']]) {
         const original = ADMIN_CONFIG[legacy].mode;
         try {
             for (const mode of ['role', 'channel', 'either', 'both', 'bogus']) {
                 ADMIN_CONFIG[legacy].mode = mode;
                 const env = { ...process.env, [envName]: mode };
                 for (const { label, interaction } of everyone()) {
-                    assert.equal(auth.can(legacy === 'bot' ? 'bot_legacy' : 'league_legacy', interaction, env), isAdminChannel(interaction, legacy), `${legacy} mode ${mode} / ${label}`);
+                    assert.equal(auth.can('league_legacy', interaction, env), isAdminChannel(interaction, legacy), `${legacy} mode ${mode} / ${label}`);
                 }
             }
         } finally { ADMIN_CONFIG[legacy].mode = original; }
@@ -162,9 +169,9 @@ test('validate() reports unknown roles, unknown channels, bad combine modes and 
         a: { name: 'a', who: ['MADE_UP_ROLE_ID'], where: [], combine: 'role' },
         b: { name: 'b', who: [], where: ['nowhere'], combine: 'channel' },
         c: { name: 'c', who: [], where: [], combine: 'sometimes' },
-        d: { name: 'd', who: [], where: ['ctrl'], combine: 'either', modeEnv: 'ADMIN_CHECK_MODE_BOT' },
+        d: { name: 'd', who: [], where: ['ctrl'], combine: 'either', modeEnv: 'ADMIN_CHECK_MODE_LEAGUE' },
     };
-    const problems = auth.validate(bad, { ADMIN_CHECK_MODE_BOT: 'eithr' });
+    const problems = auth.validate(bad, { ADMIN_CHECK_MODE_LEAGUE: 'eithr' });
     assert.equal(problems.length, 4, problems.join('\n'));
     assert.match(problems.join('\n'), /MADE_UP_ROLE_ID/);
     assert.match(problems.join('\n'), /nowhere/);

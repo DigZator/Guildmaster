@@ -8,8 +8,9 @@
 // reproduces (that module is retired; tests/helpers/legacy/isAdminChannel.js keeps it so a test can prove the two agree). Rules that are meant to change later (refactor plan, section 6)
 // are not here yet: they arrive as separate changes, each as its own policy or route declaration.
 //
-// `modeEnv` marks the two policies whose combine mode can be overridden from .env today
-// (ADMIN_CHECK_MODE_BOT / ADMIN_CHECK_MODE_LEAGUE). That override stays until the legacy policies go away.
+// `modeEnv` marks the one policy whose combine mode can be overridden from .env today (ADMIN_CHECK_MODE_LEAGUE).
+// That override stays until league_legacy goes away. (bot_legacy and its ADMIN_CHECK_MODE_BOT were removed in Rev 33:
+// no route used them any more.)
 
 const COMBINE_MODES = Object.freeze(['role', 'channel', 'either', 'both']);
 
@@ -21,10 +22,6 @@ const definitions = {
 
     // Admins role AND the control channel (isAdminChannel "botChannelAdmin").
     admin_ctrl: { who: ['ADMINS_ROLE_ID'], where: ['ctrl'], combine: 'both', legacy: 'botChannelAdmin' },
-
-    // Admins role OR the control channel (isAdminChannel "bot", also the default type). Kept so the quirk
-    // that a channel alone grants access is visible in exactly one place.
-    bot_legacy: { who: ['ADMINS_ROLE_ID'], where: ['ctrl'], combine: 'either', modeEnv: 'ADMIN_CHECK_MODE_BOT', legacy: 'bot' },
 
     // Admins role OR the league-admin channel OR the control channel (isAdminChannel "league").
     league_legacy: { who: ['ADMINS_ROLE_ID'], where: ['league_admin', 'ctrl'], combine: 'either', modeEnv: 'ADMIN_CHECK_MODE_LEAGUE', legacy: 'league' },
