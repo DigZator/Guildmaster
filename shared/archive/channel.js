@@ -20,40 +20,52 @@ const VOICE_WRITE_BITS = [
 
 const VOICE_TYPES = [ChannelType.GuildVoice, ChannelType.GuildStageVoice];
 
+// Chooses the correct set of participation flags for a given Discord channel.
 function writeBitsFor(channel, includeTextBits = false) {
     if (!VOICE_TYPES.includes(channel.type)) return TEXT_WRITE_BITS;
     return includeTextBits ? [...VOICE_WRITE_BITS, ...TEXT_WRITE_BITS] : VOICE_WRITE_BITS;
 }
 
+
 async function lockChannelToReadOnly(channel, { reason = 'Channel archived: locked to read-only', includeTextBits = false } = {}) {
+    // Get the bits
     const writeBits = writeBitsFor(channel, includeTextBits);
     const guild = channel.guild;
     const botMember = guild.members.me;
     const botHighestPosition = botMember?.roles.highest.position ?? 0;
 
+    // check if the bot has permissions to manage roles in this channel
     const botPerms = channel.permissionsFor(botMember);
     if (!botPerms?.has(PermissionFlagsBits.ManageRoles)) {
-        throw new Error(`Bot lacks "Manage Permissions" on #${channel.name} (channel/category-level overwrite likely denies it) — skipped.`);
+        throw new Error(`Bot lacks "Manage Permissions" on #${channel.name} (channel/category-level overwrite likely denies it) - skipped.`);
     }
 
+    // Lock the @everyone overwrite first
     await channel.permissionOverwrites.edit(guild.roles.everyone.id, Object.fromEntries(
         writeBits.map(bit => [bitName(bit), false])
     ), { reason });
 
     const skipped = [];
 
+    // Store the existing overwrites so we can check them against the bot's role hierarchy
     const existingOverwrites = [...channel.permissionOverwrites.cache.values()];
 
+    // Lock all other overwrites that allow participation, but only if the bot outranks them
     for (const overwrite of existingOverwrites) {
+        // skip @everyone since we already handled it
         if (overwrite.id === guild.roles.everyone.id) continue;
+
+        // skip overwrites that don't allow viewing the channel
         if (!overwrite.allow.has(PermissionFlagsBits.ViewChannel)) continue;
 
         let targetPosition = null;
+        // Determine the position of the role or member associated with this overwrite
         if (overwrite.type === 0) {
-
+            // Role overwrite
             const role = guild.roles.cache.get(overwrite.id);
             targetPosition = role ? role.position : null;
         } else {
+            // Member overwrite
             let member = guild.members.cache.get(overwrite.id);
             if (!member) {
                 try { member = await guild.members.fetch(overwrite.id); } catch { member = null; }
@@ -61,12 +73,14 @@ async function lockChannelToReadOnly(channel, { reason = 'Channel archived: lock
             targetPosition = member ? member.roles.highest.position : null;
         }
 
+        // If the target position is null or higher than the bot's highest role, skip locking this overwrite
         if (targetPosition === null || targetPosition >= botHighestPosition) {
             console.warn(`[archiveChannel] Skipped locking overwrite ${overwrite.id} in #${channel.name} — outranks or unresolved relative to bot's highest role.`);
             skipped.push({ id: overwrite.id, reason: 'outranks the bot or could not be resolved' });
             continue;
         }
 
+        // Attempt to lock the overwrite
         try {
             await channel.permissionOverwrites.edit(overwrite.id, Object.fromEntries(
                 writeBits.map(bit => [bitName(bit), false])
@@ -76,10 +90,10 @@ async function lockChannelToReadOnly(channel, { reason = 'Channel archived: lock
             skipped.push({ id: overwrite.id, reason: err.message });
         }
     }
-
     return { skipped };
 }
 
+// ─── Permission bit name mapping ─────────────────────────────────────────────
 const BIT_NAME_MAP = new Map(
     Object.entries(PermissionFlagsBits).map(([name, value]) => [value, name])
 );
@@ -96,6 +110,7 @@ function snapshotOverwrites(channel) {
         channelId: channel.id,
         guildId: channel.guild.id,
         takenAt: Date.now(),
+        // Store the overwrites as an array of objects with id, type, allow, and deny properties
         overwrites: [...channel.permissionOverwrites.cache.values()].map(o => ({
             id: o.id,
             type: o.type,
@@ -105,18 +120,20 @@ function snapshotOverwrites(channel) {
     };
 }
 
+// Converts a channel's permission overwrites into a Map for easy comparison
 function overwriteMap(channel) {
     return new Map([...channel.permissionOverwrites.cache.values()].map(o => [
         o.id, { type: o.type, allow: o.allow.bitfield.toString(), deny: o.deny.bitfield.toString() },
     ]));
 }
 
-
+// Restores a channel's permission overwrites from a snapshot, returning an object indicating success and any failures
 async function restoreOverwrites(channel, snapshot, { reason = 'Channel filing aborted: restoring permissions' } = {}) {
     const failed = [];
     const wanted = new Map(snapshot.overwrites.map(o => [o.id, o]));
     const current = overwriteMap(channel);
 
+    // Apply the desired overwrites
     for (const [id, want] of wanted) {
         const have = current.get(id);
         if (have && have.allow === want.allow && have.deny === want.deny) continue;
@@ -130,6 +147,7 @@ async function restoreOverwrites(channel, snapshot, { reason = 'Channel filing a
         }
     }
 
+    // Remove any overwrites that are not in the snapshot
     for (const id of current.keys()) {
         if (wanted.has(id)) continue;
         try {
@@ -140,6 +158,7 @@ async function restoreOverwrites(channel, snapshot, { reason = 'Channel filing a
     }
 
     let verified = false;
+    // Verify that the current overwrites match the snapshot
     try {
         const fresh = await channel.guild.channels.fetch(channel.id, { force: true });
         const now = overwriteMap(fresh);
@@ -154,6 +173,8 @@ async function restoreOverwrites(channel, snapshot, { reason = 'Channel filing a
     return { ok: failed.length === 0 && verified, verified, failed };
 }
 
+// ─── Archive functions ──────────────────────────────────────────────────────
+// Moves a single channel to the archive category and locks it to read-only
 async function archiveSingleChannel(channel, archiveCategory) {
     await lockChannelToReadOnly(channel);
     await channel.setParent(archiveCategory.id, {
@@ -167,6 +188,7 @@ async function archiveCategoryChannels(category, archiveCategory) {
     const moved = [];
     const skipped = [];
 
+    // Lock and move each child channel to the archive category
     for (const child of children) {
         try {
             await lockChannelToReadOnly(child);

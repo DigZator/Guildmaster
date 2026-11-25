@@ -1,7 +1,7 @@
 const { MB } = require('./limits');
 
-// Dates (IST) and sizes as the transcript prints them.
 
+// Dates (IST) and sizes as the transcript prints them.
 const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

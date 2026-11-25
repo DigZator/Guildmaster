@@ -7,10 +7,12 @@ const DATASOURCE_ID = process.env.DATASOURCE_ID;
 const SEATS_DATASOURCE_ID = process.env.SEATS_DATASOURCE_ID;
 const PLAYERS_DATASOURCE_ID = process.env.PLAYERS_DATASOURCE_ID;
 
+// Convert an array of Notion rich text segments to a single string
 function richText(segments) {
 	return (segments ?? []).map(t => t.plain_text).join('');
 }
 
+// Fetch all games from the Games data source, paginated
 async function fetchGames() {
 	const games  = [];
 	const seatRecords = await fetchSeats();
@@ -24,6 +26,7 @@ async function fetchGames() {
 			page_size: 100,
 		});
 
+		// Process each page
 		for (const page of response.results) {
             try {
                 const p = page.properties;
@@ -77,6 +80,7 @@ async function fetchGames() {
 	return games;
 }
 
+// Fetch all seat records from the Seats data source, paginated
 async function fetchSeats() {
 	const seats = [];
 	let cursor = undefined;
@@ -104,18 +108,21 @@ async function fetchSeats() {
 	return seats;
 }
 
+// Count the number of open seats for a given game page ID
 function countOpenSeats(seats, gamePageId) {
 	return seats.filter(s => {
 		return s.gameId === gamePageId && !s.taken;
 	}).length;
 }
 
+// Fetch a single game by its UID
 async function fetchGameByUID(uid) {
 	const { getCachedGames } = require('../data-access/cache');
 	const games = await getCachedGames();
 	return games.find(g => g.uid === uid) || null;
 }
 
+// Update properties of a game page by its UID
 async function updateGameProperties(uid, properties) {
 	await notion.pages.update({
 		page_id: uid,
@@ -123,10 +130,12 @@ async function updateGameProperties(uid, properties) {
 	});
 }
 
+// Fetch a single page by its UID
 async function fetchPage(uid) {
 	return notion.pages.retrieve({ page_id: uid });
 }
 
+// Convert a Notion property value to a string for display
 function stringifyPropertyValue(fieldType, rawProperty) {
 	if (!rawProperty) return '';
 
@@ -163,7 +172,7 @@ function stringifyPropertyValue(fieldType, rawProperty) {
 	}
 }
 
-// --- Table-admin write helpers -------------------------------------------
+// Create a new seat record for a given game UID and optional status
 async function createSeat(gameUID, status) {
 	const properties = {
 		'Table': { relation: [{ id: gameUID }] },
@@ -177,6 +186,7 @@ async function createSeat(gameUID, status) {
 	});
 }
 
+// Create a new player page in the Players data source with the given name
 async function createPlayerPage(name) {
 	if (!PLAYERS_DATASOURCE_ID) {
 		throw new Error('PLAYERS_DATASOURCE_ID is not set in .env — cannot create a Players DB page yet.');
@@ -189,6 +199,7 @@ async function createPlayerPage(name) {
 	});
 }
 
+// Assign a player to a seat by updating the seat's Player relation
 async function assignPlayerToSeat(seatId, playerPageId) {
 	return notion.pages.update({
 		page_id: seatId,
@@ -198,6 +209,7 @@ async function assignPlayerToSeat(seatId, playerPageId) {
 	});
 }
 
+// Update the status of a seat by its ID
 async function setSeatStatus(seatId, status) {
 	return notion.pages.update({
 		page_id: seatId,
@@ -207,6 +219,7 @@ async function setSeatStatus(seatId, status) {
 	});
 }
 
+// Fetch all player pages from the Players data source, paginated
 async function fetchAllPlayers() {
 	if (!PLAYERS_DATASOURCE_ID) {
 		throw new Error('PLAYERS_DATASOURCE_ID is not set in .env — cannot query the Players DB yet.');
@@ -241,10 +254,12 @@ const IMAGE_TYPES = [
     { mime: 'image/webp', ext: 'webp', test: b => b.length > 12 && b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP' },
 ];
 
+// Determine the image type from the buffer
 function sniffImageType(buf) {
     return IMAGE_TYPES.find(t => t.test(buf)) ?? null;
 }
 
+// Check if an IP address is private (RFC 1918, loopback, link-local, etc.)
 function isPrivateAddress(ip) {
     if (net.isIPv4(ip)) {
         const [a, b] = ip.split('.').map(Number);
@@ -258,11 +273,14 @@ function isPrivateAddress(ip) {
     return true;
 }
 
+// Assert that a URL is valid, uses HTTPS, and resolves to a public IP address
 async function assertPublicHttps(urlStr) {
     let url;
+	// Validate the URL format
     try { url = new globalThis.URL(urlStr); } catch { throw new Error('That link is not a valid URL.'); }
-    if (url.protocol !== 'https:') throw new Error('Only https:// links are supported.');
-    const records = await dns.lookup(url.hostname, { all: true }).catch(() => {
+	if (url.protocol !== 'https:') throw new Error('Only https:// links are supported.');
+    // Resolve the hostname to IP addresses and check for public accessibility
+	const records = await dns.lookup(url.hostname, { all: true }).catch(() => {
         throw new Error('Could not resolve that link\'s host.');
     });
     if (records.length === 0 || records.some(r => isPrivateAddress(r.address))) {
@@ -271,6 +289,7 @@ async function assertPublicHttps(urlStr) {
     return url;
 }
 
+// Read the response body with a size limit, throwing an error if it exceeds the maximum allowed bytes
 async function readLimited(res) {
     const declared = Number(res.headers.get('content-length'));
     if (declared && declared > UPLOAD_MAX_BYTES) throw new Error('Image is too large (20 MB max).');
@@ -285,13 +304,16 @@ async function readLimited(res) {
     return Buffer.concat(chunks);
 }
 
+// Download an image from a URL, following redirects and validating the content type
 async function downloadImage(urlStr) {
     let current = urlStr;
     for (let hop = 0; hop <= UPLOAD_MAX_REDIRECTS; hop++) {
         const url = await assertPublicHttps(current);
+		// Fetch the image with a timeout and manual redirect handling
         const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(UPLOAD_FETCH_TIMEOUT_MS) })
             .catch(() => { throw new Error('Could not download that link.'); });
 
+		// Handle HTTP redirects (3xx) by updating the current URL and continuing the loop
         if ([301, 302, 303, 307, 308].includes(res.status) && res.headers.get('location')) {
             current = new globalThis.URL(res.headers.get('location'), url).toString();
             continue;
@@ -306,11 +328,13 @@ async function downloadImage(urlStr) {
     throw new Error('Too many redirects.');
 }
 
+// Generate a safe filename base from a URL or string, replacing invalid characters and limiting length
 function safeBaseName(raw) {
     const base = String(raw ?? '').split(/[?#]/)[0].split('/').pop().replace(/\.[^.]+$/, '');
     return base.replace(/[^\w.-]+/g, '_').slice(0, 60) || 'cover';
 }
 
+// Rehost an image from a source URL to Notion's file upload system, returning the upload ID and filename
 async function rehostImageToNotion(sourceUrl, nameHint) {
     const { buffer, type } = await downloadImage(sourceUrl);
     const filename = `${safeBaseName(nameHint ?? sourceUrl)}.${type.ext}`;
@@ -329,6 +353,7 @@ async function rehostImageToNotion(sourceUrl, nameHint) {
     return { fileUploadId: upload.id, filename };
 }
 
+// Create a Notion property object for a file upload, given the upload ID and filename
 function filesPropertyFromUpload({ fileUploadId, filename }) {
     return { files: [{ name: filename, type: 'file_upload', file_upload: { id: fileUploadId } }] };
 }

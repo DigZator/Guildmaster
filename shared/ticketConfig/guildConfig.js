@@ -1,6 +1,7 @@
 const { statePath } = require('../data-access/paths');
 const { createJsonStore } = require('../data-access/jsonStore');
 
+// Persistent store for ticket guild channel, category, and dashboard IDs.
 const configStore = createJsonStore(statePath('ticketGuildConfig.json'), {
     categoryId: null,
     hrCategoryId: null,
@@ -10,16 +11,19 @@ const configStore = createJsonStore(statePath('ticketGuildConfig.json'), {
     dashboardMessageId: null,
 });
 
+// Maps ticket groups to their stored category ID property names.
 const CATEGORY_GROUP_KEYS = {
     normal: 'categoryId',
     hr: 'hrCategoryId',
 };
 
+// Maps ticket groups to their stored log channel ID property names
 const LOG_CHANNEL_GROUP_KEYS = {
     normal: 'logChannelId',
     hr: 'hrLogChannelId',
 };
 
+// Returns the configured category ID for `group`, falling back to `normal` when `group` is unrecognized.
 function getConfig() {
     const stored = configStore.load();
     return {
@@ -31,18 +35,21 @@ function getConfig() {
     };
 }
 
+// Returns the configured category ID for `group`, falling back to `normal` when `group` is unrecognized.
 function getCategoryIdForGroup(group) {
     const config = getConfig();
     const key = CATEGORY_GROUP_KEYS[group] || CATEGORY_GROUP_KEYS.normal;
     return config[key] || null;
 }
 
+// Returns the configured log channel ID for `group`, falling back to `normal` when `group` is unrecognized.
 function getLogChannelIdForGroup(group) {
     const config = getConfig();
     const key = LOG_CHANNEL_GROUP_KEYS[group] || LOG_CHANNEL_GROUP_KEYS.normal;
     return config[key] || null;
 }
 
+// Merges `patch` into the current stored config, saves it to disk, and returns the updated state.
 function setConfig(patch) {
     const current = configStore.load();
     const next = { ...current, ...patch };

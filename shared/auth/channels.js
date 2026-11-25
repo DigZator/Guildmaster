@@ -1,18 +1,14 @@
-// Channel keys used by policies, and the helpers that read them. Everything reads the environment at call
-// time (and takes it as a parameter), so tests can inject their own and nothing is captured at load.
-// These gates stay in .env on purpose: no command may change them (refactor plan, section 14).
-
 const CHANNEL_ENV = Object.freeze({
     ctrl: 'GUILDMASTER_CTRL_CHANNEL_ID',
     league_admin: 'LEAGUE_ADMIN_CHANNEL_ID',
 });
 
+// Returns the IDs of the channels that correspond to the given keys.
 function channelIdsFor(keys, env = process.env) {
     return keys.map(key => env[CHANNEL_ENV[key]]).filter(Boolean);
 }
 
-// The ids this interaction counts as being "in": its own channel, plus the parent channel when it happens
-// inside a thread. channelId is always present on an interaction, so an uncached channel does not throw.
+// Returns the IDs of the channels this interaction counts as being "in".
 function currentChannelIds(interaction) {
     const ids = [];
     const id = interaction?.channelId ?? interaction?.channel?.id;

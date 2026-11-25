@@ -1,11 +1,13 @@
 // Cutting transcript lines into messages that fit Discord's limit.
 
-const DISCORD_CHUNK_LIMIT = 2000;
+const DISCORD_CHUNK_LIMIT = 2000; // Discord limit
 
-const CHUNK_SIZE = DISCORD_CHUNK_LIMIT - 10;
+const CHUNK_SIZE = DISCORD_CHUNK_LIMIT - 15; // Chunk - with margin
 
+// Builds the Header message for Transcript thread
 function buildHeaderLines({ header, meta = [], closeReason, closeFeedback }) {
     const lines = [];
+    // Title of the transcript thread
     if (header) lines.push(`## ${header}`);
 
     const rows = meta.length
@@ -23,7 +25,7 @@ function buildHeaderLines({ header, meta = [], closeReason, closeFeedback }) {
     return lines;
 }
 
-// ─── Chunking ───────────────────────────────────────────────────────────────
+// Splits single line longer than the limit
 function splitOverlongLine(line, limit) {
     const pieces = [];
     let rest = line;
@@ -37,7 +39,8 @@ function splitOverlongLine(line, limit) {
     return pieces;
 }
 
-function keepFencesBalanced(chunks) {
+// Wraps each chunk with code fence
+function fenceChunks(chunks) {
     let open = false;
     return chunks.map(chunk => {
         let text = open ? `\`\`\`\n${chunk}` : chunk;
@@ -48,6 +51,7 @@ function keepFencesBalanced(chunks) {
     });
 }
 
+// Appends lines together to form chunks
 function chunkLines(lines, limit = CHUNK_SIZE) {
     const chunks = [];
     let current = '';
@@ -70,7 +74,7 @@ function chunkLines(lines, limit = CHUNK_SIZE) {
     }
     flush();
 
-    return keepFencesBalanced(chunks);
+    return fenceChunks(chunks);
 }
 
 module.exports = { buildHeaderLines, chunkLines };

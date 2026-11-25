@@ -7,10 +7,13 @@ const { mapLimit, stageBuffer, stageFile, estimatedSize, packBatches, freeDiskBy
 
 // Posting a transcript and its attachments to a thread.
 
+// Root directory for temporary disk-staged attachment files.
 const TEMP_ROOT = path.join(__dirname, '../../temp');
 
+// Max concurrent downloads/buffer fetches per attachment batch.
 const DOWNLOAD_CONCURRENCY = 3;
 
+// Packs attachment groups into upload-sized batches
 async function postAttachmentGroups(thread, groups, {
     initialNotPreserved = [],
     send = payload => thread.send(payload),
@@ -22,6 +25,7 @@ async function postAttachmentGroups(thread, groups, {
     timeoutMs,
     header = true,
 } = {}) {
+    // Suppress mention parsing
     const allowedMentions = { parse: [] };
     const workDir = tempDir ?? path.join(TEMP_ROOT, `transcript-${randomUUID()}`);
     const notPreserved = [...initialNotPreserved];
@@ -29,6 +33,7 @@ async function postAttachmentGroups(thread, groups, {
     const limit = uploadLimitBytes(thread.guild);
     let reposted = 0;
 
+    // Records a file as both unpreserved and failed
     const fail = (file, reason) => {
         notPreserved.push(`${file.name} (${reason})`);
         failures.push({ file, reason });
@@ -48,8 +53,10 @@ async function postAttachmentGroups(thread, groups, {
         for (let i = 0; i < batches.length; i++) {
             const label = i === 0 ? group.label : `${group.label} (continued)`;
             const batch = batches[i];
+            // Spill to disk when estimated batch bytes exceed the in-memory staging cap
             const useDisk = batch.reduce((sum, file) => sum + estimatedSize(file), 0) > MEMORY_BATCH_MAX_BYTES;
 
+            // Check parent dir before `workDir` exists; require `limit` headroom on top of the floor
             if (useDisk && freeDiskBytes(path.dirname(workDir)) < MIN_FREE_DISK_BYTES + limit) {
                 for (const file of batch) fail(file, 'not enough free disk space');
                 continue;
@@ -86,6 +93,7 @@ async function postAttachmentGroups(thread, groups, {
                     await send({ content: label, files: ready.map(toAttachment), allowedMentions });
                     reposted += ready.length;
                 } catch (err) {
+                    // Retry each file on its own so a single rejected attachment does not drop the rest
                     console.warn('[ticketTranscript] Batch upload failed, retrying individually:', err.message);
                     for (const item of ready) {
                         try {
@@ -98,11 +106,13 @@ async function postAttachmentGroups(thread, groups, {
                     }
                 }
             } finally {
+                // Remove staged disk files for this batch regardless of upload outcome.
                 for (const { filePath } of ready) if (filePath) fs.rmSync(filePath, { force: true });
             }
         }
     }
 
+    // Clean up the per-run staging directory once all batches finish.
     fs.rmSync(workDir, { recursive: true, force: true });
 
     if (notPreserved.length) {
@@ -117,6 +127,7 @@ async function postAttachmentGroups(thread, groups, {
     return { reposted, notPreserved, failures };
 }
 
+// Sends all transcript text chunks to `thread` and then posts any preserved attachments.
 async function sendTranscript(thread, transcript, options = {}) {
     const allowedMentions = { parse: [] };
 

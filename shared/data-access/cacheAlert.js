@@ -1,6 +1,7 @@
 const { onCacheRefreshFailure } = require('./cache');
 const { reportError } = require('../utilities/errorReporter');
 
+// Error message for cache refresh failures - CTRL channel will be notified 
 function init(client) {
     onCacheRefreshFailure(async (err) => {
         await reportError(client, {

@@ -1,6 +1,3 @@
-// The /help text. Each feature owns the families of its commands (features/<name>/help); this file keeps the "help" group,
-// the "player general" family (it mixes commands of several features) and the order of the groups and families, which
-// the help snapshot pins.
 const games = require('./features/games');
 const messaging = require('./features/messaging');
 const tickets = require('./features/tickets');
@@ -19,23 +16,23 @@ module.exports = {
       commands: [
         {
           name: '/help player <family>',
-          description: 'Everyday commands available to everyone — pinging the bot, browsing/finding games, memorials, and raising or closing support tickets. Families: general, tickets.',
+          description: 'Everyday commands available to everyone - pinging the bot, browsing/finding games, memorials, and raising or closing support tickets. Families: general, tickets.',
         },
         {
           name: '/help admin <family>',
-          description: 'General server-admin tooling — game announcements, the activation schedule, RSS feeds, anonymous messaging, support tickets, channel archiving, and filing whole channels into threads. Families: game-management, scheduling, rss, messaging, tickets, archive, channel-file.',
+          description: 'General server-admin tooling - game announcements, game activation, RSS feed management, anonymous messaging, tickets management, channel archiving, and filing. Families: game-management, scheduling, rss, messaging, tickets, archive, channel-file.',
         },
         {
           name: '/help league <family>',
-          description: 'Player-facing league commands — character setup, inventory, the shop, the marketplace, downtime, gold/balance, quests, and voiding your own items/gold. Families: character, inventory, shop, marketplace, downtime, economy, quest, void.',
+          description: 'Player-facing league commands - character setup, inventory, shop, marketplace, downtime, gold/balance, quests, and voiding items/gold. Families: character, inventory, shop, marketplace, downtime, economy, quest, void.',
         },
         {
           name: '/help leaguedm <family>',
-          description: 'Commands for DMs running league quests — link a game to get a quest ID, then do everything else (roster, rewards, completion) from the live dashboard. All of it goes to admins for approval. Family: quest-management.',
+          description: 'Commands for DMs running league quests - linking a game, summoning the dashboard. Family: quest-management.',
         },
         {
           name: '/help leagueadmin <family>',
-          description: 'Commands for league admins — approving pending DM requests (including downtime), granting rewards directly, managing items, stocking the shop/catalogue, and data-integrity checks. Families: approvals, rewards, items, shop-catalogue, audit.',
+          description: 'Commands for league admins - approving pending DM requests, granting rewards directly, managing items, stocking the shop/catalogue, and data-integrity checks. Families: approvals, rewards, items, shop-catalogue, audit.',
         },
         {
           name: 'Reading a command signature',
@@ -57,7 +54,7 @@ module.exports = {
         },
         {
           name: '/keep_alive',
-          description: 'Use inside a thread to toggle Keep Alive. While on, the thread is never archived for inactivity — meant for campaign threads that must stay permanently open. A notice is posted in the thread each time it is switched on or off. Run it again to switch it off. Misuse may result in administrative action.',
+          description: 'Use inside a thread to toggle Keep Alive. While on, the thread is never archived for inactivity — meant for campaign threads. Run it again to switch it off. Misuse may result in administrative action.',
         },
         {
           name: '/list_games [browsing] [n] [format_filter] [type_filter] [public]',
@@ -81,7 +78,7 @@ module.exports = {
         },
         {
           name: '/the_long_rest reindex',
-          description: 'Admin only. Rebuild the memorial lookup index by scanning the output channel — run once after adding the removal dashboard button, to backfill memorials posted before it existed.',
+          description: 'Admin only. Rebuild the memorial lookup index by scanning the output channel.',
         },
       ],
     },

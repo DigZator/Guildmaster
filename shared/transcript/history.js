@@ -1,11 +1,11 @@
 const path = require('path');
 const { formatDate, formatTime, formatStamp, dayKey, formatSize } = require('./format');
 
-// Reading a channel's history and rendering it as transcript lines.
-
-const GROUP_GAP_MS = 5 * 60 * 1000;
+// Time gap after which a message from the same author starts a new visual group.
+const GROUP_GAP_MS = 5 * 60 * 1000; // 5 min
 
 // ─── History ────────────────────────────────────────────────────────────────
+// Fetches all the messages from `channel` in batches of 100, returns them in chronological order
 async function fetchFullHistory(channel) {
     const messages = [];
     let lastId;
@@ -18,14 +18,17 @@ async function fetchFullHistory(channel) {
         if (batch.size < 100) break;
     }
 
+    // Discord returns newest message first, hence reversed
     return messages.reverse();
 }
 
 // ─── Rendering ──────────────────────────────────────────────────────────────
+// Resolving the display name for the message author - displayName > username > id > 'unknown'
 function authorName(message) {
     return message.member?.displayName || message.author?.username || message.author?.id || 'Unknown';
 }
 
+// Formats rich Discord embeds as blockquoted lines
 function renderEmbed(embed) {
     const type = embed.data?.type ?? embed.type;
     if (type && type !== 'rich') return [];
@@ -41,6 +44,7 @@ function renderEmbed(embed) {
     return lines.map(line => `> ${line}`);
 }
 
+// Extract filename from the `url`
 function nameFromUrl(url, fallback) {
     try {
         const base = path.basename(new URL(url).pathname);
@@ -50,12 +54,13 @@ function nameFromUrl(url, fallback) {
     }
 }
 
+// Renders `history` into transcript lines and attachment metadata while updating `state` across calls.
 function renderHistory(history, {
-    preserveAttachments = false,
-    maxFileBytes = 0,
-    maxAttachments = Infinity,
-    includeEmbedImages = false,
-    labelSystemMessages = false,
+    preserveAttachments = false,    // Whether to repost/reupload attachments instead of marking them unpreserved
+    maxFileBytes = 0,               // Max file size in bytes
+    maxAttachments = Infinity,      // Maximum total number of preserved files across calls
+    includeEmbedImages = false,     // Whether to treat rich embed image/thumbnail URLs as file candidates
+    labelSystemMessages = false,    // Whether empty-body system messages render as *[system message]* vs *[no text]*
 } = {}, state = {}) {
     const lines = [];
     const attachmentGroups = [];
@@ -71,6 +76,7 @@ function renderHistory(history, {
         const ts = message.createdTimestamp;
         const name = authorName(message);
 
+        // Start a new group when day changes, author changes or gap exceeds GROUP_GAP_MS
         const newDay = dayKey(ts) !== lastDay;
         const newGroup = newDay
             || message.author?.id !== lastAuthorId
@@ -104,6 +110,7 @@ function renderHistory(history, {
         }
 
         const files = [];
+        // Records whether a file candidate is queued for reposting or logged as skipped/lost.
         const considerFile = ({ label, name: fileName, url, size, extra = {} }) => {
             hasBody = true;
 
@@ -165,6 +172,7 @@ function renderHistory(history, {
         if (!hasBody) lines.push(labelSystemMessages && message.system ? '*[system message]*' : '*[no text]*');
     }
 
+    // Persist pagination/grouping state so subsequent `renderHistory` calls continue seamlessly.
     state.lastDay = lastDay;
     state.lastAuthorId = lastAuthorId;
     state.lastTimestamp = lastTimestamp;

@@ -9,16 +9,20 @@
 const fs = require('fs');
 const path = require('path');
 
+// Creates a JSON store that reads/writes to a file, with default value and error handling
 function createJsonStore(filePath, defaultValue = []) {
+    // Deep clone the default value to avoid accidental mutations
     function cloneDefault() {
         return JSON.parse(JSON.stringify(defaultValue));
     }
 
+    // Ensures the directory for the file exists, creating it if necessary
     function ensureDir() {
         const dir = path.dirname(filePath);
         if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
     }
 
+    // Loads the JSON data from the file, or returns the default value if the file is missing or malformed
     function load() {
         ensureDir();
 
@@ -28,6 +32,7 @@ function createJsonStore(filePath, defaultValue = []) {
             return initial;
         }
 
+        // Read and parse the JSON file, handling errors
         try {
             const raw = fs.readFileSync(filePath, 'utf8');
             return JSON.parse(raw);
@@ -37,6 +42,7 @@ function createJsonStore(filePath, defaultValue = []) {
         }
     }
 
+    // Saves the JSON data to the file, using a temporary file to avoid corruption
     function save(data) {
         ensureDir();
         const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;

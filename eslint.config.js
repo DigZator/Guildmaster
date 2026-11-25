@@ -12,14 +12,12 @@ module.exports = [
         },
     },
     {
-        // Plan section 4.9, rules 1 to 3 (see tests/tools/eslintBoundaries.js). The tests reach into features on purpose.
         files: ['**/*.js'],
         ignores: ['tests/**'],
         plugins: { boundaries: boundaries.plugin },
         rules: { 'boundaries/feature-boundaries': 'error' },
     },
     {
-        // Ephemeral replies are written with the named constant, never the bare number (plan step D4).
         files: ['**/*.js'],
         ignores: ['tests/**', 'shared/utilities/ephemeral.js'],
         rules: {

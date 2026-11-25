@@ -11,10 +11,7 @@ if (!token || !clientId || !guildId) {
     throw new Error('Missing environment variables');
 }
 
-// Each feature owns its command definitions (features/<name>/definitions). This file only decides the order they are
-// registered in. The order interleaves features (general's /ping and /keep_alive are not side by side), and the command
-// snapshot pins it, so it is written out here: [feature, command] is one command of a feature that has several, and
-// [feature] is all of the feature's commands.
+// Import command definations from features
 const features = {
     general: require('./features/general'),
     games: require('./features/games'),
@@ -54,13 +51,14 @@ const REGISTRATION_ORDER = [
 
 const built = REGISTRATION_ORDER.flatMap(([feature, name]) => {
     const { definitions } = features[feature];
+    // if feature is stand-alone
     if (!name) return [...definitions];
+    // if feature not found
     if (!definitions[name]) throw new Error(`Feature "${feature}" has no command definition "${name}"`);
     return [definitions[name]];
 }).map(cmd => cmd.toJSON());
 
-// The description of each restricted command starts with who it is for ([Admin], [HR], [DM]...), worked out from the
-// manifests' own policies (core/audienceTags.js) so it cannot disagree with what the router enforces.
+// Apply audience Tags like [cmd], [admin]
 const commands = applyAudienceTags(built, createRegistry(require('./features')).commands);
 
 const rest = new REST({ version: '10' }).setToken(token);
