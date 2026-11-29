@@ -1,18 +1,19 @@
 const { createRegistry } = require('./registry');
 const { createRouter } = require('./router');
 
-// The interaction kinds the router handles: selects, modals, buttons and commands (which includes autocomplete).
-// index.js calls this to start the bot; the route-permission and autocomplete test harnesses call it with
-// `start: false`, so they exercise exactly the router that runs live.
+// Interaction kinds that are handled by the registry/router instead of the legacy handlers
 const MIGRATED = ['select', 'userSelect', 'modal', 'button', 'command'];
 
-// `start: false` installs only the router; the route and autocomplete test harnesses use it so a fake client never starts the features.
+// Wires the feature registry and interaction router into `client`, then runs each feature's init hook (unless `start` is false)
 function boot(client, { start = true } = {}) {
-    const registry = createRegistry(require('../features'));   // any manifest problem stops startup, listing all of them
+    // Collect every feature's routes and init hooks into one registry
+    const registry = createRegistry(require('../features'));
+    // Install the router so it only takes over the migrated interaction kinds
     createRouter(registry, { only: MIGRATED }).install(client);
-    // Each feature starts what it runs by itself, in the order of features/index.js (the order inside a feature is its own).
+    // Run feature setup (timers, listeners, etc.); tests pass start: false to skip side effects
     if (start) for (const { init } of registry.inits) init(client);
 }
+// Expose the migrated list so other modules and tests can see which kinds the router owns
 boot.MIGRATED = MIGRATED;
 
 module.exports = boot;

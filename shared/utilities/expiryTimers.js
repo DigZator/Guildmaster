@@ -1,20 +1,21 @@
-// One pending "run this when time is up" per key, for paged messages that take their buttons off after a while.
-//   const timers = createExpiryTimers({ ttlMs: 10 * 60 * 1000 });
-//   timers.schedule(message.id, async () => { ... });   restarts the clock: the previous timer for that key is cancelled
-//   timers.pending()                                    how many keys are waiting
-// When time is up the timer forgets itself first, then runs the callback. The timer is not unref'd, as before.
+// Creates a keyed timer registry where each key expires after `ttlMs`, and rescheduling a key restarts its countdown
 function createExpiryTimers({ ttlMs }) {
     const timers = new Map();   // key -> pending timer
 
     return {
+        // Starts (or restarts) the countdown for `key` and runs `onExpire` once it elapses
         schedule(key, onExpire) {
+            // Cancel any existing timer for this key so only one expirey can ever fire per key
             if (timers.has(key)) clearTimeout(timers.get(key));
             const handle = setTimeout(async () => {
+                // Drop the entry first so pending() is accurate while the callback runs
                 timers.delete(key);
                 await onExpire();
             }, ttlMs);
+            // Track the handle so it can be cancelled or counted later
             timers.set(key, handle);
         },
+        // Returns how many timeers are still waiting to expire
         pending() {
             return timers.size;
         },
