@@ -230,9 +230,8 @@
     {
       "route": "ticket setup",
       "results": {
-        "botChannelAdmin=false | ❌ You don't have permission to run this.": [
+        "botAdmin=false | ❌ You don't have permission to run this.": [
           "nobody",
-          "admins-role",
           "grv-role",
           "cmd-role",
           "clerk+clankers",
@@ -244,7 +243,8 @@
           "nobody@ctrl-channel",
           "nobody@league-channel"
         ],
-        "botChannelAdmin=true | ✅ Ticket dashboard posted here.": [
+        "botAdmin=true | ✅ Ticket dashboard posted here.": [
+          "admins-role",
           "admins-role@ctrl-channel"
         ]
       }

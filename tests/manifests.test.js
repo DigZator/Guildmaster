@@ -96,7 +96,7 @@ const COMMAND_DENIED = {
 const ENFORCED_SUBCOMMANDS = {
     'the_long_rest setup': 'admin_ctrl', 'the_long_rest reindex': 'admin_ctrl',   // plan item 11
     'the_long_rest add': 'adventurer',   // plan item 12: players only
-    'ticket setup': 'admin_ctrl', 'ticket config': 'admin_ctrl', 'ticket reset_counter': 'admin_ctrl',   // plan item 11
+    'ticket setup': 'admin', 'ticket config': 'admin_ctrl', 'ticket reset_counter': 'admin_ctrl',   // plan item 11
     'ticket type add': 'admin_ctrl', 'ticket type edit': 'admin_ctrl', 'ticket type remove': 'admin_ctrl', 'ticket type list': 'admin_ctrl',
     'league create': 'adventurer',   // plan item 14: someone with no character yet is not a League Player; the bot grants the role after creation
     'channel_file file': 'cmd',   // the rest of /channel_file (protect add/remove/list) is the command's own 'admin'

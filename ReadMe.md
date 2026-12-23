@@ -112,7 +112,7 @@ Each feature declares its routes in `features/<name>/manifest.js`: `{ name, comm
 |---|---|
 | `open` | everyone |
 | `admin` | the Admins role |
-| `admin_ctrl` | the Admins role **and** standing in the control channel (a thread counts as its parent); used by `/config`, `/rss`, `/anon_msg`, `/schedule_activation`, `/the_long_rest setup` and `reindex`, and the `/ticket` admin subcommands |
+| `admin_ctrl` | the Admins role **and** standing in the control channel (a thread counts as its parent); used by `/config`, `/rss`, `/anon_msg`, `/schedule_activation`, `/the_long_rest setup` and `reindex`, and the `/ticket` admin subcommands except `setup` |
 | `admin_ctrl_or_discord_admin` | the Admins role in the control channel, **or** Discord's Administrator permission from any channel (`/verification`) |
 | `admin_or_discord_admin` | the Admins role **or** Discord's Administrator permission, from any channel (the `/verification pending` pager buttons) |
 | `bot_legacy`, `league_legacy` | role **or** channel; the combine mode can be overridden with `ADMIN_CHECK_MODE_BOT` / `ADMIN_CHECK_MODE_LEAGUE` in `.env` |
@@ -184,7 +184,7 @@ Commands are defined with `SlashCommandBuilder` in each feature's `definitions.j
 | `/schedule_activation add/remove/view/set-reminder-time/set-activation-time/toggle-reminder/toggle-auto/status/run-now` | Manage the automated daily game-activation queue and its reminder/activation times (IST). `run-now [announce]` forces an immediate activation run; `announce: No` activates without the WhatsApp copy / quest-board post |
 | `/rss add/remove/list` | Manage RSS feeds that auto-post new items to a channel |
 | `/anon_msg add/rmv/edit` | Create, edit, or remove anonymous messages posted to a channel under a tracked key |
-| `/ticket setup/config/reset_counter/type add/edit/remove/list` | Deploy and configure the support-ticket dashboard, including custom ticket types, categories, and log channels (Admins role, in the control channel) |
+| `/ticket setup/config/reset_counter/type add/edit/remove/list` | Deploy and configure the support-ticket dashboard, including custom ticket types, categories, and log channels (Admins role; in the control channel, except `setup`, which works in any channel) |
 | `/ticket raise <type> [reason] [identification] [details]` | *(Everyone)* Open a ticket. Creates it immediately if `reason` and `identification` are given, otherwise opens the creation form pre-filled with what was typed |
 | `/ticket close [reason] [feedback]` | *(Anyone standing in the ticket's own channel; only the raiser, the ticket staff and the bot can see it)* Close the current ticket. Opens a pre-filled form if `reason` is blank. Closing posts a bottom-of-channel message with Resurrect / File buttons; the ticket's control message is pinned |
 | `/archive <target>` | Lock and move a channel or category into the configured archive category |

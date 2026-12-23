@@ -46,7 +46,7 @@ test('autocomplete policies: a command that needs a role or a channel never has 
 test('autocomplete policies: the open commands that have admin subcommands answer those only to the admin policy', () => {
     const ticket = commands.get('ticket');
     for (const [key, spec] of Object.entries(ticket.subcommands)) {
-        if (spec.policy !== 'open') assert.equal(spec.policy, 'admin_ctrl', key);
+        if (spec.policy !== 'open') assert.equal(spec.policy, key === 'setup' ? 'admin' : 'admin_ctrl', key);
     }
     assert.deepEqual(ticket.autocomplete.map(e => [e.name, e.policy]), [['raise: type', 'open'], ['admin subcommands: type / key', 'admin_ctrl']]);
 });
