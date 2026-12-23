@@ -9,7 +9,7 @@ const {
 } = require('discord.js');
 const { getCategoryIdForGroup, getLogChannelIdForGroup } = require('../../shared/ticketConfig/guildConfig');
 const { roleId } = require('../../shared/auth');
-const HR_ROLE_ID = roleId('HR_ROLE_ID');
+const GRV_ROLE_ID = roleId('GRV_ROLE_ID');
 const directLineStore = require('./store');
 const { buildTranscript, sendTranscript, formatStamp } = require('../../shared/transcript');
 const { reportError } = require('../../shared/utilities/errorReporter');
@@ -64,13 +64,13 @@ function isDirectLineChannel(channel) {
 // ─── Create ─────────────────────────────────────────────────────────────────
 
 async function createDirectLine(interaction, targets) {
-    if (!HR_ROLE_ID) {
-        return interaction.editReply({ content: '❌ `HR_ROLE_ID` is not configured in the environment. Set it up before using this command.' });
+    if (!GRV_ROLE_ID) {
+        return interaction.editReply({ content: '❌ `GRV_ROLE_ID` is not configured in the environment. Set it up before using this command.' });
     }
 
-    const categoryId = getCategoryIdForGroup('hr');
+    const categoryId = getCategoryIdForGroup('grv');
     if (!categoryId) {
-        return interaction.editReply({ content: '❌ No HR ticket category configured. An admin needs to run `/ticket config` first.' });
+        return interaction.editReply({ content: '❌ No Grievance ticket category configured. An admin needs to run `/ticket config` first.' });
     }
 
     const lockKey = targets.map(u => u.id).sort().join(',');
@@ -85,7 +85,7 @@ async function createDirectLine(interaction, targets) {
     try {
         const category = await interaction.guild.channels.fetch(categoryId).catch(() => null);
         if (!category) {
-            return await interaction.editReply({ content: '❌ The configured HR category no longer exists. An admin needs to run `/ticket config` again.' });
+            return await interaction.editReply({ content: '❌ The configured Grievance category no longer exists. An admin needs to run `/ticket config` again.' });
         }
 
         const me = interaction.guild.members.me ?? await interaction.guild.members.fetchMe();
@@ -99,7 +99,7 @@ async function createDirectLine(interaction, targets) {
 
         const permissionOverwrites = [
             { id: interaction.guild.roles.everyone.id, type: OverwriteType.Role, deny: [PermissionsBitField.Flags.ViewChannel] },
-            { id: HR_ROLE_ID, type: OverwriteType.Role, allow: MEMBER_PERMS },
+            { id: GRV_ROLE_ID, type: OverwriteType.Role, allow: MEMBER_PERMS },
             { id: me.id, type: OverwriteType.Member, allow: MEMBER_PERMS },
             ...targets.map(user => ({ id: user.id, type: OverwriteType.Member, allow: MEMBER_PERMS })),
         ];
@@ -125,14 +125,14 @@ async function createDirectLine(interaction, targets) {
         const embed = new EmbedBuilder()
             .setTitle('📞 Direct Line')
             .setDescription(
-                'This is a direct line of communication that has been engaged by the HR team with ' +
-                `${mentionList}. This channel is visible only to the HR team and the people listed above. ` +
+                'This is a direct line of communication that has been engaged by the Grievance team with ' +
+                `${mentionList}. This channel is visible only to the Grievance team and the people listed above. ` +
                 'Messages sent here will be stored for future reference.',
             )
             .setColor(0x5865f2)
             .setTimestamp();
 
-        await channel.send({ content: `<@&${HR_ROLE_ID}> ${mentionList}`, embeds: [embed] });
+        await channel.send({ content: `<@&${GRV_ROLE_ID}> ${mentionList}`, embeds: [embed] });
 
         await interaction.editReply({ content: `✅ Direct line opened: ${channel}` })
             .catch(err => console.warn('[directLineFlow] Direct line opened but the confirmation reply failed:', err.message));
@@ -179,12 +179,12 @@ async function createDirectLine(interaction, targets) {
 const UNKNOWN_OVERWRITE = 10009;
 
 async function postAccessAudit(interaction, record, entry, failed) {
-    const logChannelId = getLogChannelIdForGroup('hr');
+    const logChannelId = getLogChannelIdForGroup('grv');
     const logChannel = logChannelId
         ? interaction.guild.channels.cache.get(logChannelId) ?? await interaction.guild.channels.fetch(logChannelId).catch(() => null)
         : null;
     if (!logChannel) {
-        console.warn('[directLineFlow] No HR log channel available for the access audit entry.');
+        console.warn('[directLineFlow] No Grievance log channel available for the access audit entry.');
         return false;
     }
 
@@ -299,7 +299,7 @@ async function attachTargets(interaction, record, targets, remove) {
 
     const warnings = [];
     if (!noticePosted) warnings.push("I couldn't post the notice in the channel.");
-    if (!audited) warnings.push("I couldn't post the audit entry to the HR log channel.");
+    if (!audited) warnings.push("I couldn't post the audit entry to the Grievance log channel.");
 
     await interaction.editReply({
         content: `${remove ? '✅ Removed' : '✅ Added'}: ${mentionList}${failureLines}${warnings.map(w => `\n⚠️ ${w}`).join('')}`,
@@ -334,12 +334,12 @@ function describeAccessLog(record) {
 }
 
 async function finalizeFile(interaction, record) {
-    const logChannelId = getLogChannelIdForGroup('hr');
+    const logChannelId = getLogChannelIdForGroup('grv');
     const logChannel = logChannelId ? interaction.guild.channels.cache.get(logChannelId) : null;
     const channel = interaction.guild.channels.cache.get(record.channelId);
 
     if (!logChannel) {
-        return { ok: false, reason: 'config', message: '❌ No HR log channel configured. An admin needs to run `/ticket config` first. Filing aborted.' };
+        return { ok: false, reason: 'config', message: '❌ No Grievance log channel configured. An admin needs to run `/ticket config` first. Filing aborted.' };
     }
     if (!channel) {
         return { ok: false, reason: 'channel', message: '❌ Direct line channel no longer exists.' };

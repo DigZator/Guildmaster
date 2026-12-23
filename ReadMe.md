@@ -84,7 +84,7 @@ Defined in `.env.example`; copy to `.env` and fill in before running.
 `TRAP_CHANNEL_ID`, `BOT_LOG_CHANNEL_ID`, `INCIDENT_REPORT_CHANNEL_ID`, `QUEST_BOARD_CHANNEL_ID`, `GUILDMASTER_CTRL_CHANNEL_ID`, `BOT_DEBUGGING_CHANNEL_ID`, `THE_LONG_REST_CHANNEL_ID`, `TLR_CONTROL_CHANNEL_ID`, `FEEDS_CHANNEL_ID`, `TLR_SUBMISSION_CHANNEL_ID`, `LEAGUE_PROFILES_FORUM_ID`, `LEAGUE_ADMIN_CHANNEL_ID`, `LEAGUE_ART_ARCHIVE_THREAD_ID`
 
 **Roles**
-`DM_ROLE_ID`, `LEAGUE_PLAYERS_ROLE_ID`, `CLERK_OF_MORTAL_AFFAIRS_ROLE_ID`, `ADMINS_ROLE_ID`, `CLANKERS_ROLE_ID`, `HR_ROLE_ID`, `CMD_ROLE_ID`, `INVENTORY_ROLE_ID`, `ADVENTURER_ROLE_ID`
+`DM_ROLE_ID`, `LEAGUE_PLAYERS_ROLE_ID`, `CLERK_OF_MORTAL_AFFAIRS_ROLE_ID`, `ADMINS_ROLE_ID`, `CLANKERS_ROLE_ID`, `GRV_ROLE_ID`, `CMD_ROLE_ID`, `INVENTORY_ROLE_ID`, `ADVENTURER_ROLE_ID`
 
 **Third-party**
 `FILLOUT_API_KEY`, `FILLOUT_FORM_ID` (Fillout.com form integration)
@@ -116,7 +116,7 @@ Each feature declares its routes in `features/<name>/manifest.js`: `{ name, comm
 | `admin_ctrl_or_discord_admin` | the Admins role in the control channel, **or** Discord's Administrator permission from any channel (`/verification`) |
 | `admin_or_discord_admin` | the Admins role **or** Discord's Administrator permission, from any channel (the `/verification pending` pager buttons) |
 | `bot_legacy`, `league_legacy` | role **or** channel; the combine mode can be overridden with `ADMIN_CHECK_MODE_BOT` / `ADMIN_CHECK_MODE_LEAGUE` in `.env` |
-| `hr`, `cmd` | the HR role, the CMD role (the Admins role satisfies neither) |
+| `grv`, `cmd` | the Grievance role, the CMD role (the Admins role satisfies neither) |
 | `adventurer` | the Adventurer role (the Admins role does not satisfy it on its own); used by `/the_long_rest add`, `/keep_alive` and `/league create` (and its form) |
 | `league_player` | the League Players role **or** the Admins role; used by `/league` (everything except `create`), its autocomplete, buttons, forms and selects. The bot grants League Players when a character has been created (`features/league/character/createSubmit.js`) |
 | `dm` | the DM role and nothing else; used by the `/leaguedm` autocomplete (its handlers check the DM role inside themselves) |
@@ -156,7 +156,7 @@ Multi-step, message-driven flows (not just component-driven) live in their featu
 3. Add its route to the feature's `manifest.js` with a `policy` (and `denied` text if it should differ from the default).
 4. Run `npm run verify`. If the change to commands, help or routes is intended, run `npm run snapshots:update` and review the diff of `tests/snapshots/` with the code change.
 5. Run `node deploy-commands.js` to register the new payload with Discord.
-   `deploy-commands.js` starts the description of every restricted command or subcommand with who it is for (`[Admin]`, `[Mod]`, `[HR]`, `[CMD]`, `[DM]`), worked out from its policy in `core/audienceTags.js`: do not type the tag yourself. A description must be at most 100 characters **including** the tag, or the registration stops and says which one to shorten.
+   `deploy-commands.js` starts the description of every restricted command or subcommand with who it is for (`[Admin]`, `[Mod]`, `[GRV]`, `[CMD]`, `[DM]`), worked out from its policy in `core/audienceTags.js`: do not type the tag yourself. A description must be at most 100 characters **including** the tag, or the registration stops and says which one to shorten.
 
 ---
 
@@ -329,8 +329,8 @@ A second Notion client area (`DATABASE_ID`, `SEATBASE_ID`, `DATASOURCE_ID`, `SEA
 
 ### 8.1 Ticketing (`/ticket`, `features/tickets/`, `shared/transcript/`)
 - Config-driven: ticket **types** (label, emoji, channel slug/tag, category group, roles) are stored in `data/ticketTypes.json` and editable at runtime via `/ticket type add|edit|remove|list` — no redeploy needed for new ticket categories.
-- Two category groups: `normal` and `hr`, each with its own creation category and transcript log channel.
-- Opening a ticket creates a private channel named from the type's slug/tag plus a counter (e.g. `#hr-000-janedoe`); counters are per-type and resettable via `/ticket reset_counter`.
+- Two category groups: `normal` and `grv`, each with its own creation category and transcript log channel.
+- Opening a ticket creates a private channel named from the type's slug/tag plus a counter (e.g. `#grv-000-janedoe`); counters are per-type and resettable via `/ticket reset_counter`.
 - On close, `shared/transcript/` generates and posts a transcript thread to the configured log channel. This module is the shared transcript engine: direct lines and `/channel_file` use it too. Attachments are reposted without a file-count cap, held in RAM per batch (no disk writes) and only staged through `temp/` when a single batch exceeds 32 MB.
 
 ### 8.2 Game Announcements & Activation (`announce_game`, `edit_game`, `schedule_activation`, `features/games/activation/scheduler.js`, `shared/data-access/cache.js`)

@@ -82,23 +82,23 @@ async function handleSetup(interaction) {
 
 async function handleConfig(interaction) {
     const category = interaction.options.getChannel('category');
-    const hrCategory = interaction.options.getChannel('hr_category');
+    const grvCategory = interaction.options.getChannel('grv_category');
     const logChannel = interaction.options.getChannel('log_channel');
-    const hrLogChannel = interaction.options.getChannel('hr_log_channel');
+    const grvLogChannel = interaction.options.getChannel('grv_log_channel');
 
-    if (!category && !hrCategory && !logChannel && !hrLogChannel) {
+    if (!category && !grvCategory && !logChannel && !grvLogChannel) {
         const current = getConfig();
         return interaction.reply({
-            content: `Current config:\n• Category (normal): ${current.categoryId ? `<#${current.categoryId}>` : '*not set*'}\n• Category (HR): ${current.hrCategoryId ? `<#${current.hrCategoryId}>` : '*not set*'}\n• Log channel (normal): ${current.logChannelId ? `<#${current.logChannelId}>` : '*not set*'}\n• Log channel (HR): ${current.hrLogChannelId ? `<#${current.hrLogChannelId}>` : '*not set*'}`,
+            content: `Current config:\n• Category (normal): ${current.categoryId ? `<#${current.categoryId}>` : '*not set*'}\n• Category (Grievance): ${current.grvCategoryId ? `<#${current.grvCategoryId}>` : '*not set*'}\n• Log channel (normal): ${current.logChannelId ? `<#${current.logChannelId}>` : '*not set*'}\n• Log channel (Grievance): ${current.grvLogChannelId ? `<#${current.grvLogChannelId}>` : '*not set*'}`,
             flags: EPHEMERAL,
         });
     }
 
     const patch = {};
     if (category) patch.categoryId = category.id;
-    if (hrCategory) patch.hrCategoryId = hrCategory.id;
+    if (grvCategory) patch.grvCategoryId = grvCategory.id;
     if (logChannel) patch.logChannelId = logChannel.id;
-    if (hrLogChannel) patch.hrLogChannelId = hrLogChannel.id;
+    if (grvLogChannel) patch.grvLogChannelId = grvLogChannel.id;
     setConfig(patch);
 
     await interaction.reply({ content: '✅ Ticket config updated.', flags: EPHEMERAL });

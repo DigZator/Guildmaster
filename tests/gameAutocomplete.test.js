@@ -43,7 +43,7 @@ test('game picker: the Admins role is offered every game, and the unreleased one
 
 test('game picker: other roles do not see the hidden games (only the Admins role does)', async () => {
     cached = games;
-    for (const other of [process.env.HR_ROLE_ID, process.env.CMD_ROLE_ID]) {
+    for (const other of [process.env.GRV_ROLE_ID, process.env.CMD_ROLE_ID]) {
         const names = (await ask([other])).map(c => c.value);
         assert.deepEqual(names, ['u-1', 'u-3']);
     }

@@ -61,8 +61,8 @@ const definitions = [
 				.addChannelTypes(ChannelType.GuildCategory)
 				.setRequired(false))
 			.addChannelOption(opt => opt
-				.setName('hr_category')
-				.setDescription('Category where HR ticket channels are created')
+				.setName('grv_category')
+				.setDescription('Category where Grievance ticket channels are created')
 				.addChannelTypes(ChannelType.GuildCategory)
 				.setRequired(false))
 			.addChannelOption(opt => opt
@@ -71,8 +71,8 @@ const definitions = [
 				.addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)
 				.setRequired(false))
 			.addChannelOption(opt => opt
-				.setName('hr_log_channel')
-				.setDescription('Channel where filed HR ticket transcripts are posted as threads')
+				.setName('grv_log_channel')
+				.setDescription('Channel where filed Grievance ticket transcripts are posted as threads')
 				.addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)
 				.setRequired(false)))
 		.addSubcommand(sub => sub
@@ -99,7 +99,7 @@ const definitions = [
 					.setRequired(false))
 				.addStringOption(opt => opt
 					.setName('slug')
-					.setDescription('Used in channel names, e.g. hr-000-janedoe (defaults to key)')
+					.setDescription('Used in channel names, e.g. grv-000-janedoe (defaults to key)')
 					.setRequired(false))
 				.addStringOption(opt => opt
 					.setName('emoji')

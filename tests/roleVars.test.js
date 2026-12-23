@@ -17,11 +17,11 @@ test('nothing is logged when every role is set', () => {
 
 test('a missing feature role is one warning that names it and says what stops working', () => {
     const { out, log } = capture();
-    const missing = report(log, { ...allSet, HR_ROLE_ID: '' });
-    assert.deepEqual(missing.map(m => m.key), ['HR_ROLE_ID']);
+    const missing = report(log, { ...allSet, GRV_ROLE_ID: '' });
+    assert.deepEqual(missing.map(m => m.key), ['GRV_ROLE_ID']);
     assert.equal(out.error.length, 0);
     assert.equal(out.warn.length, 1);
-    assert.match(out.warn[0], /HR_ROLE_ID/);
+    assert.match(out.warn[0], /GRV_ROLE_ID/);
     assert.match(out.warn[0], /denies everyone/);
 });
 
@@ -59,8 +59,8 @@ test('every *_ROLE_ID the code reads from process.env is in the registry', () =>
 });
 
 test('roleId returns the value of a registered role variable and reads it at the moment of the call', () => {
-    assert.equal(roleId('HR_ROLE_ID', { HR_ROLE_ID: '123' }), '123');
-    assert.equal(roleId('HR_ROLE_ID', {}), undefined);
+    assert.equal(roleId('GRV_ROLE_ID', { GRV_ROLE_ID: '123' }), '123');
+    assert.equal(roleId('GRV_ROLE_ID', {}), undefined);
     const saved = process.env.CMD_ROLE_ID;
     try {
         process.env.CMD_ROLE_ID = 'first';
@@ -72,7 +72,7 @@ test('roleId returns the value of a registered role variable and reads it at the
 
 test('roleId refuses a name that is not registered, so a typo cannot quietly become "no role"', () => {
     assert.throws(() => roleId('NOT_A_REAL_ROLE_ID', { NOT_A_REAL_ROLE_ID: 'x' }), /not a registered role variable/);
-    assert.throws(() => roleId('HR_ROL_ID'), /not a registered role variable/);
+    assert.throws(() => roleId('GRV_ROL_ID'), /not a registered role variable/);
 });
 
 test('shared/auth hands out the same roleId', () => {

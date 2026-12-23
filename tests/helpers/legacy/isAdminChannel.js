@@ -3,7 +3,7 @@
 const { GUILDMASTER_CTRL_CHANNEL_ID, LEAGUE_ADMIN_CHANNEL_ID } = require('../../../data/channels');
 
 const ADMINS_ROLE_ID = process.env.ADMINS_ROLE_ID;
-const HR_ROLE_ID = process.env.HR_ROLE_ID;
+const GRV_ROLE_ID = process.env.GRV_ROLE_ID;
 const CMD_ROLE_ID = process.env.CMD_ROLE_ID;
 
 const ADMIN_CONFIG = {
@@ -27,10 +27,10 @@ const ADMIN_CONFIG = {
         channels: [GUILDMASTER_CTRL_CHANNEL_ID],
         roleIds: [ADMINS_ROLE_ID].filter(Boolean),
     },
-    hr: {
+    grv: {
         mode: 'role',
         channels: [],
-        roleIds: [HR_ROLE_ID].filter(Boolean),
+        roleIds: [GRV_ROLE_ID].filter(Boolean),
     },
     cmd: {
         mode: 'role',
@@ -81,4 +81,4 @@ function isAdminChannel(interaction, type = 'bot') {
     }
 }
 
-module.exports = { isAdminChannel, ADMIN_CONFIG, HR_ROLE_ID, ADMINS_ROLE_ID, CMD_ROLE_ID };
+module.exports = { isAdminChannel, ADMIN_CONFIG, GRV_ROLE_ID, ADMINS_ROLE_ID, CMD_ROLE_ID };

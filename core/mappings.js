@@ -65,9 +65,9 @@ const definitions = [
     // Managed entries are set by bot commands, so they read from config instead of .env
     { key: 'ARCHIVE_CATEGORY_ID', label: 'Archive category', tier: 'feature', types: CATEGORY, needs: MAKE_CHANNELS, usedBy: '/archive', managed: true, fix: 'Run `/archive-config`.', read: () => require('../shared/archive/config').getArchiveCategoryId() },
     { key: 'TICKET_CATEGORY_ID', label: 'Ticket category', tier: 'feature', types: CATEGORY, needs: MAKE_CHANNELS, usedBy: 'tickets', managed: true, fix: 'Run `/ticket config`.', read: ticket('categoryId') },
-    { key: 'HR_TICKET_CATEGORY_ID', label: 'HR ticket category', tier: 'feature', types: CATEGORY, needs: MAKE_CHANNELS, usedBy: 'HR tickets', managed: true, fix: 'Run `/ticket config`.', read: ticket('hrCategoryId') },
+    { key: 'GRV_TICKET_CATEGORY_ID', label: 'Grievance ticket category', tier: 'feature', types: CATEGORY, needs: MAKE_CHANNELS, usedBy: 'Grievance tickets', managed: true, fix: 'Run `/ticket config`.', read: ticket('grvCategoryId') },
     { key: 'TICKET_LOG_CHANNEL_ID', label: 'Ticket log', tier: 'feature', types: TEXT, needs: SEND, usedBy: 'ticket logs', managed: true, fix: 'Run `/ticket config`.', read: ticket('logChannelId') },
-    { key: 'HR_TICKET_LOG_CHANNEL_ID', label: 'HR ticket log', tier: 'feature', types: TEXT, needs: SEND, usedBy: 'HR ticket logs', managed: true, fix: 'Run `/ticket config`.', read: ticket('hrLogChannelId') },
+    { key: 'GRV_TICKET_LOG_CHANNEL_ID', label: 'Grievance ticket log', tier: 'feature', types: TEXT, needs: SEND, usedBy: 'Grievance ticket logs', managed: true, fix: 'Run `/ticket config`.', read: ticket('grvLogChannelId') },
 ];
 
 // ─── Final mappings ───

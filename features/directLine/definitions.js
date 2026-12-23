@@ -50,7 +50,7 @@ const definitions = [
 				.setRequired(false)))
 		.addSubcommand(sub => sub
 			.setName('file')
-			.setDescription('Run inside a direct line channel: log the transcript to HR and delete the channel')),
+			.setDescription('Run inside a direct line channel: log the transcript to the Grievance team and delete the channel')),
 ];
 
 module.exports = { definitions };

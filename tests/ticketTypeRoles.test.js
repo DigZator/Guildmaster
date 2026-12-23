@@ -9,7 +9,7 @@ const path = require('path');
 
 process.env.GUILDMASTER_STATE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'gm-ticket-types-'));   // never the real state folder
 Object.assign(process.env, {
-    ADMINS_ROLE_ID: 'R-admins', HR_ROLE_ID: 'R-hr', CMD_ROLE_ID: 'R-cmd', INVENTORY_ROLE_ID: 'R-inventory',
+    ADMINS_ROLE_ID: 'R-admins', GRV_ROLE_ID: 'R-grv', CMD_ROLE_ID: 'R-cmd', INVENTORY_ROLE_ID: 'R-inventory',
 });
 const { loadTicketTypes, getTicketType } = require('../features/tickets/ticketTypes');
 
@@ -17,7 +17,7 @@ test('each built-in ticket type falls back to the right viewer and ping roles', 
     const expected = {
         game_support:    { viewerRoleId: 'R-admins', pingTargetId: 'R-cmd' },
         discord_support: { viewerRoleId: 'R-admins', pingTargetId: 'R-cmd' },
-        hr:              { viewerRoleId: 'R-hr',     pingTargetId: 'R-hr' },
+        grv:              { viewerRoleId: 'R-grv',     pingTargetId: 'R-grv' },
         physical_asset:  { viewerRoleId: 'R-admins', pingTargetId: 'R-inventory' },
         misc:            { viewerRoleId: 'R-admins', pingTargetId: 'R-admins' },
     };

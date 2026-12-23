@@ -8,7 +8,7 @@ const definitions = [
     { key: 'ADMINS_ROLE_ID', tier: 'core', usedBy: 'bot admin checks, The Long Rest moderation, verification staff, ticket viewers, /create_campaign', effect: 'the role-only admin checks (botAdmin, botChannelAdmin) deny everyone, /create_campaign refuses to run, and the control/league channel checks still work' },
 
     // Staff and command roles
-    { key: 'HR_ROLE_ID', tier: 'feature', usedBy: 'the hr check (/direct_line), HR tickets, verification staff', effect: 'the hr check denies everyone and HR tickets have no viewer role' },
+    { key: 'GRV_ROLE_ID', tier: 'feature', usedBy: 'the grv check (/direct_line), Grievance tickets, verification staff', effect: 'the grv check denies everyone and Grievance tickets have no viewer role' },
     { key: 'CMD_ROLE_ID', tier: 'feature', usedBy: 'the cmd check (/channel_file file and its buttons)', effect: 'the cmd check denies everyone' },
     { key: 'DM_ROLE_ID', tier: 'feature', usedBy: '/leaguedm quest checks, /create_campaign', effect: 'DM checks deny everyone and /create_campaign refuses to run' },
 

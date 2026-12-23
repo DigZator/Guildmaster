@@ -24,8 +24,8 @@ const definitions = {
     // Admins role OR the league-admin channel OR the control channel
     league_legacy: { who: ['ADMINS_ROLE_ID'], where: ['league_admin', 'ctrl'], combine: 'either', modeEnv: 'ADMIN_CHECK_MODE_LEAGUE', legacy: 'league' },
 
-    // HR role only
-    hr: { who: ['HR_ROLE_ID'], where: [], combine: 'role', legacy: 'hr' },
+    // Grievance role only
+    grv: { who: ['GRV_ROLE_ID'], where: [], combine: 'role', legacy: 'grv' },
     // CMD role only
     cmd: { who: ['CMD_ROLE_ID'], where: [], combine: 'role', legacy: 'cmd' },
 

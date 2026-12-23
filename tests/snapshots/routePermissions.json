@@ -2,7 +2,7 @@
   "personas": [
     "nobody",
     "admins-role",
-    "hr-role",
+    "grv-role",
     "cmd-role",
     "clerk+clankers",
     "dm-role",
@@ -21,7 +21,7 @@
         "no-isAdminChannel-call | Pong! 🏓": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -41,7 +41,7 @@
         "adventurer=false | ❌ You do not have permission to use this command.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -62,7 +62,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -85,7 +85,7 @@
         "botChannelAdmin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -107,7 +107,7 @@
         "botChannelAdmin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -129,7 +129,7 @@
         "adventurer=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -151,7 +151,7 @@
         "no-isAdminChannel-call | This command can only be used in the memorial submission or control channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -170,7 +170,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -193,7 +193,7 @@
         "no-isAdminChannel-call | ❌ Unknown ticket type — pick one from the list as you type.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -213,7 +213,7 @@
         "no-isAdminChannel-call | ❌ This command only works inside a ticket channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -233,7 +233,7 @@
         "botChannelAdmin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -255,7 +255,7 @@
         "botChannelAdmin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -266,7 +266,7 @@
           "nobody@ctrl-channel",
           "nobody@league-channel"
         ],
-        "botChannelAdmin=true | Current config: • Category (normal): *not set* • Category (HR): *not set* • Log ": [
+        "botChannelAdmin=true | Current config: • Category (normal): *not set* • Category (Grievance): *not set*": [
           "admins-role@ctrl-channel"
         ]
       }
@@ -277,7 +277,7 @@
         "botChannelAdmin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -299,7 +299,7 @@
         "botChannelAdmin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -321,7 +321,7 @@
         "botChannelAdmin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -343,7 +343,7 @@
         "botChannelAdmin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -365,7 +365,7 @@
         "botChannelAdmin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -384,7 +384,7 @@
     {
       "route": "direct_line create",
       "results": {
-        "hr=false | ❌ Only HR can use this command.": [
+        "grv=false | ❌ Only the Grievance team can use this command.": [
           "nobody",
           "admins-role",
           "cmd-role",
@@ -398,15 +398,15 @@
           "nobody@league-channel",
           "admins-role@ctrl-channel"
         ],
-        "hr=true | ❌ You must provide at least one target.": [
-          "hr-role"
+        "grv=true | ❌ You must provide at least one target.": [
+          "grv-role"
         ]
       }
     },
     {
       "route": "direct_line attach",
       "results": {
-        "hr=false | ❌ Only HR can use this command.": [
+        "grv=false | ❌ Only the Grievance team can use this command.": [
           "nobody",
           "admins-role",
           "cmd-role",
@@ -420,15 +420,15 @@
           "nobody@league-channel",
           "admins-role@ctrl-channel"
         ],
-        "hr=true | ❌ You must provide at least one target.": [
-          "hr-role"
+        "grv=true | ❌ You must provide at least one target.": [
+          "grv-role"
         ]
       }
     },
     {
       "route": "direct_line file",
       "results": {
-        "hr=false | ❌ Only HR can use this command.": [
+        "grv=false | ❌ Only the Grievance team can use this command.": [
           "nobody",
           "admins-role",
           "cmd-role",
@@ -442,8 +442,8 @@
           "nobody@league-channel",
           "admins-role@ctrl-channel"
         ],
-        "hr=true | ❌ This can only be used inside a direct line channel (one whose name starts with": [
-          "hr-role"
+        "grv=true | ❌ This can only be used inside a direct line channel (one whose name starts with": [
+          "grv-role"
         ]
       }
     },
@@ -452,7 +452,7 @@
       "results": {
         "botAdmin=false | (deferReply)": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -474,7 +474,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -496,7 +496,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -519,7 +519,7 @@
         "no-isAdminChannel-call | (deferReply)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -539,7 +539,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the admin channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -561,7 +561,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the admin channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -583,7 +583,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the admin channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -605,7 +605,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the admin channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -627,7 +627,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the admin channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -649,7 +649,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the admin channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -671,7 +671,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the mod channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -693,7 +693,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the mod channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -715,7 +715,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the mod channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -737,7 +737,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the mod channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -759,7 +759,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the mod channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -781,7 +781,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the mod channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -803,7 +803,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the mod channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -825,7 +825,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the mod channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -847,7 +847,7 @@
         "botChannelAdmin=false | ❌ This command can only be used by admins in the mod channel.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -869,7 +869,7 @@
         "no-isAdminChannel-call | ❌ Unknown help group.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -888,7 +888,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -911,7 +911,7 @@
         "adventurer=false | ❌ You need the Adventurer role to create a league character.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -932,7 +932,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -954,7 +954,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -976,7 +976,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -998,7 +998,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1020,7 +1020,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1042,7 +1042,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1064,7 +1064,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1086,7 +1086,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1108,7 +1108,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1130,7 +1130,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1152,7 +1152,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1174,7 +1174,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1196,7 +1196,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1218,7 +1218,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1240,7 +1240,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1262,7 +1262,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1284,7 +1284,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1306,7 +1306,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1328,7 +1328,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1350,7 +1350,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1372,7 +1372,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1394,7 +1394,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1416,7 +1416,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1438,7 +1438,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1460,7 +1460,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1482,7 +1482,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1504,7 +1504,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1526,7 +1526,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1548,7 +1548,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1570,7 +1570,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1592,7 +1592,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1614,7 +1614,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1636,7 +1636,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1658,7 +1658,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1680,7 +1680,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1702,7 +1702,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1724,7 +1724,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1746,7 +1746,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1768,7 +1768,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1790,7 +1790,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1812,7 +1812,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1834,7 +1834,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1856,7 +1856,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1878,7 +1878,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1900,7 +1900,7 @@
       "results": {
         "league=false | ❌ You must be an admin or use this in the league admin channel.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1923,7 +1923,7 @@
         "no-isAdminChannel-call | ❌ You do not have permission to use this command.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "player-roles",
@@ -1945,7 +1945,7 @@
         "no-isAdminChannel-call | ❌ You do not have permission to use this command.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "player-roles",
@@ -1966,7 +1966,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -1988,7 +1988,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2011,7 +2011,7 @@
         "botChannelAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2033,7 +2033,7 @@
         "botChannelAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2055,7 +2055,7 @@
         "botChannelAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2077,7 +2077,7 @@
         "cmd=false | ❌ You do not have permission to use this command.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "clerk+clankers",
           "dm-role",
           "player-roles",
@@ -2098,7 +2098,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2120,7 +2120,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2142,7 +2142,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2165,7 +2165,7 @@
         "admin_ctrl_or_discord_admin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2187,7 +2187,7 @@
         "admin_ctrl_or_discord_admin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2209,7 +2209,7 @@
         "admin_ctrl_or_discord_admin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2231,7 +2231,7 @@
         "admin_ctrl_or_discord_admin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2253,7 +2253,7 @@
         "admin_ctrl_or_discord_admin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2275,7 +2275,7 @@
         "admin_ctrl_or_discord_admin=false | ❌ You don't have permission to run this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2299,7 +2299,7 @@
         "no-isAdminChannel-call | (deferUpdate)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2319,7 +2319,7 @@
         "no-isAdminChannel-call | (deferUpdate)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2339,7 +2339,7 @@
         "no-isAdminChannel-call | (deferUpdate)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2359,7 +2359,7 @@
         "no-isAdminChannel-call | (deferUpdate)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2379,7 +2379,7 @@
         "no-isAdminChannel-call | (deferUpdate)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2399,7 +2399,7 @@
         "no-isAdminChannel-call | Archive cancelled.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2419,7 +2419,7 @@
         "no-isAdminChannel-call | (showModal)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2438,7 +2438,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2460,7 +2460,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2482,7 +2482,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2504,7 +2504,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2526,7 +2526,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2548,7 +2548,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2570,7 +2570,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2592,7 +2592,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2614,7 +2614,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2636,7 +2636,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2658,7 +2658,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2680,7 +2680,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2705,7 +2705,7 @@
         ],
         "no-isAdminChannel-call | (deferUpdate)": [
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2725,7 +2725,7 @@
         "no-isAdminChannel-call | (deferUpdate)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2745,7 +2745,7 @@
         "no-isAdminChannel-call | (deferUpdate)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2765,7 +2765,7 @@
         "no-isAdminChannel-call | ⏳ Submitting…": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2784,7 +2784,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2806,7 +2806,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2828,7 +2828,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2850,7 +2850,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2872,7 +2872,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2894,7 +2894,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2917,7 +2917,7 @@
         "no-isAdminChannel-call | ❌ Memorial removal cancelled.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -2936,7 +2936,7 @@
       "results": {
         "no-isAdminChannel-call | ❌ Only moderators can remove a memorial by message ID.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "dm-role",
           "player-roles",
@@ -2958,7 +2958,7 @@
       "results": {
         "no-isAdminChannel-call | 🗑️ **Remove a Memorial** I couldn't find any memorials posted by you. If you th": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "dm-role",
           "player-roles",
@@ -2981,7 +2981,7 @@
         "no-isAdminChannel-call | (showModal)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3003,7 +3003,7 @@
         ],
         "no-isAdminChannel-call | ✅ You don't need to verify.": [
           "admins-role",
-          "hr-role",
+          "grv-role",
           "clerk+clankers",
           "admins-role@ctrl-channel"
         ],
@@ -3035,7 +3035,7 @@
         ],
         "no-isAdminChannel-call | ✅ You don't need to verify.": [
           "admins-role",
-          "hr-role",
+          "grv-role",
           "clerk+clankers",
           "admins-role@ctrl-channel"
         ],
@@ -3051,7 +3051,7 @@
         "no-isAdminChannel-call | (deferUpdate)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3071,7 +3071,7 @@
         "no-isAdminChannel-call | (deferUpdate)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3091,7 +3091,7 @@
         "no-isAdminChannel-call | (deferUpdate)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3111,7 +3111,7 @@
         "no-isAdminChannel-call | (deferUpdate)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3130,7 +3130,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3153,7 +3153,7 @@
         "no-isAdminChannel-call | Deletion cancelled.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3173,7 +3173,7 @@
         "cmd=false | ❌ You do not have permission to use this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "clerk+clankers",
           "dm-role",
           "player-roles",
@@ -3194,7 +3194,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3216,7 +3216,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3239,7 +3239,7 @@
         "no-isAdminChannel-call | That confirmation expired. Run `/config set` again.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3258,7 +3258,7 @@
       "results": {
         "no-isAdminChannel-call | You do not have permission to delete this message.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "dm-role",
           "player-roles",
@@ -3281,7 +3281,7 @@
         "no-isAdminChannel-call | ❌ This direct line record no longer exists.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3301,7 +3301,7 @@
         "no-isAdminChannel-call | ❌ This isn't your edit session.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3320,7 +3320,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3342,7 +3342,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3364,7 +3364,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3387,7 +3387,7 @@
         "no-isAdminChannel-call | Something went wrong.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3407,7 +3407,7 @@
         "no-isAdminChannel-call | Something went wrong.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3426,7 +3426,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3448,7 +3448,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3471,7 +3471,7 @@
         "no-isAdminChannel-call | ❌ This dashboard control isn't wired up yet.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3490,7 +3490,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3512,7 +3512,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3534,7 +3534,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3556,7 +3556,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3578,7 +3578,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3600,7 +3600,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3622,7 +3622,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3645,7 +3645,7 @@
         "no-isAdminChannel-call | ❌ This ticket record no longer exists.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3665,7 +3665,7 @@
         "no-isAdminChannel-call | ❌ Unknown ticket type.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3684,7 +3684,7 @@
       "results": {
         "admin_or_discord_admin=false | ❌ You don't have permission to do that.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3709,7 +3709,7 @@
         "no-isAdminChannel-call | ❌ Session expired.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3728,7 +3728,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3750,7 +3750,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3772,7 +3772,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3795,7 +3795,7 @@
         "no-isAdminChannel-call | (deferUpdate)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3815,7 +3815,7 @@
         "no-isAdminChannel-call | ❌ This dashboard control isn't wired up yet.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3834,7 +3834,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3857,7 +3857,7 @@
         "no-isAdminChannel-call | ❌ This dashboard control isn't wired up yet.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3879,7 +3879,7 @@
         "no-isAdminChannel-call | ✅ **Part 1 Complete!** **Character:** **Species:** **Class:** **Please keep the ": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3899,7 +3899,7 @@
         "no-isAdminChannel-call | (deferReply)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3919,7 +3919,7 @@
         "adventurer=false | ❌ You need the Adventurer role to create a league character.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3941,7 +3941,7 @@
         "no-isAdminChannel-call | ❌ Invalid message ID format.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3961,7 +3961,7 @@
         "no-isAdminChannel-call | ⌛ That question expired (this doesn't count against you). Press **Start Verifica": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -3983,7 +3983,7 @@
         "no-isAdminChannel-call | ❌ Session expired.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -4003,7 +4003,7 @@
         "cmd=false | ❌ You do not have permission to use this.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "clerk+clankers",
           "dm-role",
           "player-roles",
@@ -4025,7 +4025,7 @@
         "no-isAdminChannel-call | ❌ Session expired. Run `/edit_game` again.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -4044,7 +4044,7 @@
       "results": {
         "league_player=false | ❌ This is for League Players. Use `/league create` to make a character and join ": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -4067,7 +4067,7 @@
         "no-isAdminChannel-call | ❌ This dashboard control isn't wired up yet.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -4086,7 +4086,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -4108,7 +4108,7 @@
       "results": {
         "botAdmin=false | ❌ You do not have permission to use this command.": [
           "nobody",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -4131,7 +4131,7 @@
         "no-isAdminChannel-call | ❌ This form isn't wired up yet.": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",
@@ -4151,7 +4151,7 @@
         "no-isAdminChannel-call | (deferReply)": [
           "nobody",
           "admins-role",
-          "hr-role",
+          "grv-role",
           "cmd-role",
           "clerk+clankers",
           "dm-role",

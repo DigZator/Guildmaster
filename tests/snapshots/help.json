@@ -235,7 +235,7 @@
             "description": "Post the ticket dashboard in the current channel (or refresh it in place if one was already posted)."
           },
           {
-            "name": "/ticket config [category] [hr_category] [log_channel] [hr_log_channel]",
+            "name": "/ticket config [category] [grv_category] [log_channel] [grv_log_channel]",
             "description": "View or update where ticket channels are created and logged. Run with no options to see the current config."
           },
           {
@@ -244,7 +244,7 @@
           },
           {
             "name": "/ticket type add <label> [key] [slug] [emoji] [channel_tag] [modal_title] [category_group] [viewer_role] [ping_target_role]",
-            "description": "Add a new ticket type — it appears on the dashboard immediately (the posted dashboard is refreshed automatically). `key`/`slug` default to a slugified version of `label` if omitted. `category_group` is `normal` or `hr` and controls which category/log channel (set via `/ticket config`) the type's tickets use."
+            "description": "Add a new ticket type — it appears on the dashboard immediately (the posted dashboard is refreshed automatically). `key`/`slug` default to a slugified version of `label` if omitted. `category_group` is `normal` or `grv` and controls which category/log channel (set via `/ticket config`) the type's tickets use."
           },
           {
             "name": "/ticket type edit <key> [label] [slug] [emoji] [channel_tag] [modal_title] [category_group] [viewer_role] [ping_target_role]",

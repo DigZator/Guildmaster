@@ -4,9 +4,9 @@ const { createJsonStore } = require('../data-access/jsonStore');
 // Persistent store for ticket guild channel, category, and dashboard IDs.
 const configStore = createJsonStore(statePath('ticketGuildConfig.json'), {
     categoryId: null,
-    hrCategoryId: null,
+    grvCategoryId: null,
     logChannelId: null,
-    hrLogChannelId: null,
+    grvLogChannelId: null,
     dashboardChannelId: null,
     dashboardMessageId: null,
 });
@@ -14,13 +14,13 @@ const configStore = createJsonStore(statePath('ticketGuildConfig.json'), {
 // Maps ticket groups to their stored category ID property names.
 const CATEGORY_GROUP_KEYS = {
     normal: 'categoryId',
-    hr: 'hrCategoryId',
+    grv: 'grvCategoryId',
 };
 
 // Maps ticket groups to their stored log channel ID property names
 const LOG_CHANNEL_GROUP_KEYS = {
     normal: 'logChannelId',
-    hr: 'hrLogChannelId',
+    grv: 'grvLogChannelId',
 };
 
 // Returns the configured category ID for `group`, falling back to `normal` when `group` is unrecognized.
@@ -29,9 +29,9 @@ function getConfig() {
     return {
         ...stored,
         categoryId: stored.categoryId || process.env.TICKET_CATEGORY_ID || null,
-        hrCategoryId: stored.hrCategoryId || process.env.HR_TICKET_CATEGORY_ID || null,
+        grvCategoryId: stored.grvCategoryId || process.env.GRV_TICKET_CATEGORY_ID || null,
         logChannelId: stored.logChannelId || process.env.TICKET_LOG_CHANNEL_ID || null,
-        hrLogChannelId: stored.hrLogChannelId || process.env.HR_TICKET_LOG_CHANNEL_ID || null,
+        grvLogChannelId: stored.grvLogChannelId || process.env.GRV_TICKET_LOG_CHANNEL_ID || null,
     };
 }
 

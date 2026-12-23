@@ -9,7 +9,7 @@ const path = require('node:path');
 const { can, POLICIES } = require('../shared/auth');
 const { loadRegistryData } = require('./helpers/registryRoutes');
 
-const ids = { LEAGUE_PLAYERS_ROLE_ID: '700000000000000001', ADVENTURER_ROLE_ID: '700000000000000002', ADMINS_ROLE_ID: '700000000000000003', DM_ROLE_ID: '700000000000000004', HR_ROLE_ID: '700000000000000005' };
+const ids = { LEAGUE_PLAYERS_ROLE_ID: '700000000000000001', ADVENTURER_ROLE_ID: '700000000000000002', ADMINS_ROLE_ID: '700000000000000003', DM_ROLE_ID: '700000000000000004', GRV_ROLE_ID: '700000000000000005' };
 const env = { ...process.env, ...ids };
 const holder = (...roleIds) => ({ member: { roles: { cache: { some: (fn) => roleIds.map(id => ({ id })).some(fn) } } } });
 
@@ -18,7 +18,7 @@ test('league_player: League Players and the Admins role pass; nobody else does',
     assert.equal(can('league_player', holder(ids.ADMINS_ROLE_ID), env), true);
     assert.equal(can('league_player', holder(ids.LEAGUE_PLAYERS_ROLE_ID, ids.ADVENTURER_ROLE_ID), env), true);
     assert.equal(can('league_player', holder(), env), false);
-    for (const other of [ids.ADVENTURER_ROLE_ID, ids.DM_ROLE_ID, ids.HR_ROLE_ID, '1']) assert.equal(can('league_player', holder(other), env), false, other);
+    for (const other of [ids.ADVENTURER_ROLE_ID, ids.DM_ROLE_ID, ids.GRV_ROLE_ID, '1']) assert.equal(can('league_player', holder(other), env), false, other);
 });
 
 test('league_player: a channel does not matter, and a missing League Players role id leaves only the admins', () => {

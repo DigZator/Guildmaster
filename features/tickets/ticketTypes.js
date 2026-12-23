@@ -5,14 +5,14 @@
 //   key           - internal id, used in ticketStore records + customIds
 //   label         - shown on the dashboard button + embeds
 //   buttonEmoji   - emoji shown on the dashboard button
-//   slug          - used in the channel name, e.g. `#hr-000-janedoe`
+//   slug          - used in the channel name, e.g. `#grv-000-janedoe`
 //   channelTag    - short tag used in the channel name (falls back to slug)
 //   modalTitle    - optional override for the creation modal title
 //   viewerRoleId  - role pinged/referenced for this ticket type (does NOT grant channel perms — see categoryGroup)
 //                   Omitted by default: resolved from .env via ENV_ROLE_FALLBACKS below. Only present
 //                   in data/ticketTypes.json if an admin explicitly overrides it with `/ticket type edit`.
 //   pingTargetId  - role or user id pinged on creation (may differ from viewerRoleId). Same default-from-.env behavior.
-//   categoryGroup - which ticket category this type's channels are created under ('normal' | 'hr').
+//   categoryGroup - which ticket category this type's channels are created under ('normal' | 'grv').
 
 const { statePath } = require('../../shared/data-access/paths');
 const { createJsonStore } = require('../../shared/data-access/jsonStore');
@@ -37,11 +37,11 @@ const DEFAULT_TICKET_TYPES = [
         categoryGroup: 'normal',
     },
     {
-        key: 'hr',
-        label: 'HR Ticket',
+        key: 'grv',
+        label: 'Grievance Ticket',
         buttonEmoji: '🗂️',
-        slug: 'hr',
-        categoryGroup: 'hr',
+        slug: 'grv',
+        categoryGroup: 'grv',
     },
     {
         key: 'physical_asset',
@@ -64,12 +64,12 @@ const DEFAULT_TICKET_TYPES = [
 const typesStore = createJsonStore(statePath('ticketTypes.json'), DEFAULT_TICKET_TYPES);
 
 const EDITABLE_FIELDS = ['label', 'modalTitle', 'buttonEmoji', 'slug', 'channelTag', 'viewerRoleId', 'pingTargetId', 'categoryGroup'];
-const VALID_CATEGORY_GROUPS = ['normal', 'hr'];
+const VALID_CATEGORY_GROUPS = ['normal', 'grv'];
 
 const ENV_ROLE_FALLBACKS = {
     game_support:     { viewerRoleId: 'ADMINS_ROLE_ID',   pingTargetId: 'CMD_ROLE_ID' },
     discord_support:  { viewerRoleId: 'ADMINS_ROLE_ID',   pingTargetId: 'CMD_ROLE_ID' },
-    hr:               { viewerRoleId: 'HR_ROLE_ID',       pingTargetId: 'HR_ROLE_ID' },
+    grv:               { viewerRoleId: 'GRV_ROLE_ID',       pingTargetId: 'GRV_ROLE_ID' },
     physical_asset:   { viewerRoleId: 'ADMINS_ROLE_ID',   pingTargetId: 'INVENTORY_ROLE_ID' },
     misc:             { viewerRoleId: 'ADMINS_ROLE_ID',   pingTargetId: 'ADMINS_ROLE_ID' },
 };

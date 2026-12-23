@@ -79,9 +79,9 @@ let store;
 test.beforeEach(() => { store = memStore(); channelMap.useStore(store); config.pending.clear(); });
 const LOG = 'BOT_LOG_CHANNEL_ID';
 
-test('only the admin role may use any subcommand (nobody, HR and CMD are refused)', async () => {
+test('only the admin role may use any subcommand (nobody, Grievance and CMD are refused)', async () => {
     const client = fakeClient({ [ID(1)]: {} });
-    for (const roles of [[], [testEnv.HR_ROLE_ID], [testEnv.CMD_ROLE_ID]]) {
+    for (const roles of [[], [testEnv.GRV_ROLE_ID], [testEnv.CMD_ROLE_ID]]) {
         for (const sub of ['status', 'set', 'clear']) {
             const i = fakeInteraction({ sub, roles, key: LOG, channel: { id: ID(1) } });
             await viaRouter(i, client);

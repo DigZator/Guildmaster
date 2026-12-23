@@ -10,7 +10,7 @@ const { isAdminChannel, ADMIN_CONFIG } = require('./helpers/legacy/isAdminChanne
 const CTRL = testEnv.GUILDMASTER_CTRL_CHANNEL_ID;
 const LEAGUE = testEnv.LEAGUE_ADMIN_CHANNEL_ID;
 const ELSEWHERE = '300000000000000999';
-const ROLE = { admin: testEnv.ADMINS_ROLE_ID, hr: testEnv.HR_ROLE_ID, cmd: testEnv.CMD_ROLE_ID };
+const ROLE = { admin: testEnv.ADMINS_ROLE_ID, grv: testEnv.GRV_ROLE_ID, cmd: testEnv.CMD_ROLE_ID };
 
 const who = (roles, channelId) => ({
     member: { roles: { cache: roles.map(id => ({ id })) } },
@@ -22,7 +22,7 @@ const scenarios = {
     'admin role, control channel':  who([ROLE.admin], CTRL),
     'no role, control channel':     who([], CTRL),
     'no role, league channel':      who([], LEAGUE),
-    'hr role, elsewhere':           who([ROLE.hr], ELSEWHERE),
+    'grv role, elsewhere':           who([ROLE.grv], ELSEWHERE),
     'cmd role, elsewhere':          who([ROLE.cmd], ELSEWHERE),
     'nobody, elsewhere':            who([], ELSEWHERE),
 };
@@ -33,7 +33,7 @@ const expected = {
     league:          [true,  true,  true,  true,  false, false, false],
     botAdmin:        [true,  true,  false, false, false, false, false],
     botChannelAdmin: [false, true,  false, false, false, false, false],
-    hr:              [false, false, false, false, true,  false, false],
+    grv:              [false, false, false, false, true,  false, false],
     cmd:             [false, false, false, false, false, true,  false],
 };
 
@@ -50,8 +50,8 @@ test('documents current behaviour: "league" is granted by the league or control 
     assert.equal(isAdminChannel(who([], CTRL), 'league'), true);
 });
 
-test('documents current behaviour: the admin role does not satisfy "hr" or "cmd"', () => {
-    assert.equal(isAdminChannel(who([ROLE.admin], ELSEWHERE), 'hr'), false);
+test('documents current behaviour: the admin role does not satisfy "grv" or "cmd"', () => {
+    assert.equal(isAdminChannel(who([ROLE.admin], ELSEWHERE), 'grv'), false);
     assert.equal(isAdminChannel(who([ROLE.admin], ELSEWHERE), 'cmd'), false);
 });
 
@@ -118,7 +118,7 @@ test('a thread inside the league-admin channel counts as the league-admin channe
 
 test('a thread under some other channel grants nothing', () => {
     const t = thread(ELSEWHERE);
-    for (const type of ['bot', 'league', 'botAdmin', 'botChannelAdmin', 'hr', 'cmd']) {
+    for (const type of ['bot', 'league', 'botAdmin', 'botChannelAdmin', 'grv', 'cmd']) {
         assert.equal(isAdminChannel(inChannel([], t.id, { channel: t }), type), false, type);
     }
 });

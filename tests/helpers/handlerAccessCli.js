@@ -32,7 +32,7 @@ const ELSE = '300000000000000099';
 const PERSONAS = [
     { name: 'nobody', roles: [], channel: ELSE },
     { name: 'admins-role', roles: [E.ADMINS_ROLE_ID], channel: ELSE },
-    { name: 'hr-role', roles: [E.HR_ROLE_ID], channel: ELSE },
+    { name: 'grv-role', roles: [E.GRV_ROLE_ID], channel: ELSE },
     { name: 'cmd-role', roles: [E.CMD_ROLE_ID], channel: ELSE },
     { name: 'nobody@ctrl-channel', roles: [], channel: E.GUILDMASTER_CTRL_CHANNEL_ID },
     { name: 'admins-role@ctrl-channel', roles: [E.ADMINS_ROLE_ID], channel: E.GUILDMASTER_CTRL_CHANNEL_ID },

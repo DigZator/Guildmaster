@@ -242,8 +242,8 @@
               "channel_types": [
                 4
               ],
-              "description": "Category where HR ticket channels are created",
-              "name": "hr_category",
+              "description": "Category where Grievance ticket channels are created",
+              "name": "grv_category",
               "required": false,
               "type": 7
             },
@@ -262,8 +262,8 @@
                 0,
                 5
               ],
-              "description": "Channel where filed HR ticket transcripts are posted as threads",
-              "name": "hr_log_channel",
+              "description": "Channel where filed Grievance ticket transcripts are posted as threads",
+              "name": "grv_log_channel",
               "required": false,
               "type": 7
             }
@@ -305,7 +305,7 @@
                   "type": 3
                 },
                 {
-                  "description": "Used in channel names, e.g. hr-000-janedoe (defaults to key)",
+                  "description": "Used in channel names, e.g. grv-000-janedoe (defaults to key)",
                   "name": "slug",
                   "required": false,
                   "type": 3
@@ -335,8 +335,8 @@
                       "value": "normal"
                     },
                     {
-                      "name": "hr",
-                      "value": "hr"
+                      "name": "grv",
+                      "value": "grv"
                     }
                   ],
                   "description": "Which ticket category this type is created under",
@@ -407,8 +407,8 @@
                       "value": "normal"
                     },
                     {
-                      "name": "hr",
-                      "value": "hr"
+                      "name": "grv",
+                      "value": "grv"
                     }
                   ],
                   "description": "Which ticket category this type is created under",
@@ -458,7 +458,7 @@
       "type": 1
     },
     {
-      "description": "[HR] Open and manage a private direct line of communication with one or more members",
+      "description": "[GRV] Open and manage a private direct line of communication with one or more members",
       "name": "direct_line",
       "options": [
         {
@@ -530,7 +530,7 @@
           "type": 1
         },
         {
-          "description": "Run inside a direct line channel: log the transcript to HR and delete the channel",
+          "description": "Run inside a direct line channel: log the transcript to the Grievance team and delete the channel",
           "name": "file",
           "options": [],
           "type": 1

@@ -5,7 +5,7 @@ const { decodeId } = require('./directLineId');
 const { EPHEMERAL } = require('../../shared/utilities/ephemeral');
 
 function denyMessage() {
-    return { content: '❌ Only HR can do that.', flags: EPHEMERAL };
+    return { content: '❌ Only the Grievance team can do that.', flags: EPHEMERAL };
 }
 
 function outOfDateText(record) {
@@ -26,7 +26,7 @@ async function handleDirectLineButton(interaction) {
         return interaction.reply({ content: '❌ This direct line record no longer exists.', flags: EPHEMERAL });
     }
 
-    if (!auth.can('hr', interaction)) {
+    if (!auth.can('grv', interaction)) {
         return interaction.reply(denyMessage());
     }
 

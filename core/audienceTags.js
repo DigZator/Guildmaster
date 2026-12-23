@@ -3,7 +3,7 @@
 // commands are registered (deploy-commands.js), so it can never disagree with what the router enforces:
 //   [Admin] the Admins role (any of its variants: role, control channel, league channel, Discord Administrator)
 //   [Mod]   the Admins role or the Clerk of Mortal Affairs (The Long Rest moderators)
-//   [HR]    the HR role          [CMD] the CMD role          [DM] the DM role
+//   [GRV]    the Grievance role          [CMD] the CMD role          [DM] the DM role
 // Commands for everyone, for Adventurers and for League Players carry no tag. A subcommand is tagged only when its own
 // rule differs from its command's (for example /ticket setup, or /channel_file file).
 
@@ -13,7 +13,7 @@ const MAX_DESCRIPTION = 100;   // Discord's limit for a command or option descri
 const TAG_OF_POLICY = {
     admin: '[Admin]', admin_ctrl: '[Admin]', league_legacy: '[Admin]',
     admin_or_discord_admin: '[Admin]', admin_ctrl_or_discord_admin: '[Admin]',
-    tlr_mod: '[Mod]', hr: '[HR]', cmd: '[CMD]', dm: '[DM]',
+    tlr_mod: '[Mod]', grv: '[GRV]', cmd: '[CMD]', dm: '[DM]',
 };
 
 // The tag for one command or subcommand rule ({ policy, gate }), or null.

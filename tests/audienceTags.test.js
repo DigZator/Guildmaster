@@ -1,4 +1,4 @@
-// The [Admin], [HR], [CMD], [DM] and [Mod] tags that start the description of a restricted command in Discord's command list.
+// The [Admin], [GRV], [CMD], [DM] and [Mod] tags that start the description of a restricted command in Discord's command list.
 // They are worked out from each command's policy when the commands are registered, so they cannot disagree with the router.
 require('./helpers/env');
 const test = require('node:test');
@@ -11,7 +11,7 @@ test('tags: one tag per audience, written out policy by policy', () => {
     const expected = {
         open: null, adventurer: null, league_player: null,
         admin: '[Admin]', admin_ctrl: '[Admin]', league_legacy: '[Admin]', admin_or_discord_admin: '[Admin]', admin_ctrl_or_discord_admin: '[Admin]',
-        tlr_mod: '[Mod]', hr: '[HR]', cmd: '[CMD]', dm: '[DM]',
+        tlr_mod: '[Mod]', grv: '[GRV]', cmd: '[CMD]', dm: '[DM]',
     };
     assert.deepEqual(Object.keys(POLICIES).sort(), Object.keys(expected).sort(), 'a new policy needs a decision here: does its audience get a tag?');
     for (const [policy, tag] of Object.entries(expected)) assert.equal(tagFor({ policy }), tag, policy);
@@ -41,12 +41,12 @@ test('tags: a restricted command is tagged, a command for everyone is not', () =
 test('tags: a subcommand with its own rule is tagged, also inside a group, and the others are left alone', () => {
     const out = applyAudienceTags(payload(), reg({
         plain: { policy: 'open' }, secret: { policy: 'admin' },
-        mixed: { policy: 'open', subcommands: { restricted: { policy: 'hr' }, 'type add': { policy: 'admin_ctrl' }, 'type list': { policy: 'adventurer' } } },
+        mixed: { policy: 'open', subcommands: { restricted: { policy: 'grv' }, 'type add': { policy: 'admin_ctrl' }, 'type list': { policy: 'adventurer' } } },
     }));
     const mixed = out[2];
     assert.equal(mixed.description, 'Some of it is restricted');
     assert.equal(mixed.options[0].description, 'Anyone');
-    assert.equal(mixed.options[1].description, '[HR] Admins');
+    assert.equal(mixed.options[1].description, '[GRV] Admins');
     assert.equal(mixed.options[2].options[0].description, '[Admin] Add one');
     assert.equal(mixed.options[2].options[1].description, 'List them');
 });
@@ -75,7 +75,7 @@ test('tags: a description that would pass 100 characters is refused, never cut; 
 
 test('tags: a command with no route, or a rule with no definition, stops the registration', () => {
     assert.throws(() => applyAudienceTags([{ name: 'ghost', description: 'x', options: [] }], reg({})), /"ghost" is registered with Discord but has no route/);
-    assert.throws(() => applyAudienceTags(payload(), reg({ plain: { policy: 'open' }, secret: { policy: 'admin', subcommands: { nothere: { policy: 'hr' } } }, mixed: { policy: 'open' } })), /"secret nothere" has its own rule/);
+    assert.throws(() => applyAudienceTags(payload(), reg({ plain: { policy: 'open' }, secret: { policy: 'admin', subcommands: { nothere: { policy: 'grv' } } }, mixed: { policy: 'open' } })), /"secret nothere" has its own rule/);
 });
 
 // ── the real registration ─────────────────────────────────────────────────────
@@ -83,7 +83,7 @@ const TAGGED_COMMANDS = {
     create_campaign: '[Admin]', announce_game: '[Admin]', edit_game: '[Admin]', get_players: '[Admin]', manipulate_table: '[Admin]',
     archive: '[Admin]', 'archive-config': '[Admin]', rss: '[Admin]', anon_msg: '[Admin]', schedule_activation: '[Admin]', leagueadmin: '[Admin]',
     channel_file: '[Admin]', config: '[Admin]', verification: '[Admin]',
-    direct_line: '[HR]', leaguedm: '[DM]',
+    direct_line: '[GRV]', leaguedm: '[DM]',
 };
 const TAGGED_SUBCOMMANDS = {
     'the_long_rest setup': '[Admin]', 'the_long_rest reindex': '[Admin]',
@@ -95,7 +95,7 @@ const TAGGED_SUBCOMMANDS = {
 test('tags: the registered payload carries exactly the tags above, and nothing else carries one', () => {
     const payloadOnDisk = require('./snapshots/commands.json').commands;
     const found = { commands: {}, subcommands: {} };
-    const TAG = /^\[(Admin|Mod|HR|CMD|DM)\] /;
+    const TAG = /^\[(Admin|Mod|GRV|CMD|DM)\] /;
     (function walk(nodes, path, top) {
         for (const n of nodes) {
             const m = n.description.match(TAG);

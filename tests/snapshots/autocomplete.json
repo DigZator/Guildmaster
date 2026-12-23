@@ -397,7 +397,7 @@
       }
     },
     {
-      "route": "ticket config  [focused: hr_category]",
+      "route": "ticket config  [focused: grv_category]",
       "results": {
         "(no handler) | (empty list)": [
           "nobody",
@@ -423,7 +423,7 @@
       }
     },
     {
-      "route": "ticket config  [focused: hr_log_channel]",
+      "route": "ticket config  [focused: grv_log_channel]",
       "results": {
         "(no handler) | (empty list)": [
           "nobody",

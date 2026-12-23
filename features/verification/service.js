@@ -8,7 +8,7 @@ const { roleId } = require('../../shared/auth');
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const CLANKERS_ROLE_ID = roleId('CLANKERS_ROLE_ID') || null;
-const STAFF_ROLE_IDS = [roleId('ADMINS_ROLE_ID'), roleId('HR_ROLE_ID')].filter(Boolean);
+const STAFF_ROLE_IDS = [roleId('ADMINS_ROLE_ID'), roleId('GRV_ROLE_ID')].filter(Boolean);
 
 // ─── Who is exempt from the deadline ────────────────────────────────────────
 function hasAdventurer(member) {

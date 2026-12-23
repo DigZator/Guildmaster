@@ -72,7 +72,7 @@ test('the same id in different kinds is fine (button, modal, select and userSele
 });
 
 test('route() and routes() attach the policy', () => {
-    assert.deepEqual(route('hr', ok, { denied: 'no' }), { policy: 'hr', handler: ok, denied: 'no' });
+    assert.deepEqual(route('grv', ok, { denied: 'no' }), { policy: 'grv', handler: ok, denied: 'no' });
     const t = routes('cmd', { a: ok, b: ok });
     assert.equal(t.a.policy, 'cmd'); assert.equal(t.b.handler, ok);
 });
@@ -141,7 +141,7 @@ test('a route the caller fails is refused with its own text (or the default) and
     let ran = 0;
     const r = make({
         buttons: { exact: { a: route('admin', () => ran++, { denied: 'Admins only.' }), b: route('admin', () => ran++) } },
-        modals: { exact: { m: route('hr', () => ran++, { denied: 'HR only.' }) } },
+        modals: { exact: { m: route('grv', () => ran++, { denied: 'Grievance only.' }) } },
         commands: [{ name: 'c', policy: 'cmd', handler: () => ran++ }],
     });
     const a = fake({ customId: 'a' }); await r.handle(a);
@@ -151,7 +151,7 @@ test('a route the caller fails is refused with its own text (or the default) and
     assert.equal(ran, 0);
     assert.deepEqual(a.calls, [['reply', { content: 'Admins only.', flags: 64 }]]);
     assert.equal(b.calls[0][1].content, DEFAULT_DENIED);
-    assert.equal(m.calls[0][1].content, 'HR only.');
+    assert.equal(m.calls[0][1].content, 'Grievance only.');
     assert.equal(c.calls[0][1].content, DEFAULT_DENIED);
 });
 

@@ -13,7 +13,7 @@ const EXPECTED = {
     "ticketStaff": {
         "nobody": false,
         "admins-role": true,
-        "hr-role": false,
+        "grv-role": false,
         "cmd-role": false,
         "nobody@ctrl-channel": false,
         "admins-role@ctrl-channel": true,
@@ -26,7 +26,7 @@ const EXPECTED = {
         "admins-role": [
             "❌ You do not have permission to use this"
         ],
-        "hr-role": [
+        "grv-role": [
             "❌ You do not have permission to use this"
         ],
         "cmd-role": [
@@ -44,25 +44,25 @@ const EXPECTED = {
     },
     "directLineButton": {
         "nobody": [
-            "❌ Only HR can do that."
+            "❌ Only the Grievance team can do that."
         ],
         "admins-role": [
-            "❌ Only HR can do that."
+            "❌ Only the Grievance team can do that."
         ],
-        "hr-role": [
+        "grv-role": [
             "❌ This control isn't wired up yet."
         ],
         "cmd-role": [
-            "❌ Only HR can do that."
+            "❌ Only the Grievance team can do that."
         ],
         "nobody@ctrl-channel": [
-            "❌ Only HR can do that."
+            "❌ Only the Grievance team can do that."
         ],
         "admins-role@ctrl-channel": [
-            "❌ Only HR can do that."
+            "❌ Only the Grievance team can do that."
         ],
         "discord-administrator": [
-            "❌ Only HR can do that."
+            "❌ Only the Grievance team can do that."
         ]
     }
 };

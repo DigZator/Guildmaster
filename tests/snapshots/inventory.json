@@ -1124,7 +1124,7 @@
     },
     "features/directLine/buttons.js": {
       "can": {
-        "hr": 1
+        "grv": 1
       }
     },
     "features/games/createCampaign/preflight.js": {

@@ -77,7 +77,7 @@ const ENFORCED_COMMANDS = {
     create_campaign: 'admin', announce_game: 'admin', edit_game: 'admin', get_players: 'admin',
     manipulate_table: 'admin', archive: 'admin', 'archive-config': 'admin',
     rss: 'admin_ctrl', anon_msg: 'admin_ctrl', schedule_activation: 'admin_ctrl',
-    leagueadmin: 'league_legacy', direct_line: 'hr', channel_file: 'admin',
+    leagueadmin: 'league_legacy', direct_line: 'grv', channel_file: 'admin',
     config: 'admin_ctrl', verification: 'admin_ctrl_or_discord_admin',   // plan item 11: control channel required
     keep_alive: 'adventurer',   // plan item 9: players only (keeps the router's default refusal)
     league: 'league_player',    // plan item 14: League Players or the Admins role (/league create is the Adventurer exception below)
@@ -88,7 +88,7 @@ const COMMAND_DENIED = {
     anon_msg: '❌ This command can only be used by admins in the admin channel.',
     schedule_activation: '❌ This command can only be used by admins in the mod channel.',
     leagueadmin: '❌ You must be an admin or use this in the league admin channel.',
-    direct_line: '❌ Only HR can use this command.',
+    direct_line: '❌ Only the Grievance team can use this command.',
     verification: '❌ You don\'t have permission to run this.',
     league: LEAGUE_PLAYER_TEXT,
     // channel_file keeps the router's default text (undefined), like the game commands.
@@ -191,7 +191,7 @@ function commandGate(route) {
 // static permission inventory below. Writing a test for each is part of lifting its check (step 4).
 const BLIND_SPOTS = {
     'config:zz': { gate: 'admin_ctrl', file: 'features/config/buttons.js', policy: 'admin_ctrl' },
-    'dl:zz': { gate: 'hr', file: 'features/directLine/buttons.js', policy: 'hr' },
+    'dl:zz': { gate: 'grv', file: 'features/directLine/buttons.js', policy: 'grv' },
 };
 
 function assertGate(label, expected, gate) {
@@ -235,7 +235,7 @@ test('every handler file that makes its own auth.can check belongs to a route th
     // features/config/buttons and features/directLine/buttons call it; the snapshot cannot reach all of
     // them, so check the manifests directly.
     assert.equal(findCustomIdRoute(registry, 'button', 'config:x').gate, 'admin_ctrl');
-    assert.equal(findCustomIdRoute(registry, 'button', 'dl:x').gate, 'hr');
+    assert.equal(findCustomIdRoute(registry, 'button', 'dl:x').gate, 'grv');
     // The channelFile: button and modal moved into the router (policy 'cmd'), so they no longer record a gate.
 });
 

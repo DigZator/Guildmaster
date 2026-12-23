@@ -5,7 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { applyFilters, canSeeUnreleased, buildEmbed } = require('../features/games/listGamesHelper');
 
-const ROLE = { admin: testEnv.ADMINS_ROLE_ID, hr: testEnv.HR_ROLE_ID, cmd: testEnv.CMD_ROLE_ID };
+const ROLE = { admin: testEnv.ADMINS_ROLE_ID, grv: testEnv.GRV_ROLE_ID, cmd: testEnv.CMD_ROLE_ID };
 const CTRL = testEnv.GUILDMASTER_CTRL_CHANNEL_ID;
 const LEAGUE = testEnv.LEAGUE_ADMIN_CHANNEL_ID;
 const ELSEWHERE = '300000000000000999';
@@ -25,7 +25,7 @@ const WHO = {
     'nobody': [caller([]), false],
     'nobody in the control channel': [caller([], CTRL), false],
     'nobody in the league-admin channel': [caller([], LEAGUE), false],
-    'HR': [caller([ROLE.hr]), false],
+    'Grievance': [caller([ROLE.grv]), false],
     'CMD': [caller([ROLE.cmd]), false],
     'the Discord Administrator permission alone': [caller([], ELSEWHERE, true), false],
 };

@@ -12,14 +12,14 @@ const { isVerificationAdmin } = require('./helpers/legacy/verificationAdmin');
 const auth = require('../shared/auth');
 const { ROLE_VARS } = require('../core/roleVars');
 
-const ROLE = { admin: testEnv.ADMINS_ROLE_ID, hr: testEnv.HR_ROLE_ID, cmd: testEnv.CMD_ROLE_ID, clerk: CLERK, other: '200000000000000999' };
+const ROLE = { admin: testEnv.ADMINS_ROLE_ID, grv: testEnv.GRV_ROLE_ID, cmd: testEnv.CMD_ROLE_ID, clerk: CLERK, other: '200000000000000999' };
 const CTRL = testEnv.GUILDMASTER_CTRL_CHANNEL_ID;
 const LEAGUE = testEnv.LEAGUE_ADMIN_CHANNEL_ID;
 const ELSEWHERE = '300000000000000999';
 
 const roleSets = {
-    'no roles': [], admin: [ROLE.admin], hr: [ROLE.hr], cmd: [ROLE.cmd], clerk: [ROLE.clerk],
-    'admin+hr': [ROLE.admin, ROLE.hr], 'other only': [ROLE.other],
+    'no roles': [], admin: [ROLE.admin], grv: [ROLE.grv], cmd: [ROLE.cmd], clerk: [ROLE.clerk],
+    'admin+grv': [ROLE.admin, ROLE.grv], 'other only': [ROLE.other],
 };
 const places = {
     'control channel': { channel: { id: CTRL } },
@@ -95,11 +95,11 @@ test('policy "admin_or_discord_admin" answers exactly like isVerificationAdmin f
     }
 });
 
-test('"admin_or_discord_admin": the Admins role passes, Administrator alone passes, neither fails, and HR/CMD do not pass', () => {
+test('"admin_or_discord_admin": the Admins role passes, Administrator alone passes, neither fails, and Grievance/CMD do not pass', () => {
     const asRole = (roles, memberPermissions) => ({ member: { roles: { cache: roles.map(id => ({ id })) } }, channel: { id: ELSEWHERE }, memberPermissions });
     assert.equal(auth.can('admin_or_discord_admin', asRole([ROLE.admin])), true);
     assert.equal(auth.can('admin_or_discord_admin', asRole([], { has: () => true })), true);
-    assert.equal(auth.can('admin_or_discord_admin', asRole([ROLE.hr, ROLE.cmd], { has: () => false })), false);
+    assert.equal(auth.can('admin_or_discord_admin', asRole([ROLE.grv, ROLE.cmd], { has: () => false })), false);
     assert.equal(auth.can('admin_or_discord_admin', asRole([])), false);
     assert.equal(auth.can('admin_or_discord_admin', {}), false);
 });
@@ -118,7 +118,7 @@ test('policy "admin_ctrl_or_discord_admin" (plan item 11, /verification): Admini
     assert.equal(auth.can('admin_ctrl_or_discord_admin', as([ROLE.admin], ELSEWHERE)), false);   // the change: role alone is no longer enough
     assert.equal(auth.can('admin_ctrl_or_discord_admin', as([], ELSEWHERE, { has: () => true })), true);   // Administrator keeps passing anywhere
     assert.equal(auth.can('admin_ctrl_or_discord_admin', as([], CTRL)), false);   // the channel alone is not enough
-    assert.equal(auth.can('admin_ctrl_or_discord_admin', as([ROLE.hr, ROLE.cmd], CTRL, { has: () => false })), false);
+    assert.equal(auth.can('admin_ctrl_or_discord_admin', as([ROLE.grv, ROLE.cmd], CTRL, { has: () => false })), false);
 });
 
 test('the Discord Administrator permission never loosens a policy that does not declare it', () => {
@@ -141,7 +141,7 @@ test('policy "tlr_mod" answers exactly like isTlrMod', () => {
         assert.equal(auth.can('tlr_mod', interaction), isTlrMod(interaction.member), label);
     }
     assert.equal(auth.can('tlr_mod', { member: { roles: { cache: [{ id: ROLE.clerk }] } } }), true);
-    assert.equal(auth.can('tlr_mod', { member: { roles: { cache: [{ id: ROLE.hr }] } } }), false);
+    assert.equal(auth.can('tlr_mod', { member: { roles: { cache: [{ id: ROLE.grv }] } } }), false);
 });
 
 test('"open" lets everyone through, even an interaction with no member', () => {
@@ -150,9 +150,9 @@ test('"open" lets everyone through, even an interaction with no member', () => {
 });
 
 test('a role variable that is not set denies instead of matching everyone', () => {
-    const env = { ...process.env }; delete env.HR_ROLE_ID;
-    const interaction = { member: { roles: { cache: [{ id: undefined }, { id: ROLE.hr }] } }, channel: { id: ELSEWHERE } };
-    assert.equal(auth.can('hr', interaction, env), false);
+    const env = { ...process.env }; delete env.GRV_ROLE_ID;
+    const interaction = { member: { roles: { cache: [{ id: undefined }, { id: ROLE.grv }] } }, channel: { id: ELSEWHERE } };
+    assert.equal(auth.can('grv', interaction, env), false);
 });
 
 test('an unknown policy name throws instead of silently denying', () => {
@@ -188,7 +188,7 @@ test('every role a policy uses is registered in core/roleVars.js', () => {
 
 test('policies are frozen so nothing can loosen one at runtime', () => {
     assert.throws(() => { 'use strict'; auth.POLICIES.admin.combine = 'open'; }, TypeError);
-    assert.throws(() => { 'use strict'; auth.POLICIES.admin.who.push('HR_ROLE_ID'); }, TypeError);
+    assert.throws(() => { 'use strict'; auth.POLICIES.admin.who.push('GRV_ROLE_ID'); }, TypeError);
     assert.throws(() => { 'use strict'; auth.POLICIES.admin_or_discord_admin.permissions.push('ManageMessages'); }, TypeError);
 });
 

@@ -4,6 +4,7 @@ url.txt
 .env
 scripts/*
 !scripts/art-thread.js
+!scripts/migrate-hr-to-grv.js
 
 data/*
 !data/channels.js
