@@ -229,7 +229,7 @@ test('league downtime: the blueprints, the quotes and the id sequence still live
     const seen = [];
     const real = { read: fs.readFileSync, write: fs.writeFileSync, mkdir: fs.mkdirSync };
     fs.readFileSync = function (p, ...rest) {
-        if (typeof p === 'string' && p.endsWith('.json') && p.includes('downtime')) { seen.push(['read', p]); throw new Error('stubbed'); }
+        if (typeof p === 'string' && p.endsWith('.json') && p.includes('downtime')) { seen.push(['read', p]); throw Object.assign(new Error('stubbed'), { code: 'ENOENT' }); }
         return real.read.call(this, p, ...rest);
     };
     fs.writeFileSync = function (p, ...rest) {

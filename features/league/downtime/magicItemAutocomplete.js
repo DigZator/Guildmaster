@@ -1,5 +1,6 @@
 const { loadCatalogue, getComboCache } = require('../fiveEtools/catalogue');
 const { getBlueprintById } = require('./engine');
+const { prefixFirst } = require('../../../shared/utilities/rank');
 
 function formatChoice(item) {
     const name = `${item.name} (${item.rarity})`.slice(0, 100);
@@ -30,7 +31,7 @@ async function magicItemAutocomplete(interaction) {
         ? pool.filter(item => item.name.toLowerCase().includes(focused))
         : pool;
 
-    await interaction.respond(matches.slice(0, 25).map(formatChoice));
+    await interaction.respond(prefixFirst(matches, focused, item => item.name).slice(0, 25).map(formatChoice));
 }
 
 module.exports = { magicItemAutocomplete };

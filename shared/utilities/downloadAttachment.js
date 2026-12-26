@@ -18,7 +18,8 @@ function downloadAttachment(
     { 
         maxBytes = DEFAULT_MAX_BYTES,   // Maximum size of attachment allowed
         redirects = 3,                  // Maximum number of redirects to follow
-        timeoutMs = 0                   // Timeout in milliseconds (0 means no timeout)
+        timeoutMs = 0,                  // Idle timeout in milliseconds (0 means no timeout)
+        deadlineMs = 5 * 60 * 1000      // Longest one request may take in total
     } = {}) {
     return new Promise((resolve, reject) => {
         // Cleanup partial output on failure
@@ -36,7 +37,7 @@ function downloadAttachment(
                 if (redirects <= 0) return reject(new Error('Too many redirects'));
                 // Resolve relative location headers against the current URL
                 const next = new URL(res.headers.location, url).toString();
-                return downloadAttachment(next, dest, { maxBytes, redirects: redirects - 1, timeoutMs }).then(resolve, reject);
+                return downloadAttachment(next, dest, { maxBytes, redirects: redirects - 1, timeoutMs, deadlineMs }).then(resolve, reject);
             }
 
             // Anything other than 200 IJ us treated as a failed download
@@ -71,6 +72,9 @@ function downloadAttachment(
 
         // Abort the request id it stalls longer than configured timeout
         if (timeoutMs) req.setTimeout(timeoutMs, () => req.destroy(new Error('Download timed out')));
+        // The idle timeout does not stop a transfer that trickles, so also limit the total time
+        const deadline = setTimeout(() => req.destroy(new Error('Download timed out')), deadlineMs);
+        req.on('close', () => clearTimeout(deadline));
         // Handle connection-level errors
         req.on('error', fail);
     });

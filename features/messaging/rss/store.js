@@ -28,12 +28,14 @@ function removeFeed(query) {
     return { success: true, removed };
 }
 
-function updateFeed(url, { lastPostTitle, lastPostUnix }) {
+function updateFeed(url, { lastPostTitle, lastPostUnix, postedLinks, seenUndated }) {
     const feeds = getFeeds();
     const feed  = feeds.find(f => f.url === url);
     if (!feed) return;
     feed.lastPostTitle = lastPostTitle;
     feed.lastPostUnix  = lastPostUnix;
+    feed.postedLinks   = postedLinks;
+    feed.seenUndated   = seenUndated;
     saveFeeds(feeds);
 }
 

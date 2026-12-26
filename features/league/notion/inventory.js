@@ -1,5 +1,6 @@
 const { todayISTDateString } = require('../../../shared/utilities/dateFormat');
 const { notion, DB, queryAllPages } = require('./core');
+const { afterWrite } = require('../../../shared/data-access/swrCache');
 
 // ─── league_inventory ────────────────────────────────────────────────────────
 async function createInventoryItem(opts) {
@@ -39,10 +40,10 @@ async function createInventoryItem(opts) {
   if (status)          		properties['Status'] 		= { select: { name: status } };
   if (notes) 				properties['Notes'] 		= { rich_text: [{ text: { content: notes } }] };
 
-  return notion.pages.create({
+  return afterWrite(notion.pages.create({
     parent: { data_source_id: DB.inventory },
     properties,
-  });
+  }));
 }
 
 async function getCharacterInventory(characterPageId) {
@@ -67,23 +68,23 @@ async function destroyAllCharacterItems(characterPageId) {
 
   await Promise.all(
     items.map((item) =>
-      notion.pages.update({
+      afterWrite(notion.pages.update({
         page_id: item.id,
         properties: {
           'Status': { select: { name: 'Destroyed' } },
         },
-      })
+      }))
     )
   );
 }
 
 async function setItemStatus(itemPageId, status) {
-  return notion.pages.update({
+  return afterWrite(notion.pages.update({
     page_id: itemPageId,
     properties: {
       'Status': { select: { name: status } },
     },
-  });
+  }));
 }
 
 module.exports = {

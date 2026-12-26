@@ -11,14 +11,14 @@ module.exports = async (interaction) => {
         return;
     }
 
+    await interaction.deferReply({ flags: EPHEMERAL });
+
     const games = await getCachedGames();
     const game = games?.find(g => g.uid === gameUID);
     if (!game) {
-        await interaction.reply({ content: '❌ Game not found.', flags: EPHEMERAL });
+        await interaction.editReply({ content: '❌ Game not found.' });
         return;
     }
-
-    await interaction.deferReply({ flags: EPHEMERAL });
 
     try {
         const totalSeats = game.totalSeats ?? 4;

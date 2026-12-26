@@ -9,4 +9,6 @@ module.exports = {
     // The routes (policy, handler) of the three league commands and the league buttons, modals and selects. Loaded on first
     // use, because it loads the handlers and the exports above must stay light.
     get manifest() { return require('./manifest'); },
+    // Cached lists for autocomplete; index.js loads them once the bot is ready.
+    get suggestions() { return require('./suggestions'); },
 };

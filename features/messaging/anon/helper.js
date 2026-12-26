@@ -42,7 +42,7 @@ async function saveAttachments(attachments, existingCount = 0) {
         const ext = /^\.[a-z0-9]{1,8}$/i.test(rawExt) ? rawExt : '.png';
         const dest = path.join(TEMP_DIR, `anon_${Date.now()}_${fileCounter++}${ext}`);
         try {
-            await downloadAttachment(att.url, dest, { maxBytes: MAX_FILE_BYTES });
+            await downloadAttachment(att.url, dest, { maxBytes: MAX_FILE_BYTES, timeoutMs: 20000, deadlineMs: 60000 });
             paths.push(dest);
         } catch (err) {
             console.error(`[anon_msg] Failed to download attachment "${att.name}":`, err.message);

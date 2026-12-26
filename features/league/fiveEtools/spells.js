@@ -1,3 +1,4 @@
+const { prefixFirst } = require('../../../shared/utilities/rank');
 const { statePath } = require('../../../shared/data-access/paths');
 const fs = require('fs');
 const path = require('path');
@@ -90,12 +91,11 @@ function searchSpells(query, { level = null, limit = 25 } = {}) {
     const q = (query ?? '').toLowerCase();
     const results = [];
     for (const spell of loadSpells().spells ?? []) {
-        if (results.length >= limit) break;
         if (level != null && spell.level !== level) continue;
         if (q && !spell.name.toLowerCase().includes(q)) continue;
         results.push(spell);
     }
-    return results;
+    return prefixFirst(results, q, spell => spell.name).slice(0, limit);
 }
 
 function getSpellsMeta() {

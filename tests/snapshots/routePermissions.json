@@ -682,7 +682,7 @@
           "nobody@ctrl-channel",
           "nobody@league-channel"
         ],
-        "botChannelAdmin=true | ❌ Game not found.": [
+        "botChannelAdmin=true | (deferReply)": [
           "admins-role@ctrl-channel"
         ]
       }
@@ -941,7 +941,7 @@
           "nobody@ctrl-channel",
           "nobody@league-channel"
         ],
-        "league_player=true | Could not reach the database right now. Please try again in a moment.": [
+        "league_player=true | (deferReply)": [
           "admins-role",
           "player-roles",
           "league-player-only",
@@ -1051,7 +1051,7 @@
           "nobody@ctrl-channel",
           "nobody@league-channel"
         ],
-        "league_player=true | ❌ Could not reach the database. Please try again.": [
+        "league_player=true | (deferReply)": [
           "admins-role",
           "player-roles",
           "league-player-only",

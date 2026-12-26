@@ -89,7 +89,16 @@ function applyEnvFallbacks(type) {
 }
 
 function loadTicketTypes() {
-    return typesStore.load().map(applyEnvFallbacks);
+    let types;
+    try {
+        types = typesStore.load();
+    } catch (err) {
+        if (err.code !== 'STORE_DAMAGED') throw err;
+        // Read at startup, so a damaged file must not stop the bot. Changes are still refused until it is restored.
+        console.error(err.message);
+        types = DEFAULT_TICKET_TYPES;
+    }
+    return types.map(applyEnvFallbacks);
 }
 
 // Runs at load so data/ticketTypes.json is created with the defaults on first boot.

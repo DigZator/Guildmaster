@@ -45,12 +45,13 @@ module.exports = async (interaction, client) => {
     const sub = interaction.options.getSubcommand();
 
     if (sub === 'add') {
+        await interaction.deferReply({ flags: EPHEMERAL });
         const uid = interaction.options.getString('game');
         const games = await getCachedGames();
         const game = games.find(g => g.uid === uid);
 
         if (!game) {
-            await interaction.reply({ content: '❌ Game not found.', flags: EPHEMERAL });
+            await interaction.editReply({ content: '❌ Game not found.' });
             return;
         }
 
@@ -62,12 +63,12 @@ module.exports = async (interaction, client) => {
         const added = addToQueue(game, interaction.user.id);
 
         if (added === 'custom_form') {
-            await interaction.reply({ content: `⚠️ **${game.title}** has a custom registration form and cannot be added to the activation scheduler.`, flags: EPHEMERAL });
+            await interaction.editReply({ content: `⚠️ **${game.title}** has a custom registration form and cannot be added to the activation scheduler.` });
             return;
         }
 
         if (!added) {
-            await interaction.reply({ content: `⚠️ **${game.title}** is already in the queue.`, flags: EPHEMERAL });
+            await interaction.editReply({ content: `⚠️ **${game.title}** is already in the queue.` });
             return;
         }
 
@@ -77,7 +78,7 @@ module.exports = async (interaction, client) => {
         }
         reply += `\n${buildQueueSummary(getQueue())}`;
 
-        await interaction.reply({ content: reply, flags: EPHEMERAL });
+        await interaction.editReply({ content: reply });
 
         const ctrlChannel = GUILDMASTER_CTRL_CHANNEL_ID ? interaction.guild.channels.cache.get(GUILDMASTER_CTRL_CHANNEL_ID) : null;
         if (ctrlChannel) {
@@ -177,7 +178,9 @@ module.exports = async (interaction, client) => {
         if (!outcome?.ran) {
             result = outcome?.reason === 'no_ctrl_channel'
                 ? '❌ Control channel not found — the activation job did not run.'
-                : '⚠️ Nothing was run.';
+                : outcome?.reason === 'already_running'
+                    ? '⏳ An activation run is already in progress.'
+                    : '⚠️ Nothing was run.';
         } else {
             result = `✅ Done — activated: **${outcome.activated}**, already active: **${outcome.skipped}**, failed: **${outcome.failed}**.\n`
                 + (announce ? 'Announcement posted for any newly activated games.' : '🔕 Announcement skipped.')

@@ -1,6 +1,7 @@
 const notion = require('../../../shared/notion/client');
 const client = require('../../../client');
 const { reportError } = require('../../../shared/utilities/errorReporter');
+const { afterWrite } = require('../../../shared/data-access/swrCache');
 
 
 const DB = {
@@ -70,10 +71,10 @@ function withPageLock(pageId, fn) {
 // ─── helper ───────────────────────────────────────────────────────
 
 async function updatePageProperty(pageId, properties) {
-	return await notion.pages.update({
+	return await afterWrite(notion.pages.update({
 		page_id: pageId,
 		properties,
-	});
+	}));
 }
 
 async function getPageById(pageId) {

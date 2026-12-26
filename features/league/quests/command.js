@@ -5,13 +5,14 @@ const {
     getQuestById,
     createQuestEntryWithUniqueId,
     getQuestItemNames,
-    queryActiveQuests,
     queryRecentQuests,
 } = require('../notion');
-const { getCachedGames } = require('../../../shared/data-access/cache');
+const { getCachedGames, peekCachedGames } = require('../../../shared/data-access/cache');
 const { addAction } = require('../pendingActions');
 const { sendAdminLog } = require('../adminLog');
 const questDrafts = require('./drafts');
+const { activeQuestPages } = require('../suggestions');
+const { prefixFirst } = require('../../../shared/utilities/rank');
 const { buildByCharacterEmbed } = require('./reportEmbed');
 const { roleId } = require('../../../shared/auth');
 
@@ -57,10 +58,11 @@ async function getQuestSummary(questId) {
 
 async function questLinkAutocomplete(interaction) {
     const focused   = interaction.options.getFocused().toLowerCase();
-    const allGames  = await getCachedGames();
-    const filtered  = allGames
+    const allGames  = peekCachedGames();
+    const matches   = [...allGames]
         .sort((a, b) => new Date(b.createdTime) - new Date(a.createdTime))
-        .filter(g => g.title.toLowerCase().includes(focused))
+        .filter(g => g.title.toLowerCase().includes(focused));
+    const filtered  = prefixFirst(matches, focused, g => g.title)
         .slice(0, 25)
         .map(g => ({
             name: `${g.title.trim()} (${g.type} | ${g.date})`,
@@ -72,15 +74,9 @@ async function questLinkAutocomplete(interaction) {
 async function dashboardQuestAutocomplete(interaction) {
     const focused = interaction.options.getFocused().toLowerCase();
 
-    let response;
-    try {
-        response = await queryActiveQuests();
-    } catch (err) {
-        console.error('[leaguedm dashboard autocomplete] Notion error:', err);
-        return interaction.respond([]);
-    }
+    const pages = await activeQuestPages();
 
-    const choices = response.results
+    const choices = prefixFirst(pages, focused, p => p.properties['Adventure Name']?.title?.[0]?.plain_text)
         .map(page => ({
             questId: page.properties['Quest ID']?.rich_text?.[0]?.plain_text ?? '',
             adventureName: page.properties['Adventure Name']?.title?.[0]?.plain_text ?? 'Unknown',

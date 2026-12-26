@@ -1,5 +1,5 @@
 const { getCachedGames, invalidateCache } = require('../../../shared/data-access/cache');
-const { getQueue, claimRunForDate, releaseRunForDate, claimReminderForDate, completeQueueEntries, getLastRunDate } = require('./activationQueue');
+const { getQueue, claimRunForDate, releaseRunForDate, claimReminderForDate, completeQueueEntries, getLastRunDate, finishRun } = require('./activationQueue');
 const { updateGameProperties } = require('../../../shared/notion/games');
 const { reportError } = require('../../../shared/utilities/errorReporter');
 const { istDateStr, istTimeOnDayMs, toDiscordTimestamp, crossedDailyTime } = require('../istTime');
@@ -8,6 +8,7 @@ const { QUEST_BOARD_CHANNEL_ID, GUILDMASTER_CTRL_CHANNEL_ID, BOT_DEBUGGING_CHANN
 const QUEST_BOARD_ID = process.env.DEV_MODE === 'true' ? BOT_DEBUGGING_CHANNEL_ID : QUEST_BOARD_CHANNEL_ID;
 const { DEFAULT_REGISTRATION_LINK } = require('../registrationConstants');
 const { getRoleMention } = require('../announcementHelper');
+const { track } = require('../../../shared/health/shutdown');
 
 const ACTIVATION_MAX_ATTEMPTS = 2;                      // the first run plus one retry
 const ACTIVATION_RETRY_DELAY_MS = 10 * 60 * 1000;
@@ -92,7 +93,7 @@ function scheduleActivationRetry({ attempt, cutoffMs }) {
     }, ACTIVATION_RETRY_DELAY_MS);
 }
 
-async function runActivationJob({ force = false, attempt = 1, cutoffMs = null, announce = true } = {}) {
+async function activationJob({ force = false, attempt = 1, cutoffMs = null, announce = true } = {}) {
     const startedAt = Date.now();
     const data = getQueue();
     const entries = cutoffMs ? data.queue.filter(e => e.addedAt * 1000 <= cutoffMs) : [...data.queue];
@@ -218,6 +219,8 @@ async function runActivationJob({ force = false, attempt = 1, cutoffMs = null, a
         }
     }
 
+    finishRun();
+
     return {
         ran: true,
         activated: results.processed.length,
@@ -227,7 +230,23 @@ async function runActivationJob({ force = false, attempt = 1, cutoffMs = null, a
     };
 }
 
+let activating = false;
+// One activation at a time: a manual run must not overlap the timed one
+const runActivationJob = track(async (options) => {
+    if (activating) return { ran: false, reason: 'already_running' };
+    activating = true;
+    try { return await activationJob(options); } finally { activating = false; }
+});
+
 function tick() {
+    // A throw inside a timer would end the process
+    try { runTick(); } catch (e) {
+        console.error('[Scheduler] Tick failed:', e);
+        reportError(botClient, /** @type {any} */ ({ scope: '[Scheduler]', message: 'Tick failed', error: e }));
+    }
+}
+
+function runTick() {
     const data = getQueue();
     const nowMs = Date.now();
 
@@ -252,10 +271,17 @@ async function runStartupCheck(client) {
         return;
     }
 
-    const data = getQueue();
-    if (data.queue.length === 0) return;
-
+    let data = getQueue();
     const now = Date.now();
+
+    // A run that never finished: allow it to run again, and say what may be missing
+    if (data.runningDate) {
+        releaseRunForDate(data.runningDate, null);
+        finishRun();
+        await sendToCtrl('⚠️ The last activation run was interrupted. Any game it had already activated may be **missing its quest-board announcement** — please check.', 'the interrupted-run warning');
+        data = getQueue();
+    }
+    if (data.queue.length === 0) return;
     const activateAtMs = istTimeOnDayMs(data.activationTime, now);
 
     if (now >= activateAtMs) {
@@ -278,7 +304,13 @@ async function runStartupCheck(client) {
 
 function init(client) {
     client.once('clientReady', async () => {
-        await runStartupCheck(client);
+        try {
+            await runStartupCheck(client);
+        } catch (e) {
+            // A failed check must not stop the daily timer from starting
+            console.error('[Scheduler] Startup check failed:', e);
+            await reportError(client, { scope: '[Scheduler]', message: 'Startup check failed', error: e });
+        }
         setInterval(tick, 60 * 1000);
         console.log('[Scheduler] Started.');
     });

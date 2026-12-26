@@ -1,3 +1,5 @@
+const { activeCharacter } = require('../suggestions');
+const { withinTime } = require('../../../shared/utilities/withinTime');
 const {
     EmbedBuilder,
     ActionRowBuilder,
@@ -210,8 +212,11 @@ async function handleSwitchButton(interaction) {
 
 // ─── Edit Character Details ────────────────────────────────────────────────
 
+const FORM_WAIT_MS = 1800;
+
 async function handleEditButton(interaction) {
-    const character = await getActiveCharacter(interaction.user.id).catch(() => null);
+    const live = getActiveCharacter(interaction.user.id).catch(() => null);
+    const character = await withinTime(live, FORM_WAIT_MS, () => activeCharacter(interaction.user.id));
     if (!character) {
         return interaction.reply({ content: 'You do not have an active character. Use /league create to register one.', flags: EPHEMERAL });
     }
@@ -263,14 +268,14 @@ async function handleSetArtButton(interaction, client) {
         });
     }
 
+    await interaction.deferReply({ flags: EPHEMERAL });
     const character = await getActiveCharacter(interaction.user.id).catch(() => null);
     if (!character) {
-        return interaction.reply({ content: 'You do not have an active character. Use /league create to register one.', flags: EPHEMERAL });
+        return interaction.editReply({ content: 'You do not have an active character. Use /league create to register one.' });
     }
 
-    await interaction.reply({
+    await interaction.editReply({
         content: 'Upload your character art as an image attachment in this channel within 5 minutes, or type "cancel" to cancel.',
-        flags: EPHEMERAL,
     });
 
     const filter = m => m.author.id === interaction.user.id;

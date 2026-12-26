@@ -399,7 +399,14 @@ async function rerun(client, interaction, jobId) {
 }
 
 // ─── Reminders and recovery ─────────────────────────────────────────────────
+let reminding = false;
 async function sendReminders(client) {
+    if (reminding) return;
+    reminding = true;
+    try { await sendDueReminders(client); } finally { reminding = false; }
+}
+
+async function sendDueReminders(client) {
     const now = Date.now();
     for (const job of jobsStore.listJobs()) {
         if (job.phase !== PHASES.review || job.failed) continue;
@@ -463,7 +470,7 @@ async function recoverJobs(client) {
 function init(client) {
     client.once('clientReady', () => {
         recoverJobs(client).catch(err => console.error('[channelFileReview] Recovery failed:', err));
-        setInterval(() => sendReminders(client).catch(() => {}), REMINDER_CHECK_MS).unref();
+        setInterval(() => sendReminders(client).catch(err => console.error('[channelFileReview] Reminders failed:', err.message)), REMINDER_CHECK_MS).unref();
     });
 }
 

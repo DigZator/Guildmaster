@@ -17,6 +17,19 @@ const { approveQuestLink, approveQuestComplete, approveQuestCancel } = require('
 const { getBlueprint, nextDtaId, getBlueprintById, resolveCostFromUID, applyDowntimeOutput } = require('../../downtime/engine');
 const { sendAdminLog } = require('../../adminLog');
 const { EPHEMERAL } = require('../../../../shared/utilities/ephemeral');
+const { tryAcquire, release } = require('../../../../shared/utilities/interactionLock');
+const { track } = require('../../../../shared/health/shutdown');
+const { isSafeToRetry } = require('../../../../shared/notion/retryPolicy');
+
+async function applyOnce(entry, write) {
+    updateById(entry.id, a => { a.applying = new Date().toISOString(); });
+    try {
+        return await write();
+    } catch (err) {
+        if (!err.partlyApplied && isSafeToRetry(err)) updateById(entry.id, a => { delete a.applying; });
+        throw err;
+    }
+}
 
 // ─── /leagueadmin approve ─────────────────────────────────────────────────────
 async function handleApprove(interaction, client) {
@@ -26,15 +39,25 @@ async function handleApprove(interaction, client) {
     const results = [];
 
     for (const id of ids) {
-        const entry = getById(id);
-        if (!entry) {
-            results.push(`❌ \`${id}\` — not found.`);
+        if (!tryAcquire(`approval:${id}`)) {
+            results.push(`⏳ \`${id}\` — someone else is handling this right now.`);
             continue;
         }
-
         try {
+            const entry = getById(id);
+            if (!entry) {
+                results.push(`❌ \`${id}\` — not found.`);
+                continue;
+            }
+
+            if (entry.applying) {
+                updateById(id, a => { delete a.applying; });
+                results.push(`⚠️ \`${id}\` — an earlier approval stopped partway, so it may already be applied. Check Notion, then approve again to apply it, or \`/leagueadmin clear\` it.`);
+                continue;
+            }
+
             if (entry.type === 'reputation') {
-	            await adjustCharacterNumber(entry.target.characterPageId, 'Reputation Points', entry.payload.amount);
+	            await applyOnce(entry, () => adjustCharacterNumber(entry.target.characterPageId, 'Reputation Points', entry.payload.amount));
 	            removeById(id);
 	            try {
 	                await sendAdminLog(interaction.guild, new EmbedBuilder()
@@ -59,10 +82,15 @@ async function handleApprove(interaction, client) {
 	        }
 
             if (entry.type === 'gold') {
-	            await adjustCharacterNumber(entry.target.characterPageId, 'Gold', entry.payload.amount);
-	            if (entry.quest?.questPageId) {
-	                await adjustCharacterNumber(entry.quest.questPageId, 'Gold Awarded', entry.payload.amount);
-	            }
+	            await applyOnce(entry, async () => {
+                    await adjustCharacterNumber(entry.target.characterPageId, 'Gold', entry.payload.amount);
+                    if (!entry.quest?.questPageId) return;
+                    try {
+                        await adjustCharacterNumber(entry.quest.questPageId, 'Gold Awarded', entry.payload.amount);
+                    } catch (err) {
+                        throw Object.assign(err, { partlyApplied: true });
+                    }
+                });
 	            removeById(id);
 	            try {
 	                await sendAdminLog(interaction.guild, new EmbedBuilder()
@@ -93,7 +121,9 @@ async function handleApprove(interaction, client) {
                     continue;
                 }
 
-                const result = await applyMilestones(client, interaction.guild, character, entry.target.characterName, entry.payload.amount);
+                // several writes: any failure partway leaves the mark in place
+                const result = await applyOnce(entry, () => applyMilestones(client, interaction.guild, character, entry.target.characterName, entry.payload.amount)
+                    .catch(err => { throw Object.assign(err, { partlyApplied: true }); }));
                 removeById(id);
                 const { currentLevel, newLevel, milestonesConsumed, milestonesRemaining, levelUps } = result;
 
@@ -127,12 +157,12 @@ async function handleApprove(interaction, client) {
 
             if (entry.type === 'item') {
 	            const { itemName, type, subtype, rarity, itemValue, source, notes } = entry.payload;
-	            const page = await createInventoryItem({
+	            const page = await applyOnce(entry, () => createInventoryItem({
 	                itemName, type, subtype, rarity, itemValue, source, notes,
 	                characterPageId: entry.target.characterPageId,
 	                sourceQuestId: entry.quest?.questPageId ?? null,
 	                status: 'Owned',
-	            });
+	            }));
 	            removeById(id);
 	            try {
 	                await sendAdminLog(interaction.guild, new EmbedBuilder()
@@ -159,14 +189,14 @@ async function handleApprove(interaction, client) {
 
             
             if (entry.type === 'quest-link') {
-                const { questId } = await approveQuestLink(entry, interaction);
+                const { questId } = await applyOnce(entry, () => approveQuestLink(entry, interaction));
                 results.push(`✅ \`${id}\` — **${entry.payload.adventureName}** linked. Quest ID: \`${questId}\``);
                 removeById(id);
                 continue;
             }
             
             if (entry.type === 'quest-complete') {
-                const summary = await applyReportLines(entry, { client, guild: interaction.guild });
+                const summary = await applyReportLines(entry, { client, guild: interaction.guild, save: () => updateById(id, () => entry) });
                 updateById(id, () => entry);
 
                 if (summary.allResolved) {
@@ -175,7 +205,7 @@ async function handleApprove(interaction, client) {
                         ? appliedLines.map(l => `**${l.characterName}** — ${l.type}: ${l.applyResult}`).join('\n')
                         : 'None';
 
-                    await approveQuestComplete(entry, interaction, { appliedLinesText });
+                    await applyOnce(entry, () => approveQuestComplete(entry, interaction, { appliedLinesText }));
                     removeById(id);
                     results.push(`✅ \`${id}\` — **${entry.quest.questName}** completed, ${appliedLines.length} reward line(s) applied.`);
                 } else {
@@ -208,14 +238,14 @@ async function handleApprove(interaction, client) {
             }
 
             if (entry.type === 'quest-cancel') {
-                await approveQuestCancel(entry, interaction);
+                await applyOnce(entry, () => approveQuestCancel(entry, interaction));
                 results.push(`✅ \`${id}\` — **${entry.quest.questName}** cancelled.`);
                 removeById(id);
                 continue;
             }
 
             if (entry.type === 'quest-report') {
-                const summary = await applyReportLines(entry, { client, guild: interaction.guild });
+                const summary = await applyReportLines(entry, { client, guild: interaction.guild, save: () => updateById(id, () => entry) });
                 updateById(id, () => entry);
 
                 const skippedNote = summary.skipped.length > 0
@@ -277,12 +307,12 @@ async function handleApprove(interaction, client) {
 
                 const dtaId = nextDtaId();
                 try {
-                    await createDowntimeProgress({
+                    await applyOnce(entry, () => createDowntimeProgress({
                         dtaId, activityId: key, activityName: blueprint.name, characterPageId: entry.target.characterPageId,
                         activityType: blueprint.category, daysRequired: cost.daysRequired,
                         daysInvested: 0, goldRequired: cost.gpTotal, goldInvested: 0, paramValue: cost.tierValue,
                         quantity: quantity ?? 1, spellName: entry.payload.spellName ?? null, itemChoice: entry.payload.itemChoice ?? null,
-                    });
+                    }));
                 } catch (err) {
                     console.error(`[leagueadmin approve] Notion error creating downtime progress for ${id}:`, err);
                     results.push(`❌ \`${id}\` — failed to create the downtime activity. Please try again.`);
@@ -316,10 +346,10 @@ async function handleApprove(interaction, client) {
                 const blueprint = activityId ? getBlueprint(activityId) : null;
                 if (blueprint?.output) {
                     try {
-                        outputResult = await applyDowntimeOutput({
+                        outputResult = await applyOnce(entry, () => applyDowntimeOutput({
                             output: blueprint.output, characterPageId: entry.target.characterPageId, activityName, tierValue,
                             quantity, spellName, itemChoice, sourceQuestId: null,
-                        }, leagueNotion, interaction.client, interaction.guild);
+                        }, leagueNotion, interaction.client, interaction.guild));
                     } catch (err) {
                         console.error(`[leagueadmin approve] Failed to apply downtime output for ${id}:`, err);
                     }
@@ -350,6 +380,8 @@ async function handleApprove(interaction, client) {
         } catch (err) {
             console.error(`[leagueadmin approve] Error applying action ${id}:`, err);
             results.push(`❌ \`${id}\` — error applying, skipped. Check logs.`);
+        } finally {
+            release(`approval:${id}`);
         }
     }
 
@@ -357,5 +389,5 @@ async function handleApprove(interaction, client) {
 }
 
 module.exports = {
-    handleApprove,
+    handleApprove: track(handleApprove),
 };

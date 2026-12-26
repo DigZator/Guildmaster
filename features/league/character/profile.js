@@ -51,24 +51,25 @@ async function showProfile(interaction) {
 	const targetUser = interaction.options.getUser('user') ?? interaction.user;
 	const isOwnProfile = targetUser.id === interaction.user.id;
 	
+	// The profile is public; the two "not available" answers are only for the person asking
+	await interaction.deferReply();
+	const privately = async (content) => {
+		await interaction.deleteReply();
+		return interaction.followUp({ content, flags: EPHEMERAL });
+	};
+
 	let existingCharacter;
 	try {
 		existingCharacter = await getActiveCharacter(targetUser.id);
 	} catch (err) {
 		console.error('[league profile] Notion error during pre-check:', err);
-		return interaction.reply({
-			content: `Could not reach the database right now. Please try again in a moment.`,
-			flags: EPHEMERAL,
-		});
+		return privately('Could not reach the database right now. Please try again in a moment.');
 	}
 
 	if (!existingCharacter) {
-		return interaction.reply({
-			content: isOwnProfile
+		return privately(isOwnProfile
 			? `You do not have an active character. If you wish to create one, make a thread in **#character-profiles** and use the \`/league create\` command.`
-			: `**${targetUser.displayName}** does not have an active character.`,
-			flags: EPHEMERAL,
-		});
+			: `**${targetUser.displayName}** does not have an active character.`);
 	}
 
 	const p = existingCharacter.properties;
@@ -92,7 +93,7 @@ async function showProfile(interaction) {
 
 	if (charArtURL) profileEmbed.setThumbnail(charArtURL);
 
-	return interaction.reply({ embeds: [profileEmbed] });
+	return interaction.editReply({ embeds: [profileEmbed] });
 }
 
 // ─── /league setart ─────────────────────────────────────────────────────────

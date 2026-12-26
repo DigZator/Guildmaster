@@ -5,6 +5,7 @@ url.txt
 scripts/*
 !scripts/art-thread.js
 !scripts/migrate-hr-to-grv.js
+!scripts/monitor.js
 
 data/*
 !data/channels.js
@@ -29,3 +30,7 @@ npm-debug.log*
 # OS files
 .DS_Store
 Thumbs.db
+
+data/heartbeat.json
+data/backups/
+state/backups/

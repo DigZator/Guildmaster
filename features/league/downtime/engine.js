@@ -184,7 +184,12 @@ function getBlueprintById(UID) {
 
 function nextDtaId() {
     let used = [];
-    try { used = JSON.parse(fs.readFileSync(SEQUENCE_PATH, 'utf8')).used; } catch {}
+    try {
+        used = JSON.parse(fs.readFileSync(SEQUENCE_PATH, 'utf8')).used;
+    } catch (err) {
+        // Only a missing file means "none used yet": a damaged one must not be overwritten, or IDs would repeat
+        if (err.code !== 'ENOENT') throw err;
+    }
     const usedSet = new Set(used);
     let n = 0;
     while (usedSet.has(n.toString(16).toUpperCase().padStart(4, '0'))) n++;

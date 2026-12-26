@@ -135,6 +135,7 @@ test('quest notion: the dashboard autocomplete asks for active quests, newest fi
 
 test('quest notion: a Notion error in the dashboard autocomplete offers nothing and logs the same line', async () => {
     reset(); queryFail = new Error('boom');
+    require('../shared/data-access/swrCache').resetAll();   // nothing cached yet
     const logged = []; const realErr = console.error; console.error = (...a) => logged.push(a);
     try { const i = fakeInteraction(); await api.command.dashboardQuestAutocomplete(i); assert.deepEqual(i.replies, [[]]); }
     finally { console.error = realErr; }

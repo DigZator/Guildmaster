@@ -1,11 +1,10 @@
-const { getCachedGames } = require('../../../shared/data-access/cache');
+const { peekCachedGames } = require('../../../shared/data-access/cache');
 const { getQueue } = require('./activationQueue');
 
-// Autocomplete of /schedule_activation: games not yet activated for `add`, the queued games for `remove`.
 async function scheduleActivationAutocomplete(interaction) {
     const sub = interaction.options.getSubcommand();
     const focused = interaction.options.getFocused().toLowerCase();
-    const games = await getCachedGames();
+    const games = peekCachedGames();
 
     if (sub === 'add') {
         const filtered = games

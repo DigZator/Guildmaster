@@ -15,7 +15,6 @@ process.on('unhandledRejection', (error) => {
 // Logs a synchronous crash and shuts down; returns nothing.
 process.on('uncaughtException', (error) => {
     console.error('Uncaught exception:', error);
-    // Process state is unreliable after an uncaught exception, so exit instead of continuing
     process.exit(1);
 });
 
@@ -27,8 +26,6 @@ process.on('error', (error) => {
 // ─── Boot ───
 
 require('./core/roleVars').report();
-
-// Installs the router and starts every feature's own listeners, schedulers and watchers (manifest `init`).
 require('./core/boot')(client);
 
 // ─── Login and cache ───
@@ -37,7 +34,22 @@ const token = process.env.DISCORD_TOKEN; // Bot auth token used by client.login
 
 const { refreshCache } = require('./shared/data-access/cache'); // Loads shared data into the in-memory cache
 
-// Warms the cache once the client is ready, so handlers don't hit an empty cache; returns whatever refreshCache returns.
-client.once('clientReady', () => refreshCache());
+// Warms the cache once the client is ready
+client.once('clientReady', () => {
+    league.suggestions.start();
+    return refreshCache();
+});
 
-client.login(token);
+const league = require('./features/league');
+const { startHealth } = require('./shared/health/health');
+const { shutdown } = require('./shared/health/shutdown');
+const { startBackups } = require('./shared/data-access/backups');
+startHealth(client);
+startBackups(client);
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => shutdown(0, client));
+
+// Exit on a failed login so pm2 restarts the bot
+client.login(token).catch((error) => {
+    console.error('Discord login failed, exiting:', error);
+    process.exit(1);
+});

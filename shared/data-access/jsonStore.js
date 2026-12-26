@@ -22,7 +22,17 @@ function createJsonStore(filePath, defaultValue = []) {
         if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
     }
 
-    // Loads the JSON data from the file, or returns the default value if the file is missing or malformed
+    // Returns the parsed file, or throws if it exists but cannot be read. A damaged file is never treated as empty.
+    function read() {
+        try {
+            return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+        } catch (err) {
+            const error = Object.assign(new Error(`[jsonStore] ${filePath} is damaged or unreadable (${err.message}). Restore it from the backups folder.`), { code: 'STORE_DAMAGED' });
+            throw error;
+        }
+    }
+
+    // Loads the JSON data from the file. A missing file is created with the default value.
     function load() {
         ensureDir();
 
@@ -32,22 +42,17 @@ function createJsonStore(filePath, defaultValue = []) {
             return initial;
         }
 
-        // Read and parse the JSON file, handling errors
-        try {
-            const raw = fs.readFileSync(filePath, 'utf8');
-            return JSON.parse(raw);
-        } catch (err) {
-            console.error(`[jsonStore] ${filePath} is missing or malformed, using default value:`, err.message);
-            return cloneDefault();
-        }
+        return read();
     }
 
     // Saves the JSON data to the file, using a temporary file to avoid corruption
     function save(data) {
         ensureDir();
+        if (fs.existsSync(filePath)) read();   // refuse to overwrite a damaged file
         const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
         try {
-            fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf8');
+            // Flush to disk before the rename, so a power cut cannot leave an empty file behind
+            fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), { encoding: 'utf8', flush: true });
             fs.renameSync(tmpPath, filePath);
         } catch (err) {
             console.error(`[jsonStore] Failed to write ${filePath}:`, err.message);

@@ -1,5 +1,6 @@
 const { todayISTDateString } = require('../../../shared/utilities/dateFormat');
 const { notion, DB, withPageLock, updatePageProperty, queryAllPages } = require('./core');
+const { afterWrite } = require('../../../shared/data-access/swrCache');
 
 async function getCharacterGold(characterId) {
 	const page = await notion.pages.retrieve({ page_id: characterId});
@@ -86,7 +87,7 @@ async function createCharacter(opts) {
     forumThreadId,
   } = opts;
 
-  const page = await notion.pages.create({
+  const page = await afterWrite(notion.pages.create({
     parent: { data_source_id: DB.characters },
     properties: {
       'Character Name': {
@@ -132,18 +133,18 @@ async function createCharacter(opts) {
         rich_text: [{ text: { content: forumThreadId } }],
       },
     },
-  });
+  }));
 
   return page;
 }
 
 async function setCharacterStatus(pageId, status) {
-  return notion.pages.update({
+  return afterWrite(notion.pages.update({
     page_id: pageId,
     properties: {
       'Status': { select: { name: status } },
     },
-  });
+  }));
 }
 
 // ─── Character status audit ────────────────────────────────────────────────
@@ -190,16 +191,16 @@ async function adjustCharacterNumbersUnlocked(pageId, deltas) {
     const current = page.properties[field]?.number ?? 0;
     properties[field] = { number: current + delta };
   }
-  return notion.pages.update({ page_id: pageId, properties });
+  return afterWrite(notion.pages.update({ page_id: pageId, properties }));
 }
 
 async function setCharacterLevel(pageId, level) {
-  return notion.pages.update({
+  return afterWrite(notion.pages.update({
     page_id: pageId,
     properties: {
       'Level': { number: level },
     },
-  });
+  }));
 }
 
 async function updateCharacterArt(pageId, artURL) {

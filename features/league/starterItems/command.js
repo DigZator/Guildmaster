@@ -7,6 +7,7 @@ const {
 const { buildInitialSession } = require('./equipmentFlow');
 const { getActiveCharacter } = require('../notion');
 const starterItemsButtons = require('./buttons');
+const { prefixFirst } = require('../../../shared/utilities/rank');
 const { EPHEMERAL } = require('../../../shared/utilities/ephemeral');
 
 const FIVEE_DATA_DIR = path.join(__dirname, '..', '..', '..', '..', '5etools-src', 'data');
@@ -26,8 +27,7 @@ async function backgroundAutocomplete(interaction) {
     const focused = interaction.options.getFocused().toLowerCase();
     const backgrounds = loadBackgrounds(FIVEE_DATA_DIR);
 
-    const choices = backgrounds
-        .filter(b => b.name.toLowerCase().includes(focused))
+    const choices = prefixFirst(backgrounds.filter(b => b.name.toLowerCase().includes(focused)), focused, b => b.name)
         .slice(0, 25)
         .map(b => ({
 	        name: `${b.name} (${b.source})`,

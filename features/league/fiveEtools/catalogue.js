@@ -1,3 +1,4 @@
+const { prefixFirst } = require('../../../shared/utilities/rank');
 const { statePath } = require('../../../shared/data-access/paths');
 const fs = require('fs');
 const path = require('path');
@@ -277,19 +278,8 @@ async function syncCatalogue() {
 
 function searchCatalogue(query, { limit = 100 } = {}) {
     const q = query.toLowerCase();
-    const results = [];
-
-    for (const item of loadCatalogue().items) {
-        if (results.length >= limit) return results;
-        if (item.name.toLowerCase().includes(q)) results.push(item);
-    }
-
-    for (const combo of getComboCache()) {
-        if (results.length >= limit) return results;
-        if (combo.name.toLowerCase().includes(q)) results.push(combo);
-    }
-
-    return results;
+    const matches = [...loadCatalogue().items, ...getComboCache()].filter(item => item.name.toLowerCase().includes(q));
+    return prefixFirst(matches, q, item => item.name).slice(0, limit);
 }
 
 function getCatalogueItemByName(name) {

@@ -11,6 +11,7 @@ const DEFAULT_QUEUE = {
     flaggedUids: [],
     lastActivationRun: [],
     lastRunDate: null,
+    runningDate: null,     // set while an activation run is in progress
     lastReminderDate: null
 };
 
@@ -54,6 +55,7 @@ function claimRunForDate(dateStr) {
     const data = getQueue();
     if (data.lastRunDate === dateStr) return false;
     data.lastRunDate = dateStr;
+    data.runningDate = dateStr;
     writeQueue(data);
     return true;
 }
@@ -62,6 +64,14 @@ function releaseRunForDate(dateStr, previousDate = null) {
     const data = getQueue();
     if (data.lastRunDate !== dateStr) return;
     data.lastRunDate = previousDate;
+    data.runningDate = null;
+    writeQueue(data);
+}
+
+function finishRun() {
+    const data = getQueue();
+    if (!data.runningDate) return;
+    data.runningDate = null;
     writeQueue(data);
 }
 
@@ -126,6 +136,7 @@ module.exports = {
     getLastRunDate,
     claimRunForDate,
     releaseRunForDate,
+    finishRun,
     claimReminderForDate,
     completeQueueEntries,
     addFlaggedUid,

@@ -152,8 +152,11 @@ async function runAndReschedule(client) {
     } catch (err) {
         console.error('[threadActivityReport] Report error:', err);
     }
-    const nextDue = Date.now() + THREE_DAYS_MS;
-    store.save({ nextReportDue: nextDue });
+    try {
+        store.save({ nextReportDue: Date.now() + THREE_DAYS_MS });
+    } catch (err) {
+        console.error('[threadActivityReport] Could not save the next report time:', err.message);
+    }
     setTimeout(() => runAndReschedule(client), THREE_DAYS_MS);
 }
 

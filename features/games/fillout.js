@@ -23,6 +23,7 @@ async function fetchFilloutSubmissions() {
 
 		const response = await fetch(url, {
 			method: 'GET',
+			signal: AbortSignal.timeout(15000),
 			headers: {
 				'Authorization': `Bearer ${FILLOUT_API_KEY}`,
 				'Content-Type': 'application/json',

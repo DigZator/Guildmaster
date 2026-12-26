@@ -1,3 +1,5 @@
+const { activeCharacter, inventoryOf } = require('../suggestions');
+const { prefixFirst } = require('../../../shared/utilities/rank');
 const { EmbedBuilder } = require('discord.js');
 const { getActiveCharacter, getCharacterInventory } = require('../notion');
 const { formatCurrency } = require('../currency');
@@ -118,22 +120,9 @@ async function sendItemDetail(interaction) {
 async function getItemAutocompleteChoices(interaction) {
     const focused = interaction.options.getFocused().toLowerCase();
 
-    let character;
-    try {
-        character = await getActiveCharacter(interaction.user.id);
-    } catch (err) {
-        console.error('[item autocomplete] Notion error fetching character:', err);
-        return [];
-    }
+    const character = await activeCharacter(interaction.user.id);
     if (!character) return [];
-
-    let items;
-    try {
-        items = await getCharacterInventory(character.id);
-    } catch (err) {
-        console.error('[item autocomplete] Notion error fetching inventory:', err);
-        return [];
-    }
+    const items = await inventoryOf(character.id);
 
     const matches = items.filter(item => {
         const name = item.properties['Item Name']?.title?.[0]?.plain_text ?? '';
@@ -141,7 +130,7 @@ async function getItemAutocompleteChoices(interaction) {
         return name.toLowerCase().includes(focused) || rarity.toLowerCase().includes(focused);
     });
 
-    return matches.slice(0, 25).map(item => {
+    return prefixFirst(matches, focused, item => item.properties['Item Name']?.title?.[0]?.plain_text).slice(0, 25).map(item => {
         const p = item.properties;
         const itemName  = p['Item Name']?.title?.[0]?.plain_text ?? 'Unknown';
         const rarity    = p['Rarity']?.select?.name ?? '—';

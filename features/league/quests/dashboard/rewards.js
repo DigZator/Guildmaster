@@ -97,7 +97,7 @@ async function handleAddRewardTypeSelect(interaction, questId, dashboardMessageI
         state = await loadDashboardState(questId, {
             discordId: interaction.user.id,
             username: interaction.user.username,
-        });
+        }, { preferCached: true });
         assertOwner(state, interaction);
         assertUnlocked(state);
     } catch (err) {
@@ -204,7 +204,7 @@ async function handleAddRewardBulkNext(interaction, questId, extra) {
         state = await loadDashboardState(questId, {
             discordId: interaction.user.id,
             username: interaction.user.username,
-        });
+        }, { preferCached: true });
         assertOwner(state, interaction);
         assertUnlocked(state);
     } catch (err) {

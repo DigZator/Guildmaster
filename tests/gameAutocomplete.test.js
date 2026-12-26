@@ -12,7 +12,7 @@ const games = [
 ];
 let cached = games;
 const cachePath = require.resolve('../shared/data-access/cache');
-require.cache[cachePath] = { id: cachePath, filename: cachePath, loaded: true, exports: { getCachedGames: async () => cached } };
+require.cache[cachePath] = { id: cachePath, filename: cachePath, loaded: true, exports: { peekCachedGames: () => cached } };
 const { gameAutocomplete } = require('../features/games/gameAutoComplete');
 
 const ADMINS = process.env.ADMINS_ROLE_ID;

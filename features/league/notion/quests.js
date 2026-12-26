@@ -1,5 +1,6 @@
 const { randomBytes } = require('crypto');
 const { notion, DB, withPageLock } = require('./core');
+const { afterWrite } = require('../../../shared/data-access/swrCache');
 
 // ─── the quest register (the same data source as the character quest log in questLog.js, a different set of properties) ───
 
@@ -38,10 +39,10 @@ async function createQuestEntry({ questId, adventureName, date, tier, notes, gol
     if (notes)        properties['Notes']         = { rich_text: [{ text: { content: notes } }] };
     if (goldAwarded)  properties['Gold Awarded']  = { number: goldAwarded };
 
-    return notion.pages.create({
+    return afterWrite(notion.pages.create({
         parent: { data_source_id: DB.questLog },
         properties,
-    });
+    }));
 }
 
 async function createQuestEntryWithUniqueId(opts) {

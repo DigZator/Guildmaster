@@ -6,10 +6,6 @@ const DEFAULT_RETRY_ATTEMPTS = 3;
 const DEFAULT_RETRY_BACKOFF_MS = 500;
 
 // ── Retry helper ──────────────────────────────────────────────────────────
-// A retry runs the whole applier again (read the gold, add the amount, write it). If the first write had actually landed,
-// that would pay twice, so only a failure that cannot have been applied is retried (a rate limit, a connection that was
-// never made; see shared/notion/retryPolicy.js). Anything else fails the line at once, and an admin can apply it again.
-
 async function withRetry(fn, { attempts = DEFAULT_RETRY_ATTEMPTS, backoffMs = DEFAULT_RETRY_BACKOFF_MS } = {}) {
     let lastErr;
     for (let attempt = 1; attempt <= attempts; attempt++) {
@@ -27,14 +23,18 @@ async function withRetry(fn, { attempts = DEFAULT_RETRY_ATTEMPTS, backoffMs = DE
 }
 
 // ── Per-type appliers ─────────────────────────────────────────────────────
-
 async function applyGoldLine(line, ctx) {
     const { characterPageId, payload } = line;
     const { amount } = payload;
 
     await adjustCharacterNumber(characterPageId, 'Gold', amount);
     if (ctx.entry.quest?.questPageId) {
-        await adjustCharacterNumber(ctx.entry.quest.questPageId, 'Gold Awarded', amount);
+        try {
+            await adjustCharacterNumber(ctx.entry.quest.questPageId, 'Gold Awarded', amount);
+        } catch (err) {
+            // The character already has the gold, so this must not be retried as a whole
+            throw Object.assign(new Error(`Gold was added, but the quest total was not updated: ${err.message}`), { partlyApplied: true });
+        }
     }
     return { summary: `${amount > 0 ? '+' : ''}${amount} gp` };
 }
@@ -86,7 +86,6 @@ const APPLIERS = {
 };
 
 // ── Admin-only single-line rejection (pre-approval correction) ───────────
-
 function rejectReportLine(entry, lineId, reason) {
     if (!Array.isArray(entry.payload?.lines)) {
         throw new Error(`[questReportAppliers] Entry ${entry.id} has no reward lines to reject.`);
@@ -106,8 +105,9 @@ function rejectReportLine(entry, lineId, reason) {
 }
 
 // ── Bundled report ───────────────────────────────────────────
-
-async function applyReportLines(entry, { client, guild, retry } = {}) {
+/** @param {any} entry @param {any} [options] */
+async function applyReportLines(entry, options = {}) {
+    const { client, guild, retry, save = () => {} } = options;
     if (!Array.isArray(entry.payload?.lines)) {
         throw new Error(`[questReportAppliers] Entry ${entry.id} has no reward lines to apply.`);
     }
@@ -127,6 +127,16 @@ async function applyReportLines(entry, { client, guild, retry } = {}) {
             continue;
         }
 
+        // Still marked from an earlier run: the bot stopped mid-write, so the reward may or may not have been given
+        if (line.applyStatus === 'applying') {
+            line.applyStatus = 'failed';
+            line.applyError = 'The bot stopped while applying this line. Check Notion; approving again applies it.';
+            line.mayHaveSaved = true;
+            failed.push(line);
+            save();
+            continue;
+        }
+
         const applier = APPLIERS[line.type];
         if (!applier) {
             line.applyStatus = 'failed';
@@ -135,6 +145,8 @@ async function applyReportLines(entry, { client, guild, retry } = {}) {
             continue;
         }
 
+        line.applyStatus = 'applying';
+        save();
         try {
             const result = await withRetry(() => applier(line, ctx), retry);
             line.applyStatus = 'applied';
@@ -146,9 +158,10 @@ async function applyReportLines(entry, { client, guild, retry } = {}) {
             line.applyStatus = 'failed';
             line.applyError = err.message;
             // the write may have landed before the error (a timeout, a dropped connection): the admin is warned before applying it again
-            if (isPossiblyApplied(err)) line.mayHaveSaved = true; else delete line.mayHaveSaved;
+            if (err.partlyApplied || isPossiblyApplied(err)) line.mayHaveSaved = true; else delete line.mayHaveSaved;
             failed.push(line);
         }
+        save();
     }
 
     return {

@@ -1,3 +1,4 @@
+const { withinTime } = require('../../../shared/utilities/withinTime');
 const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 const { buildByCharacterEmbed, buildByRewardEmbed, itemAverageValue } = require('./reportEmbed');
 const { encodeId } = require('./dashboardId');
@@ -8,21 +9,31 @@ const questDrafts = require('./drafts');
 
 const GROUPINGS = Object.freeze(['character', 'reward']);
 
-async function loadDashboardState(questId, requestingUser) {
+// The Notion part of a dashboard. A caller that is about to open a form passes preferCached, so that slow Notion
+// does not miss Discord's 3 seconds. Draft, owner and lock checks are always read fresh.
+const rosterCache = new Map();
+async function loadQuestAndRoster(upperId) {
+    const quest = await getQuestById(upperId);
+    if (!quest) return { quest, characterPages: [] };
+    const ids = quest.properties['Characters']?.relation?.map(r => r.id) ?? [];
+    const characterPages = await Promise.all(ids.map(id => getPageById(id).catch(() => null)));
+    const loaded = { quest, characterPages };
+    rosterCache.set(upperId, loaded);
+    return loaded;
+}
+
+async function loadDashboardState(questId, requestingUser, { preferCached = false } = {}) {
     const upperId = questId.toUpperCase();
 
-    const quest = await getQuestById(upperId);
+    const live = loadQuestAndRoster(upperId);
+    const { quest, characterPages } = preferCached && rosterCache.has(upperId)
+        ? await withinTime(live, 1800, () => rosterCache.get(upperId))
+        : await live;
     if (!quest) {
         throw new Error(`❌ No quest found with ID \`${upperId}\`.`);
     }
 
     const questName    = quest.properties['Adventure Name']?.title?.[0]?.plain_text ?? 'Unknown';
-    const characterIds = quest.properties['Characters']?.relation?.map(r => r.id) ?? [];
-
-    const characterPages = await Promise.all(
-        characterIds.map(id => getPageById(id).catch(() => null))
-    );
-
     const roster = characterPages
         .filter(Boolean)
         .map(char => ({

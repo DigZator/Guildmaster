@@ -194,9 +194,9 @@ test('autocomplete: first matching entry runs; a caller who fails its policy get
     assert.deepEqual(hit, ['one', 'fallback']);
 });
 
-test('autocomplete errors are not caught (the process-level handler logs them, as today)', async () => {
+test('autocomplete errors are caught and logged by the router', async () => {
     const r = make({ commands: [{ name: 'c', policy: 'open', handler: ok, autocomplete: [{ policy: 'open', handle: () => { throw new Error('boom'); } }] }] });
-    await assert.rejects(r.handle(fake({ kind: 'autocomplete', commandName: 'c' })), /boom/);
+    await assert.doesNotReject(r.handle(fake({ kind: 'autocomplete', commandName: 'c' })));
 });
 
 // ── errors: legacy parity per kind ───────────────────────────────────────────

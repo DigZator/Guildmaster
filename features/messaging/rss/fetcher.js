@@ -18,16 +18,23 @@ async function pollFeed(feed, client) {
             title:     item.title,
             link:      item.link,
             unix:      item.isoDate ? Math.floor(new Date(item.isoDate).getTime() / 1000) : Math.floor(Date.now() / 1000),
+            undated:   !item.isoDate,
             summary:   item.contentSnippet || item.summary || '',
             thumbnail: item.enclosure?.url || item['media:content']?.['$']?.url || null,
         }))
-        .filter(item => item.unix > feed.lastPostUnix)
+        .filter(item => item.undated
+            ? !feed.seenUndated?.includes(item.link)
+            : item.unix > feed.lastPostUnix
+                || (item.unix === feed.lastPostUnix && feed.postedLinks && !feed.postedLinks.includes(item.link)))
         .sort((a, b) => a.unix - b.unix)
         .slice(0, 5); // max 5 per poll
 
     if (!items.length) return;
 
     const channel = await client.channels.fetch(feed.channelId);
+    let lastUnix = feed.lastPostUnix;
+    let postedLinks = feed.postedLinks ?? [];
+    let seenUndated = feed.seenUndated ?? [];
     for (const item of items) {
         const embed = new EmbedBuilder()
             .setTitle(item.title)
@@ -37,16 +44,29 @@ async function pollFeed(feed, client) {
             .setTimestamp(item.unix * 1000);
         if (item.thumbnail) embed.setImage(item.thumbnail);
         await channel.send({ embeds: [embed] });
+        if (item.undated) {
+            seenUndated = [...seenUndated, item.link].slice(-100);
+        } else {
+            postedLinks = item.unix === lastUnix ? [...postedLinks, item.link] : [item.link];
+            lastUnix = item.unix;
+        }
+        updateFeed(feed.url, { lastPostTitle: item.title, lastPostUnix: lastUnix, postedLinks, seenUndated });
     }
-
-    const newest = items[items.length - 1];
-    updateFeed(feed.url, { lastPostTitle: newest.title, lastPostUnix: newest.unix });
 }
 
+let polling = false;
+
 async function pollAllFeeds(client) {
-    const feeds = getFeeds();
-    for (const feed of feeds) {
-        await pollFeed(feed, client);
+    if (polling) return;
+    polling = true;
+    try {
+        for (const feed of getFeeds()) {
+            try { await pollFeed(feed, client); } catch (err) { console.error(`RSS post failed for ${feed.name}:`, err); }
+        }
+    } catch (err) {
+        console.error('RSS poll could not run:', err);
+    } finally {
+        polling = false;
     }
 }
 

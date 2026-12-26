@@ -1,14 +1,26 @@
 const { EmbedBuilder } = require('discord.js');
 const { GUILDMASTER_CTRL_CHANNEL_ID } = require('../../data/channels');
 
+const REPEAT_WINDOW_MS = 10 * 60 * 1000;
+const posted = new Map();   // report -> { at, skipped }
+
 // Logs an error to the console and mirrors it the CTRL channel so failures are visible
 async function reportError(client, { scope = '', message, error, context = {} } = {}) {
-    // Tag the console line with the originating module, if one was given
+    // Tag the console line
     const prefix = scope ? `${scope} ` : '';
     console.error(`${prefix}${message}:`, error);
 
     // Skip the Discord report when there is no client or no configured log channel
     if (!client || !GUILDMASTER_CTRL_CHANNEL_ID) return;
+
+    // Post the same failure at most once per window, so an error loop cannot flood the channel
+    const key = `${scope}|${message}|${error?.message}`;
+    const last = posted.get(key);
+    if (last && Date.now() - last.at < REPEAT_WINDOW_MS) {
+        last.skipped++;
+        return;
+    }
+    posted.set(key, { at: Date.now(), skipped: 0 });
 
     try {
         const channel = await client.channels.fetch(GUILDMASTER_CTRL_CHANNEL_ID);
@@ -23,7 +35,7 @@ async function reportError(client, { scope = '', message, error, context = {} } 
         const embed = new EmbedBuilder()
             .setTitle(`⚠️ ${scope || 'Error'}`.trim())
             .setColor(0xED4245)
-            .setDescription(message)
+            .setDescription(last?.skipped ? `${message}\n(${last.skipped} repeat(s) not posted)` : message)
             .setTimestamp();
 
         // Truncate to 1024 chars, the DIscord limit for an embed field value

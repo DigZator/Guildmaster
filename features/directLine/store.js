@@ -100,17 +100,22 @@ function removeDirectLine(id) {
 }
 
 (function recoverInterruptedFilings() {
-    const records = loadDirectLines();
-    let recovered = 0;
-    for (const record of records) {
-        if (record.status === 'filing') {
-            record.status = 'open';
-            recovered++;
+    try {
+        const records = loadDirectLines();
+        let recovered = 0;
+        for (const record of records) {
+            if (record.status === 'filing') {
+                record.status = 'open';
+                recovered++;
+            }
         }
-    }
-    if (recovered) {
-        saveDirectLines(records);
-        console.warn(`[directLineStore] ${recovered} direct line(s) were mid-filing when the bot stopped and have been set back to open. Check for a partial log thread before filing again.`);
+        if (recovered) {
+            saveDirectLines(records);
+            console.warn(`[directLineStore] ${recovered} direct line(s) were mid-filing when the bot stopped and have been set back to open. Check for a partial log thread before filing again.`);
+        }
+    } catch (err) {
+        // Runs at startup: a damaged file must not stop the bot
+        console.error('[directLineStore] Could not recover interrupted filings:', err.message);
     }
 })();
 

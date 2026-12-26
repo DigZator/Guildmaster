@@ -1,18 +1,35 @@
+const fs = require('fs');
 const { statePath } = require('../../../shared/data-access/paths');
 const { createJsonStore } = require('../../../shared/data-access/jsonStore');
 const { getCatalogueItemByCode, restockQtyFor, restockCadenceMsFor, defaultPriceFor } = require('../fiveEtools/catalogue');
 
 const floorStore     = createJsonStore(statePath('shopFloor.json'), {});
-const overridesStore = createJsonStore(statePath('priceOverrides.json'), {});
+const OVERRIDES_PATH = statePath('priceOverrides.json');
+const overridesStore = createJsonStore(OVERRIDES_PATH, {});
 
 const TIER_MIN_BY_RARITY = { Common: 1, Uncommon: 1, Rare: 2, 'Very Rare': 3, Legendary: 4 };
 function tierMinFor(rarity) { return TIER_MIN_BY_RARITY[rarity] ?? 1; }
 
-function getPriceOverride(code) { return overridesStore.load()[code] ?? null; }
+let overridesCache = null;
+let overridesStamp = null;
+// Read once, and again only when the file has changed: autocomplete asks for every item in the list
+function getPriceOverride(code) {
+    let stamp = null;
+    try {
+        const stat = fs.statSync(OVERRIDES_PATH);
+        stamp = `${stat.mtimeMs}:${stat.size}`;
+    } catch { /* not created yet: load() creates it */ }
+    if (!overridesCache || stamp !== overridesStamp) {
+        overridesCache = overridesStore.load();
+        overridesStamp = stamp;
+    }
+    return overridesCache[code] ?? null;
+}
 function setPriceOverride(code, price) {
     const overrides = overridesStore.load();
     overrides[code] = price;
     overridesStore.save(overrides);
+    overridesCache = null;
 }
 
 function resolvePrice(code, catalogueItem, explicitPrice) {

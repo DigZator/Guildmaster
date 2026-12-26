@@ -187,12 +187,10 @@ function reportTargets(mappings, dev) {
     // Reads one mapping's channel ID and returns it, or null if missing or unreadable.
     const read = (key) => { try { return mappings.find(m => m.key === key)?.read() ?? null; } catch { return null; } };
     
-    // DEV puts the debugging channel first so test reports stay out of real channels
     const order = dev
         ? ['BOT_DEBUGGING_CHANNEL_ID', 'GUILDMASTER_CTRL_CHANNEL_ID', 'BOT_LOG_CHANNEL_ID']
         : ['GUILDMASTER_CTRL_CHANNEL_ID', 'BOT_LOG_CHANNEL_ID'];
     
-    // A Set drops repeats when two keys point at the same channel
     return [...new Set(order.map(read).filter(Boolean))];
 }
 
@@ -217,22 +215,20 @@ async function deliver(client, channelIds, payload, log) {
 // ─── Main check ───
 
 // Runs the check, posts a report only when the problem set changed, and returns { results, posted, ... }.
+/** @param {any} client @param {any} [options] */
 async function runMappingCheck(client, { mappings = MAPPINGS, store, log = console, guildId, dev = process.env.DEV_MODE === 'true' } = {}) {
     const results = await checkMappings(client, { mappings, guildId, dev });
     const problems = results.filter(r => severity(r) !== 'ok');
     const checked = results.filter(r => !SKIPPED_STATUSES.has(r.status));
     const okCount = checked.filter(r => r.status === 'ok').length;
 
-    // Always log to the console, even when nothing is posted to Discord
     log.log(`[mappingCheck] ${okCount}/${checked.length} mappings OK${problems.length ? `, ${problems.length} need attention` : ''}`);
     for (const p of problems) log.warn(`[mappingCheck] ${p.key}: ${p.detail}`);
 
-    // Compare with the last posted signature so unchanged problems don't repost on every start
     const state = store ?? defaultStore();
     const sig = signature(results);
     if (sig === (state.load().signature || '')) return { results, posted: false, reason: 'unchanged' };
 
-    // An empty signature means everything is fixed, so post the all-clear instead
     const payload = { embeds: [sig ? buildReportEmbed(results) : buildResolvedEmbed()] };
     const channelId = await deliver(client, reportTargets(mappings, dev), payload, log);
     if (!channelId) {
@@ -241,7 +237,7 @@ async function runMappingCheck(client, { mappings = MAPPINGS, store, log = conso
         return { results, posted: false, reason: 'undelivered' };
     }
 
-    // Saved only after a successful post, so the signature always reflects what was delivered
+    // Saved only after a successful post
     state.save({ signature: sig, postedAt: new Date().toISOString(), channelId });
     return { results, posted: true, channelId };
 }
@@ -250,10 +246,7 @@ async function runMappingCheck(client, { mappings = MAPPINGS, store, log = conso
 
 // Schedules one check when the client is ready and returns nothing.
 function init(client, options) {
-    // Waits for the client to be ready because channel and guild lookups need a live connection
     client.once('clientReady', () => {
-
-        // Caught so a failed check is logged instead of becoming an unhandled rejection
         runMappingCheck(client, options).catch(err => console.error('[mappingCheck] Check failed:', err));
     });
 }

@@ -11,6 +11,9 @@ const client = new Client({
     ],
 });
 
+// Without this listener, a rejected async event handler becomes an uncaught 'error' event and ends the process
+client.on('error', (error) => console.error('Discord client error:', error));
+
 // Logs once when the bot has connected and is ready to handle events
 client.once('clientReady', () => {
     console.log(`Logged in as ${client.user.tag}`);

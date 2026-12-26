@@ -1,18 +1,15 @@
-const { getCharactersByDiscordId, searchCharactersByName } = require('../notion');
+const { ownCharacters, charactersNamed } = require('../suggestions');
+const { prefixFirst } = require('../../../shared/utilities/rank');
+
+const nameOf = (c) => c.properties['Character Name']?.title?.[0]?.plain_text ?? '';
 
 async function characterOwnAutocomplete(interaction) {
 	const focused = interaction.options.getFocused().toLowerCase();
 
-	let characters;
-	try {
-		characters = await getCharactersByDiscordId(interaction.user.id);
-	} catch (err) {
-		console.error('[league character status] Autocomplete Notion error:', err);
-		return interaction.respond([]);
-	}
+	const characters = await ownCharacters(interaction.user.id);
+	const matches = characters.filter(c => nameOf(c).toLowerCase().includes(focused));
 
-	const choices = characters
-		.filter(c => (c.properties['Character Name']?.title?.[0]?.plain_text ?? '').toLowerCase().includes(focused))
+	const choices = prefixFirst(matches, focused, nameOf)
 		.slice(0, 25)
 		.map(c => ({
 			name: `${c.properties['Character Name']?.title?.[0]?.plain_text ?? 'Unknown'} (${c.properties['Status']?.select?.name ?? 'Unknown'})`,
@@ -27,14 +24,10 @@ async function characterLogAutocomplete(interaction) {
 	const focused     = interaction.options.getFocused().toLowerCase();
 
 	const characters = targetUser
-		? await getCharactersByDiscordId(targetUser.id)
-		: await searchCharactersByName(focused);
+		? (await ownCharacters(targetUser.id)).filter(c => nameOf(c).toLowerCase().includes(focused))
+		: await charactersNamed(focused);
 
-	const filtered = targetUser
-		? characters.filter(c => (c.properties['Character Name']?.title?.[0]?.plain_text ?? '').toLowerCase().includes(focused))
-		: characters;
-
-	const choices = filtered
+	const choices = prefixFirst(characters, focused, nameOf)
 		.slice(0, 25)
 		.map(c => ({
 			name: `${c.properties['Character Name']?.title?.[0]?.plain_text ?? 'Unknown'} (${c.properties['Status']?.select?.name ?? 'Unknown'})`,
